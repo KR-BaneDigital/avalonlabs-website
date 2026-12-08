@@ -79,3 +79,54 @@
     animation: none;
   }
 }
+
+@layer components {
+  .site-wrap {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+  .section-space {
+    @apply py-16 md:py-24;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[.13em] text-muted-foreground;
+  }
+  .section-title {
+    @apply text-balance text-3xl font-medium leading-[1.15] tracking-tight md:text-4xl;
+  }
+  .section-intro {
+    @apply mb-10 grid items-end gap-6 md:mb-12 md:grid-cols-[1.3fr_1fr] md:gap-16;
+  }
+  .section-intro .eyebrow {
+    @apply mb-4;
+  }
+  .section-copy {
+    @apply max-w-lg text-muted-foreground leading-relaxed;
+  }
+  .text-link {
+    @apply text-sm font-medium underline decoration-primary/35 underline-offset-4 hover:decoration-primary;
+  }
+  .button-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60;
+  }
+  .field-label {
+    @apply flex min-w-0 flex-col gap-2 text-sm font-medium;
+  }
+  .field-label input,
+  .field-label select,
+  .field-label textarea {
+    @apply w-full min-w-0 rounded-sm border bg-white/70 px-3 py-3 text-base font-normal text-foreground;
+  }
+  .field-label textarea {
+    @apply min-h-28 resize-y;
+  }
+  .day-pill {
+    @apply min-h-10 rounded-full border px-4 py-2 text-sm;
+  }
+  .time-pill {
+    @apply min-h-11 rounded-sm border border-primary/25 px-3 py-2 text-sm text-primary;
+  }
+  .day-pill.selected,
+  .time-pill.selected {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+}

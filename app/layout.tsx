@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
+import { AttributionCapture } from "@/components/site/attribution-capture";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -31,9 +32,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   publisher: "Avalon Labs LLC",
   robots: {
-    follow: true,
-    googleBot: { follow: true, index: true, "max-image-preview": "large" },
-    index: true,
+    follow: process.env.VERCEL_ENV === "production",
+    googleBot: {
+      follow: process.env.VERCEL_ENV === "production",
+      index: process.env.VERCEL_ENV === "production",
+      "max-image-preview": "large",
+    },
+    index: process.env.VERCEL_ENV === "production",
   },
   title: SITE_TITLE,
   verification: {
@@ -54,6 +59,7 @@ export default function RootLayout({
       lang="en"
     >
       <body className="bg-background font-sans text-foreground antialiased">
+        <AttributionCapture />
         {children}
       </body>
     </html>

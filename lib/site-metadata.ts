@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.avalonlabs.ai";
 export const SITE_NAME = "Avalon Labs";
-export const SITE_TITLE = "Avalon Labs | Financial Research, Data & Trading";
+export const SITE_TITLE = "Avalon Labs | Practice Software & Growth";
 export const SITE_DESCRIPTION =
-  "Avalon Labs: Olympus Atlas market research, financial data, proprietary trading, and Blackfin Compass, a crypto whale-watching system in development.";
-export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20260930";
+  "A connected experience for specialty practices: customized booking, clinic workflows, EHR integration and practice growth. Explore the platform and request a demo.";
+export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261208";
 export const SOCIAL_IMAGE_ALT =
-  "Avalon Labs — financial research, data and trading. Olympus Atlas and Blackfin Compass (in development).";
+  "Avalon Labs — from first click to confirmed care. Practice software and growth.";
 
 export function pageMetadata(
   title: string,

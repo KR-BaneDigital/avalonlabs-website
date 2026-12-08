@@ -27,13 +27,13 @@ export function LegalPage({
       >
         <div className="mb-12 flex max-w-3xl flex-col gap-5">
           <p className="font-mono text-muted-foreground text-xs uppercase tracking-widest">
-            Avalon Labs LLC · Corporate website
+            Avalon Labs LLC — Practice software & growth
           </p>
           <h1 className="font-medium text-4xl tracking-tight md:text-6xl">
             {title}
           </h1>
           <p className="text-muted-foreground text-sm">
-            Effective September 28, 2026
+            Effective December 8, 2026
           </p>
           <p className="text-lg leading-relaxed">{introduction}</p>
         </div>

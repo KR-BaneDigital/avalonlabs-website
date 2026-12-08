@@ -47,13 +47,13 @@ export default async function OpenGraphImage() {
             maxWidth: 950,
           }}
         >
-          Built for people who work with financial data.
+          From first click to confirmed care.
         </div>
         <div style={{ color: "#5c676c", fontSize: 28 }}>
-          Avalon Labs LLC · Research, data & trading
+          Practice software & growth
         </div>
         <div style={{ color: "#12474b", fontSize: 23 }}>
-          Olympus Atlas · Blackfin Compass (in development)
+          Booking, calendars and connected practice workflows
         </div>
       </div>
       <div
@@ -66,7 +66,7 @@ export default async function OpenGraphImage() {
           paddingTop: 24,
         }}
       >
-        <span>Research · Financial data · Trading · Crypto intelligence</span>
+        <span>Explore the platform. Request a demo.</span>
         <span>avalonlabs.ai</span>
       </div>
     </div>,

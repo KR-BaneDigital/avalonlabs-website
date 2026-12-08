@@ -5,9 +5,10 @@ import { useCallback, useRef, useState } from "react";
 import { LogoLockup } from "./logo";
 
 const NAV = [
-  { href: "/#portfolio", label: "Our portfolio" },
-  { href: "/#model", label: "How we operate" },
-  { href: "/#data", label: "Privacy & information" },
+  { href: "/platform", label: "Platform" },
+  { href: "/integrations", label: "Integrations" },
+  { href: "/services", label: "Growth services" },
+  { href: "/security", label: "Security" },
 ];
 
 export function SiteHeader() {
@@ -50,9 +51,9 @@ export function SiteHeader() {
           </ul>
           <a
             className="rounded-sm border border-foreground px-4 py-2 font-medium text-sm transition-colors hover:bg-foreground hover:text-background"
-            href="/#contact"
+            href="/request-demo"
           >
-            Contact
+            Request a demo
           </a>
         </nav>
         <button
@@ -79,7 +80,14 @@ export function SiteHeader() {
         id="mobile-navigation"
       >
         <ul className="flex flex-col">
-          {[...NAV, { href: "/#contact", label: "Contact" }].map((item) => (
+          {[
+            ...NAV,
+            { href: "/request-demo", label: "Request a demo" },
+            {
+              href: "https://practicerelay.vercel.app/login",
+              label: "Client sign in",
+            },
+          ].map((item) => (
             <li key={item.href}>
               <a
                 className="block py-3 text-sm"

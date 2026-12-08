@@ -1,14 +1,14 @@
 # Avalon Labs website
 
-Corporate website for Avalon Labs LLC at https://www.avalonlabs.ai, deployed automatically from this repository's `main` branch to Vercel.
+Practice SaaS and growth-services website for Avalon Labs LLC at https://www.avalonlabs.ai, deployed from this repository to Vercel. See [current scope and data flow](docs/PRACTICE-SAAS-WEBSITE.md).
 
 ## Stack and scope
 
 - Next.js App Router, React, TypeScript, and Tailwind CSS.
-- Public homepage, Privacy Policy, and Website Terms.
-- Four portfolio entries: Olympus Atlas, a financial data product, a private proprietary trading desk, and Blackfin Compass. Blackfin Compass remains in development.
+- Homepage, interactive illustrative booking, platform, integrations, growth services, security, demo request, privacy and terms pages.
+- Demo requests are stored through the existing PracticeRelay administrative inbox, with rate limits, consent checks and retry deduplication.
 - Resend receives company inquiries and forwards them to Kyle's mailbox.
-- No website accounts, database, payments, chatbot, advertising pixels, or visitor analytics.
+- No public website accounts, payments, chatbot, advertising pixels or third-party visitor analytics. Patient records are not part of this website.
 
 ## Local development
 
@@ -30,11 +30,13 @@ pnpm build
 pnpm audit
 ```
 
-`pnpm test` runs email-forwarding regression tests with mocked network requests; it sends no real messages. The production build includes TypeScript validation. Use `pnpm typecheck` for a separate type check, and `pnpm format` to apply formatting.
+`pnpm test` runs demo-request and email-forwarding regression tests with mocked network requests; it sends no real messages or leads. The production build includes TypeScript validation. Use `pnpm typecheck` for a separate type check, and `pnpm format` to apply formatting.
 
 ## Website content and metadata
 
-- `components/site/portfolio.tsx`: brands, availability, audiences, and product links.
+- `components/site/saas-sections.tsx`: practice workflows, service positioning and roadmap.
+- `components/site/booking-preview.tsx`: illustrative booking interaction, never real appointments.
+- `components/site/demo-form.tsx` and `app/api/demo-requests/route.ts`: business inquiries to the central inbox.
 - `components/site/hero.tsx`: homepage introduction.
 - `lib/contact.ts`: public inquiry address.
 - `lib/site-metadata.ts`: titles, descriptions, canonical origin, and sharing-image metadata.
@@ -44,7 +46,7 @@ pnpm audit
 - `app/manifest.ts`, `app/robots.ts`, and `app/sitemap.ts`: browser and crawler information.
 - `app/privacy/page.tsx` and `app/terms/page.tsx`: corporate website policies.
 
-Keep product availability consistent between visible copy, metadata, structured data, and sharing images. Preserve all four portfolio entries. Corporate inquiries are used for replies and follow-up only. Planned Atlas marketing must be reflected in Atlas's own notices and controls before activation.
+Keep product availability consistent between visible copy, metadata, structured data and sharing images. The platform is in private pilot; planned EHR, AI and marketing integrations must not be presented as generally available. Business inquiries are used for replies and follow-up only. Preview deployments are noindexed and cannot submit real demo requests.
 
 ## Email and deployment
 

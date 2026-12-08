@@ -1,127 +1,118 @@
 import { LegalPage, type LegalSection } from "@/components/site/legal-page";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site-metadata";
-
 export const metadata = pageMetadata(
   "Website Terms | Avalon Labs",
-  "Terms for using the Avalon Labs LLC corporate website, portfolio information, branding, and links to its products and external websites.",
+  "Terms for the Avalon Labs practice software website, illustrative demos and business inquiries.",
   "/terms"
 );
-
 const sections: LegalSection[] = [
   {
-    content: (
-      <>
-        <p>
-          Avalon Labs LLC is a Delaware limited liability company and the
-          operator of Olympus Atlas. These Website Terms concern the corporate
-          website at avalonlabs.ai and www.avalonlabs.ai.
-        </p>
-        <p>
-          Browsing this website does not create an Olympus Atlas account or
-          purchase a service. Olympus Atlas has its own{" "}
-          <a href="https://www.olympusatlas.com/terms">product terms</a> and{" "}
-          <a href="https://www.olympusatlas.com/privacy">privacy notice</a>.
-          Those product arrangements are separate from ordinary use of this
-          corporate website.
-        </p>
-      </>
-    ),
     id: "operator",
-    title: "This website and its operator",
+    title: "Website and operator",
+    content: (
+      <>
+        <p>
+          Avalon Labs LLC, a Delaware limited liability company, operates this
+          website. These terms describe use of the public website and its
+          business inquiry features.
+        </p>
+        <p>
+          Platform access and managed services require a separate agreement. A
+          demo request does not create a paid subscription, reserve
+          implementation capacity or authorize access to patient information.
+        </p>
+      </>
+    ),
   },
   {
+    id: "availability",
+    title: "Product information and availability",
     content: (
-      <p>
-        You may browse and link to this website for lawful purposes. Do not
-        attempt unauthorized access, introduce malicious code, disrupt its
-        operation, or use company branding to imply an affiliation or
-        endorsement that has not been granted.
-      </p>
+      <>
+        <p>
+          The practice platform is in private pilot. Pages distinguish pilot
+          features, integrations in development and planned capabilities.
+          Roadmap items are not a promise of availability by a particular date.
+        </p>
+        <p>
+          The homepage booking preview is illustrative. Its providers and times
+          are not real availability and cannot be used to book care. Live
+          integrations require practice authorization, validation and the
+          applicable contractual arrangements.
+        </p>
+        <p>
+          Third-party names identify intended integrations and do not imply
+          sponsorship, endorsement or certification. We do not provide medical
+          advice or make clinical decisions.
+        </p>
+      </>
     ),
+  },
+  {
+    id: "inquiries",
+    title: "Business inquiries",
+    content: (
+      <>
+        <p>
+          Provide accurate business contact details and submit only information
+          you are authorized to share. Do not include patient records, medical
+          information, passwords or API keys. Requests are handled as described
+          in our <a href="/privacy">privacy policy</a>.
+        </p>
+        <p>
+          Quotes, service deliverables, platform scope and any marketing-spend
+          commitments are agreed separately. There is no payment or checkout
+          function on this website.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "use",
-    title: "Using the website",
-  },
-  {
+    title: "Acceptable use and materials",
     content: (
       <>
         <p>
-          The information on this website is for general informational purposes.
-          It does not constitute personalized investment advice or an offer to
-          buy or sell securities.
+          Do not misuse the website, attempt unauthorized access, submit
+          malicious content or interfere with its operation. Website text,
+          designs, brand assets and software may be protected by
+          intellectual-property rights. Seek permission before using materials
+          beyond ordinary viewing or linking, except where the law permits
+          otherwise.
         </p>
         <p>
-          Portfolio descriptions are summaries, with availability shown for each
-          entry. Visit Olympus Atlas for that product&apos;s current coverage
-          and access options. A private or in-development listing is not an
-          invitation to open an account or purchase a service. Information and
-          availability can change; contact us if a detail is important to a
-          decision or appears inaccurate.
+          Third-party names and marks remain the property of their respective
+          owners. External websites have their own terms and information
+          practices.
         </p>
       </>
     ),
-    id: "information",
-    title: "General information",
   },
   {
+    id: "changes",
+    title: "Changes and contact",
     content: (
       <>
         <p>
-          Website text, designs, logos, and other materials may be protected by
-          copyright, trademark, or other rights. Third-party names and materials
-          remain subject to their respective owners&apos; rights and any
-          applicable licenses.
+          Website content and functionality may change as the platform develops.
+          Mandatory rights under applicable law remain unaffected. Contractual
+          service terms govern an actual customer engagement.
         </p>
         <p>
-          Except where permitted by law or an applicable license, seek
-          permission before reproducing materials beyond ordinary website
-          viewing or linking. Mention of a third party does not imply its
-          endorsement of Avalon Labs or Olympus Atlas.
+          For questions or corrections, contact{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </>
     ),
-    id: "materials",
-    title: "Website materials",
-  },
-  {
-    content: (
-      <p>
-        Links may take you to Olympus Atlas or to third-party websites. Review
-        the terms and privacy information relevant to the destination. This
-        website&apos;s corporate information does not expand product access
-        rights, source-data licenses, or third-party permissions.
-      </p>
-    ),
-    id: "links",
-    title: "Product and external links",
-  },
-  {
-    content: (
-      <>
-        <p>
-          We may update this website and these Website Terms. Updates will be
-          published here with a new effective date. Nothing here limits rights
-          that cannot be limited under applicable law.
-        </p>
-        <p>
-          For company questions, corrections, or requests to use materials,
-          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See our{" "}
-          <a href="/privacy">Privacy Policy</a> for how company inquiries are
-          handled.
-        </p>
-      </>
-    ),
-    id: "contact",
-    title: "Updates and contact",
   },
 ];
-
-export default function TermsPage() {
+export default function Terms() {
   return (
     <LegalPage
-      introduction="Terms for this corporate website and its information. Olympus Atlas product access is covered separately."
+      title="Website terms"
+      introduction="Using our public website, product preview and demo-request form."
       sections={sections}
-      title="Website Terms"
     />
   );
 }

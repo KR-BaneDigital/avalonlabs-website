@@ -1,211 +1,197 @@
 import { LegalPage, type LegalSection } from "@/components/site/legal-page";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site-metadata";
-
 export const metadata = pageMetadata(
   "Privacy Policy | Avalon Labs",
-  "How Avalon Labs LLC handles information from its corporate website and company inquiries, and how to make a privacy request.",
+  "How Avalon Labs handles website visits, business inquiries and demo requests.",
   "/privacy"
 );
-
 const sections: LegalSection[] = [
   {
-    content: (
-      <>
-        <p>
-          Avalon Labs LLC is a Delaware limited liability company and the
-          operator of Olympus Atlas. This Privacy Policy covers visits to
-          avalonlabs.ai and www.avalonlabs.ai and company inquiries sent to
-          Avalon Labs.
-        </p>
-        <p>
-          Olympus Atlas is a product operated by the same company. Its account
-          information, saved workspaces, and product interactions are covered by{" "}
-          <a href="https://www.olympusatlas.com/privacy">
-            Olympus Atlas&apos;s privacy notice
-          </a>
-          . Contact{" "}
-          <a href="https://www.olympusatlas.com/contact">Atlas support</a> for
-          product privacy questions and choices. Different brand names do not,
-          by themselves, mean separate legal operators or isolated information
-          systems.
-        </p>
-      </>
-    ),
     id: "scope",
     title: "Who we are and what this notice covers",
-  },
-  {
     content: (
       <>
-        <ul>
-          <li>
-            <strong>Website requests.</strong> Our hosting provider processes
-            technical request information, which can include an IP address,
-            browser or device information, requested URL, request time, and
-            security or error information.
-          </li>
-          <li>
-            <strong>Company inquiries.</strong> When you email us, we receive
-            your email address, name if supplied, message, attachments, and the
-            correspondence needed to respond and follow up.
-          </li>
-        </ul>
         <p>
-          This corporate website does not offer user accounts, payments, or an
-          on-site inquiry form. Its email links open your own email application.
-          Please do not include passwords, financial account credentials, or
-          information that is unnecessary for your inquiry.
+          Avalon Labs LLC is a Delaware limited liability company. This notice
+          covers avalonlabs.ai, company correspondence and business demo
+          requests for our practice software and growth services.
+        </p>
+        <p>
+          The public website is for practice teams and business inquiries. It is
+          not a patient portal or appointment-intake channel. Patient-data
+          processing within a contracted practice service is governed by the
+          applicable service arrangements, business associate agreements and
+          practice notices.
         </p>
       </>
     ),
+  },
+  {
     id: "information",
-    title: "Information handled here",
-  },
-  {
+    title: "Information we receive",
     content: (
       <>
         <p>
-          Technical information supports website delivery, troubleshooting, and
-          security. Company inquiry information is used to respond to your
-          message and follow up on that conversation. Sending a company inquiry
-          does not enroll you in a marketing list or CRM.
+          Website delivery and security involve technical information such as IP
+          address, browser details, requested pages and request time.
         </p>
         <p>
-          This statement is limited to this corporate website and its inquiry
-          channel. Marketing and advertising uses of Olympus Atlas customer
-          information are planned, but are not active as of this notice&apos;s
-          effective date. Any such use would need to be reflected in
-          Atlas&apos;s own privacy information and applicable choices before it
-          begins; this notice does not authorize that future use.
+          The demo form collects your name, work email, practice or company,
+          location count, priorities and contact consent. You can also provide a
+          role, phone, website, EHR name and a business-workflow message. We
+          store the request time, a submission reference and the status of our
+          follow-up.
+        </p>
+        <p>
+          Please do not submit patient information, medical details, passwords
+          or API credentials. The interactive calendar on the homepage uses
+          illustrative providers and times; selections do not book an
+          appointment or create a patient record.
         </p>
       </>
     ),
-    id: "purposes",
-    title: "How company-site information is used",
   },
   {
+    id: "source",
+    title: "Campaign information and browser storage",
     content: (
       <>
         <p>
-          Vercel hosts this website and processes the technical information
-          needed to serve and protect it. Resend handles email sent to the
-          company inquiry address. Company email correspondence is handled
-          through Google Workspace. Email handling can involve message content,
-          attachments, addressing information, and delivery records.
+          We use session storage to remember the first page of your visit and,
+          when present, campaign parameters and advertising click identifiers. A
+          demo request can include that source information, a referrer and a
+          session timestamp so we can understand where business inquiries came
+          from.
         </p>
         <p>
-          Company personnel handling your inquiry may access that
-          correspondence. Information may also be disclosed where legally
-          required or needed to address fraud, abuse, or a security incident.
-          Service providers may process information in the United States and
-          other countries where they operate.
+          We retain recognized UTM parameters and gclid, gbraid or wbraid
+          values. Other query parameters and URL fragments are excluded from the
+          stored landing-page and referrer URLs. Browser session storage
+          normally ends with the browser session; saved demo-request information
+          is retained separately.
         </p>
         <p>
-          Information about those providers is available in the{" "}
+          This public website does not currently run advertising pixels,
+          third-party visitor analytics or session replay. Storing a campaign
+          identifier does not mean we send it back to an advertising network.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "use",
+    title: "How we use inquiry information",
+    content: (
+      <>
+        <p>
+          We use business inquiries to arrange demos, respond to questions,
+          scope a possible engagement and follow up on that conversation.
+          Request information is available to authorized personnel in our
+          administrative inbox. Contacting us does not automatically enroll you
+          in a marketing newsletter or purchase a subscription.
+        </p>
+        <p>
+          We also use technical information and submission controls to operate
+          the website, prevent abuse and diagnose failures. We do not sell
+          demo-request information or use it to train a general-purpose AI
+          model.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "providers",
+    title: "Service providers and access",
+    content: (
+      <>
+        <p>
+          Vercel hosts this website and the administrative application. Neon
+          provides the database used for demo-request records. Resend supports
+          company email handling, and Google Workspace handles company
+          correspondence. Authorized personnel may access the information needed
+          to respond and administer the service.
+        </p>
+        <p>
+          Provider information is available in the{" "}
           <a href="https://vercel.com/legal/privacy-notice">
             Vercel privacy notice
           </a>
-          ,{" "}
+          , <a href="https://neon.com/privacy-policy">Neon privacy policy</a>,{" "}
           <a href="https://resend.com/legal/privacy-policy">
             Resend privacy policy
-          </a>
-          , and{" "}
+          </a>{" "}
+          and{" "}
           <a href="https://cloud.google.com/terms/cloud-privacy-notice">
             Google Cloud Privacy Notice
           </a>
           .
         </p>
+        <p>
+          We may disclose information when legally required or needed to protect
+          against fraud, abuse or security incidents. Service providers may
+          process information in the United States or other countries where they
+          operate. We use access controls and reasonable safeguards, but no
+          online service can guarantee absolute security.
+        </p>
       </>
     ),
-    id: "providers",
-    title: "Company access and service providers",
   },
   {
-    content: (
-      <>
-        <p>
-          The current Avalon corporate website does not run visitor analytics
-          scripts, advertising pixels, or session-recording tools. It does not
-          provide an account login or set application cookies for an account.
-          Hosting and security services still process technical requests.
-        </p>
-        <p>
-          There are no optional tracking tools on this corporate website to turn
-          on or off. Olympus Atlas has separate product practices and privacy
-          choices. Following a link to Atlas or another website takes you to
-          that site&apos;s information practices.
-        </p>
-      </>
-    ),
-    id: "cookies",
-    title: "Cookies and tracking on this website",
-  },
-  {
-    content: (
-      <>
-        <p>
-          We retain company correspondence for responding to and following up on
-          inquiries and for relevant business records or legal obligations. The
-          appropriate period depends on the nature of the correspondence,
-          whether the matter is still open, and applicable obligations.
-          Technical logs and provider copies follow the relevant service
-          settings and retention arrangements.
-        </p>
-        <p>
-          You can request deletion of inquiry information. A request may require
-          separate checks of mailbox, email-service, and backup records; this
-          notice does not promise immediate removal from every system.
-        </p>
-      </>
-    ),
     id: "retention",
-    title: "Retention",
-  },
-  {
+    title: "Retention and your choices",
     content: (
       <>
+        <p>
+          We retain inquiry records while needed for responding, follow-up and
+          relevant business or legal records. Retention depends on whether the
+          discussion is active, an engagement follows and applicable
+          obligations. Provider logs, mailbox copies and backups have separate
+          retention arrangements.
+        </p>
+        <p>
+          You may ask us to correct or delete inquiry information or stop
+          contacting you. We may need to verify your identity and may retain
+          information required for legal, security or recordkeeping reasons. A
+          deletion request may require checks across the inbox, correspondence
+          and backups.
+        </p>
         <p>
           Email{" "}
           <a href={`mailto:${CONTACT_EMAIL}?subject=Privacy%20request`}>
             {CONTACT_EMAIL}
           </a>{" "}
-          with a privacy question or a request to access, correct, or delete
-          information from a company inquiry. Tell us which correspondence or
-          information your request concerns. We may need to verify your identity
-          before disclosing or deleting information.
-        </p>
-        <p>
-          Your rights and any exceptions depend on applicable law. If we cannot
-          fulfill a request, you may ask us to explain and review the decision.
-          For Olympus Atlas account, marketing, advertising, or product-data
-          requests, contact{" "}
-          <a href="https://www.olympusatlas.com/contact">Atlas support</a>.
+          to make a request. Privacy rights and exceptions depend on applicable
+          law.
         </p>
       </>
     ),
-    id: "requests",
-    title: "Privacy questions and requests",
   },
   {
-    content: (
-      <p>
-        We will publish updates here with an updated effective date when this
-        website&apos;s information practices change. Changes to a notice do not
-        override rights or choices that apply to information already collected.
-      </p>
-    ),
     id: "updates",
-    title: "Changes to this notice",
+    title: "Changes and questions",
+    content: (
+      <>
+        <p>
+          We will update this notice when the website's practices change and
+          show the effective date above. Changes do not override rights or
+          choices that apply to previously collected information.
+        </p>
+        <p>
+          Send questions to{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Do not
+          include patient records or secret credentials in ordinary email.
+        </p>
+      </>
+    ),
   },
 ];
-
-export default function PrivacyPage() {
+export default function Privacy() {
   return (
     <LegalPage
-      introduction="Information about this company website, company email inquiries, and your privacy requests."
+      title="Privacy policy"
+      introduction="How we handle visits, business inquiries and demo requests."
       sections={sections}
-      title="Privacy Policy"
     />
   );
 }

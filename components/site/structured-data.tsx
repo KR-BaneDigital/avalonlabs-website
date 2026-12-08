@@ -12,19 +12,6 @@ const structuredData = {
     {
       "@id": `${SITE_URL}/#organization`,
       "@type": "Organization",
-      brand: [
-        {
-          "@type": "Brand",
-          name: "Olympus Atlas",
-          url: "https://www.olympusatlas.com",
-        },
-        {
-          "@type": "Brand",
-          description: "A crypto whale-watching system in development.",
-          name: "Blackfin Compass",
-          url: "https://blackfincompass.com",
-        },
-      ],
       description: SITE_DESCRIPTION,
       email: CONTACT_EMAIL,
       legalName: "Avalon Labs LLC",

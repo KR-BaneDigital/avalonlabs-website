@@ -1,43 +1,49 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { LogoLockup } from "./logo";
 export function SiteFooter() {
   return (
-    <footer className="border-foreground border-t">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-12">
-        <div className="flex flex-col gap-3 md:col-span-5">
-          <p className="font-medium">Avalon Labs LLC</p>
-          <p className="max-w-md text-muted-foreground text-sm leading-relaxed">
-            Avalon Labs LLC is a Delaware limited liability company and the
-            operator of Olympus Atlas.
+    <footer className="border-t">
+      <div className="site-wrap grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <LogoLockup />
+          <p className="mt-5 max-w-xs text-sm text-muted-foreground leading-relaxed">
+            Practice software and growth services, brought together by Avalon
+            Labs LLC.
           </p>
-          <p className="font-mono text-muted-foreground text-xs">
-            © 2026 Avalon Labs LLC
-          </p>
-        </div>
-        <div className="flex flex-col gap-6 md:col-span-6 md:col-start-7">
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <li>
-                <a className="underline underline-offset-4" href="/privacy">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a className="underline underline-offset-4" href="/terms">
-                  Website Terms
-                </a>
-              </li>
-              <li>
-                <a className="underline underline-offset-4" href="/#contact">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            The information on this website is for general informational
-            purposes. It does not constitute personalized investment advice or
-            an offer to buy or sell securities.
+          <p className="mt-5 text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Avalon Labs LLC
           </p>
         </div>
+        <nav
+          aria-label="Product footer"
+          className="flex flex-col items-start gap-3 text-sm"
+        >
+          <span className="eyebrow mb-1">Explore</span>
+          <a href="/platform">Platform</a>
+          <a href="/integrations">Integrations</a>
+          <a href="/services">Growth services</a>
+          <a href="/security">Security</a>
+          <a href="https://practicerelay.vercel.app/login">
+            Client sign in ↗
+          </a>
+        </nav>
+        <nav
+          aria-label="Company footer"
+          className="flex flex-col items-start gap-3 text-sm"
+        >
+          <span className="eyebrow mb-1">Let’s talk</span>
+          <a href="/request-demo">Request a demo</a>
+          <a className="break-all" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Website terms</a>
+        </nav>
+      </div>
+      <div className="site-wrap border-t py-5 text-xs text-muted-foreground leading-relaxed">
+        Avalon Labs LLC is a Delaware limited liability company. The practice
+        platform is in private pilot. This website is for practice teams and
+        business inquiries.
       </div>
     </footer>
   );
