@@ -22,7 +22,7 @@ The website enforces origin, content type, consent, honeypot and streamed body-s
 
 Session storage preserves first-touch business-inquiry attribution across website pages. Only recognized campaign identifiers and sanitized landing/referrer URLs are sent. Unknown query parameters and fragments are excluded. No third-party advertising, analytics or session-replay script is introduced.
 
-Demo-request email notifications remain unconfigured in the central inbox. The form promises a saved request, not a sent email. Existing Resend company-email forwarding is retained without modification.
+Demo-request notifications are active for kyle@banedigital.com. The central portal saves a durable outbox entry with each new request, and the website's signed internal endpoint sends a fixed, minimal email through the existing Resend account. Only an opaque reference and a fixed template cross this boundary. Provider acceptance is tracked in the admin inbox. Existing company-email forwarding is retained. A separate five-minute website monitor alerts Kyle when the portal health check fails.
 
 ## Release checks
 
