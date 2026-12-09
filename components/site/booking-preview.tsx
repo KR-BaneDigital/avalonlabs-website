@@ -167,8 +167,8 @@ export function BookingPreview() {
                   continues to request this time. This preview doesn’t reserve
                   an appointment.
                 </p>
-                <a href="/request-demo" className="text-link mt-3 inline-block">
-                  See how this fits your practice →
+                <a href="/waitlist" className="text-link mt-3 inline-block">
+                  Join the Nexus waitlist →
                 </a>
               </>
             ) : (

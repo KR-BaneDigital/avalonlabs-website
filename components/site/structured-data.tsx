@@ -25,6 +25,16 @@ const structuredData = {
       url: `${SITE_URL}/`,
     },
     {
+      "@id": `${SITE_URL}/nexus#software`,
+      "@type": "SoftwareApplication",
+      name: "Avalon Nexus",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      description: SITE_DESCRIPTION,
+      url: `${SITE_URL}/nexus`,
+    },
+    {
       "@id": `${SITE_URL}/#website`,
       "@type": "WebSite",
       alternateName: "Avalon Labs LLC",
@@ -37,7 +47,7 @@ const structuredData = {
     {
       "@id": `${SITE_URL}/#webpage`,
       "@type": "WebPage",
-      about: { "@id": `${SITE_URL}/#organization` },
+      about: { "@id": `${SITE_URL}/nexus#software` },
       description: SITE_DESCRIPTION,
       inLanguage: "en-US",
       isPartOf: { "@id": `${SITE_URL}/#website` },

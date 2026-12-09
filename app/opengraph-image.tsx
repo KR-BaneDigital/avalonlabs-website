@@ -47,13 +47,13 @@ export default async function OpenGraphImage() {
             maxWidth: 950,
           }}
         >
-          From first click to confirmed care.
+          Avalon Nexus
         </div>
         <div style={{ color: "#5c676c", fontSize: 28 }}>
-          Practice software & growth
+          One platform for specialty practices
         </div>
         <div style={{ color: "#12474b", fontSize: 23 }}>
-          Booking, calendars and connected practice workflows
+          Scheduling, patient communication, reviews and marketing
         </div>
       </div>
       <div
@@ -66,7 +66,7 @@ export default async function OpenGraphImage() {
           paddingTop: 24,
         }}
       >
-        <span>Explore the platform. Request a demo.</span>
+        <span>Coming soon · Join the waitlist</span>
         <span>avalonlabs.ai</span>
       </div>
     </div>,

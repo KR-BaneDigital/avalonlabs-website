@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.avalonlabs.ai";
 export const SITE_NAME = "Avalon Labs";
-export const SITE_TITLE = "Avalon Labs | Practice Software & Growth";
+export const SITE_TITLE = "Avalon Nexus | Practice Software by Avalon Labs";
 export const SITE_DESCRIPTION =
-  "A connected experience for specialty practices: customized booking, clinic workflows, EHR integration and practice growth. Explore the platform and request a demo.";
-export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261208";
+  "Avalon Nexus brings scheduling, patient communication, reputation and marketing together for specialty practices. Coming soon from Avalon Labs. Join the waitlist.";
+export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261209";
 export const SOCIAL_IMAGE_ALT =
-  "Avalon Labs — from first click to confirmed care. Practice software and growth.";
+  "Avalon Nexus by Avalon Labs. Coming soon for specialty medical practices.";
 
 export function pageMetadata(
   title: string,
@@ -42,4 +42,32 @@ export function pageMetadata(
       title,
     },
   };
+}
+
+export type LegacyPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+// Preserve campaign attribution from older ads and bookmarks.
+export async function campaignDestination(
+  path: string,
+  { searchParams }: LegacyPageProps
+) {
+  const source = await searchParams;
+  const query = new URLSearchParams();
+  for (const key of [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "gclid",
+    "gbraid",
+    "wbraid",
+  ]) {
+    const value = source[key];
+    const first = Array.isArray(value) ? value[0] : value;
+    if (first) query.set(key, first.slice(0, 500));
+  }
+  return query.size ? path + "?" + query.toString() : path;
 }

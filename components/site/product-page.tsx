@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
-import { DemoCallout } from "./saas-sections";
+import { WaitlistCallout } from "./saas-sections";
 export function ProductPage({
   eyebrow,
   title,
@@ -25,9 +25,12 @@ export function ProductPage({
           <p className="mt-7 max-w-2xl text-lg text-muted-foreground leading-relaxed">
             {intro}
           </p>
+          <a className="button-primary mt-8" href="/waitlist">
+            Join the waitlist
+          </a>
         </header>
         {children}
-        <DemoCallout />
+        <WaitlistCallout />
       </main>
       <SiteFooter />
     </>

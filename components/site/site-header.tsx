@@ -5,7 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { LogoLockup } from "./logo";
 
 const NAV = [
-  { href: "/platform", label: "Platform" },
+  { href: "/nexus", label: "Avalon Nexus" },
   { href: "/integrations", label: "Integrations" },
   { href: "/services", label: "Growth services" },
   { href: "/security", label: "Security" },
@@ -50,10 +50,10 @@ export function SiteHeader() {
             ))}
           </ul>
           <a
-            className="rounded-sm border border-foreground px-4 py-2 font-medium text-sm transition-colors hover:bg-foreground hover:text-background"
-            href="/request-demo"
+            className="rounded-sm bg-primary px-5 py-3 font-medium text-sm text-white hover:bg-foreground"
+            href="/waitlist"
           >
-            Request a demo
+            Join the waitlist
           </a>
         </nav>
         <button
@@ -82,7 +82,7 @@ export function SiteHeader() {
         <ul className="flex flex-col">
           {[
             ...NAV,
-            { href: "/request-demo", label: "Request a demo" },
+            { href: "/waitlist", label: "Join the waitlist" },
             {
               href: "https://practicerelay.vercel.app/login",
               label: "Client sign in",

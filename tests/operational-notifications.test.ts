@@ -14,6 +14,9 @@ test('rejects unsigned, modified, stale and malformed notification requests',()=
 test('only accepts fixed operational templates, never recipient, URL or form content',()=>{
  const p={id:randomUUID(),kind:'demo_request',code:'new_demo',reference:randomUUID()};
  assert.deepEqual(parseNotice(p),p);
+ const waitlist={...p,code:'new_waitlist'};
+ assert.deepEqual(parseNotice(waitlist),waitlist);
+ assert.equal(parseNotice({...waitlist,kind:'security_alert'}),null);
  for(const extra of [{to:'someone@example.com'},{text:'private text'},{url:'https://attacker.example'}])assert.equal(parseNotice({...p,...extra}),null);
  assert.equal(parseNotice({...p,code:'arbitrary'}),null);
  assert.equal(parseNotice({...p,kind:'security_alert'}),null);

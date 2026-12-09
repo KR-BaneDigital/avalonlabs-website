@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site-metadata";
 export const metadata = pageMetadata(
   "Privacy Policy | Avalon Labs",
-  "How Avalon Labs handles website visits, business inquiries and demo requests.",
+  "How Avalon Labs handles website visits, business inquiries and the Nexus waitlist.",
   "/privacy"
 );
 const sections: LegalSection[] = [
@@ -14,8 +14,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           Avalon Labs LLC is a Delaware limited liability company. This notice
-          covers avalonlabs.ai, company correspondence and business demo
-          requests for our practice software and growth services.
+          covers avalonlabs.ai, company correspondence, business inquiries and
+          the Avalon Nexus waitlist.
         </p>
         <p>
           The public website is for practice teams and business inquiries. It is
@@ -37,17 +37,15 @@ const sections: LegalSection[] = [
           address, browser details, requested pages and request time.
         </p>
         <p>
-          The demo form collects your name, work email, practice or company,
-          location count, priorities and contact consent. You can also provide a
-          role, phone, website, EHR name and a business-workflow message. We
-          store the request time, a submission reference and the status of our
-          follow-up.
+          The waitlist form collects your name, work email, practice name and
+          permission to contact you about Nexus availability. We record the
+          submission time and details needed to manage follow-up. Earlier demo
+          inquiries may include additional business details you supplied.
         </p>
         <p>
           Please do not submit patient information, medical details, passwords
-          or API credentials. The interactive calendar on the homepage uses
-          illustrative providers and times; selections do not book an
-          appointment or create a patient record.
+          or API credentials. The interactive calendar uses sample providers and
+          appointment times.
         </p>
       </>
     ),
@@ -60,7 +58,7 @@ const sections: LegalSection[] = [
         <p>
           We use session storage to remember the first page of your visit and,
           when present, campaign parameters and advertising click identifiers. A
-          demo request can include that source information, a referrer and a
+          waitlist signup can include that source information, a referrer and a
           session timestamp so we can understand where business inquiries came
           from.
         </p>
@@ -68,8 +66,8 @@ const sections: LegalSection[] = [
           We retain recognized UTM parameters and gclid, gbraid or wbraid
           values. Other query parameters and URL fragments are excluded from the
           stored landing-page and referrer URLs. Browser session storage
-          normally ends with the browser session; saved demo-request information
-          is retained separately.
+          normally ends with the browser session. Saved inquiry information is
+          retained separately.
         </p>
         <p>
           This public website does not currently run advertising pixels,
@@ -85,17 +83,18 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          We use business inquiries to arrange demos, respond to questions,
-          scope a possible engagement and follow up on that conversation.
-          Request information is available to authorized personnel in our
-          administrative inbox. Contacting us does not automatically enroll you
-          in a marketing newsletter or purchase a subscription.
+          We use waitlist details to contact you about Nexus availability. You
+          can leave the waitlist by emailing us at the address below. We use
+          other business inquiries to respond to questions, scope a possible
+          engagement and follow up on that conversation. Request information is
+          available to authorized personnel in our administrative inbox.
+          Contacting us does not automatically enroll you in a marketing
+          newsletter or purchase a subscription.
         </p>
         <p>
           We also use technical information and submission controls to operate
           the website, prevent abuse and diagnose failures. We do not sell
-          demo-request information or use it to train a general-purpose AI
-          model.
+          inquiry information or use it to train a general-purpose AI model.
         </p>
       </>
     ),
@@ -107,10 +106,10 @@ const sections: LegalSection[] = [
       <>
         <p>
           Vercel hosts this website and the administrative application. Neon
-          provides the database used for demo-request records. Resend supports
-          company email handling, and Google Workspace handles company
-          correspondence. Authorized personnel may access the information needed
-          to respond and administer the service.
+          provides the database used for waitlist and business inquiry records.
+          Resend supports company email handling, and Google Workspace handles
+          company correspondence. Authorized personnel may access the
+          information needed to respond and administer the service.
         </p>
         <p>
           Provider information is available in the{" "}
@@ -143,9 +142,9 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          We retain inquiry records while needed for responding, follow-up and
-          relevant business or legal records. Retention depends on whether the
-          discussion is active, an engagement follows and applicable
+          We retain inquiry records while needed for waitlist updates, follow-up
+          and relevant business or legal records. Retention depends on whether
+          the discussion is active, an engagement follows and applicable
           obligations. Provider logs, mailbox copies and backups have separate
           retention arrangements.
         </p>
@@ -190,7 +189,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      introduction="How we handle visits, business inquiries and demo requests."
+      introduction="How we handle visits, business inquiries and the Nexus waitlist."
       sections={sections}
     />
   );

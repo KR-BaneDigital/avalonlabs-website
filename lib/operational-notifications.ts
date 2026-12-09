@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { Resend } from 'resend';
 
 const explanations = {
+  new_waitlist: 'A practice joined the Avalon Nexus waitlist. Sign in to the administrator inbox to review the signup.',
   new_demo: 'A new demo request is saved in the administrator inbox. Sign in to review the contact details and respond.',
   auth_failure_spike: 'At least 10 unsuccessful password or MFA attempts were recorded within 15 minutes. Review the security log. This alert indicates suspicious activity, not a confirmed breach.',
   access_changed: 'An administrator changed staff access or issued an invitation. Review the security log and confirm this was expected.',
@@ -21,12 +22,12 @@ export function parseNotice(value: unknown): Notification | null {
   const p=value as Record<string,unknown>;
   if(Object.keys(p).sort().join(',')!=='code,id,kind,reference' || typeof p.id!=='string' || !/^[a-f0-9-]{36}$/.test(p.id) || typeof p.reference!=='string' || !/^[a-zA-Z0-9:_-]{1,100}$/.test(p.reference) || typeof p.code!=='string' || !Object.hasOwn(explanations,p.code))return null;
   if(p.kind!=='demo_request'&&p.kind!=='security_alert')return null;
-  if((p.kind==='demo_request')!==(p.code==='new_demo'))return null;
+  if((p.kind==='demo_request')!==(p.code==='new_demo'||p.code==='new_waitlist'))return null;
   return p as Notification;
 }
 export async function deliverNotice(p: Notification) {
   if(!process.env.RESEND_API_KEY)throw new Error('mail_unconfigured');
-  const subject=p.kind==='demo_request'?'Avalon Labs — new demo request':p.code==='notification_test'?'Avalon Labs — email alert test':'Avalon Labs — security / service alert';
+  const subject=p.code==='new_waitlist'?'Avalon Nexus — new waitlist signup':p.kind==='demo_request'?'Avalon Labs — new demo request':p.code==='notification_test'?'Avalon Labs — email alert test':'Avalon Labs — security / service alert';
   // Fixed destination and plain text templates. No form content, passwords,
   // patient data, logs or caller-supplied URLs cross this service boundary.
   const {data,error}=await new Resend(process.env.RESEND_API_KEY).emails.send({from:'Avalon Labs <inquiries@avalonlabs.ai>',to:['kyle@banedigital.com'],subject,text:`${explanations[p.code]}\n\nReference: ${p.reference}\n\nOpen the secure portal: https://practicerelay.vercel.app/login\n\nAvalon Labs LLC`},{idempotencyKey:`avalon-notice/${p.id}`});

@@ -7,8 +7,8 @@ export function SiteFooter() {
         <div>
           <LogoLockup />
           <p className="mt-5 max-w-xs text-sm text-muted-foreground leading-relaxed">
-            Practice software and growth services, brought together by Avalon
-            Labs LLC.
+            Avalon Nexus brings patient access, practice operations and
+            marketing together for specialty practices.
           </p>
           <p className="mt-5 text-sm text-muted-foreground">
             © {new Date().getFullYear()} Avalon Labs LLC
@@ -19,20 +19,18 @@ export function SiteFooter() {
           className="flex flex-col items-start gap-3 text-sm"
         >
           <span className="eyebrow mb-1">Explore</span>
-          <a href="/platform">Platform</a>
+          <a href="/nexus">Avalon Nexus</a>
           <a href="/integrations">Integrations</a>
           <a href="/services">Growth services</a>
           <a href="/security">Security</a>
-          <a href="https://practicerelay.vercel.app/login">
-            Client sign in ↗
-          </a>
+          <a href="https://practicerelay.vercel.app/login">Client sign in ↗</a>
         </nav>
         <nav
           aria-label="Company footer"
           className="flex flex-col items-start gap-3 text-sm"
         >
           <span className="eyebrow mb-1">Let’s talk</span>
-          <a href="/request-demo">Request a demo</a>
+          <a href="/waitlist">Join the waitlist</a>
           <a className="break-all" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
@@ -41,9 +39,8 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="site-wrap border-t py-5 text-xs text-muted-foreground leading-relaxed">
-        Avalon Labs LLC is a Delaware limited liability company. The practice
-        platform is in private pilot. This website is for practice teams and
-        business inquiries.
+        Avalon Labs LLC is a Delaware limited liability company. Avalon Nexus is
+        coming soon. This website is for practice teams and business inquiries.
       </div>
     </footer>
   );

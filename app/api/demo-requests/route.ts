@@ -22,13 +22,13 @@ export async function POST(request: Request) {
     allowed.add("http://127.0.0.1:3200");
   }
   if (!allowed.has(request.headers.get("origin") ?? "")) {
-    return reply({ error: "Please submit through the Avalon demo form." }, 403);
+    return reply({ error: "Please submit through Avalon Labs." }, 403);
   }
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
     return reply(
       {
         error:
-          "Demo requests are disabled on preview deployments. Please use www.avalonlabs.ai.",
+          "Submissions are disabled on preview deployments. Please use www.avalonlabs.ai.",
       },
       503
     );
@@ -76,10 +76,16 @@ export async function POST(request: Request) {
     return reply({ error: "Invalid request. Please try again." }, 400);
   }
   try {
-    const upstream = await fetch(`${INBOX_ORIGIN}/api/demo-requests`, {
+    const inbox =
+      !process.env.VERCEL &&
+      !process.env.VERCEL_ENV &&
+      process.env.NODE_ENV === "development"
+        ? "http://127.0.0.1:3100"
+        : INBOX_ORIGIN;
+    const upstream = await fetch(`${inbox}/api/demo-requests`, {
       method: "POST",
       redirect: "error",
-      headers: { "content-type": "application/json", origin: INBOX_ORIGIN },
+      headers: { "content-type": "application/json", origin: inbox },
       body: JSON.stringify(input),
       cache: "no-store",
       signal: AbortSignal.timeout(20000),
@@ -101,7 +107,7 @@ export async function POST(request: Request) {
       return reply(
         {
           error:
-            "Please check the required fields and website address, then try again.",
+            "Please check the required fields and your email address, then try again.",
         },
         400
       );
@@ -114,6 +120,16 @@ export async function POST(request: Request) {
         503
       );
     const result: unknown = await upstream.json();
+    if (input.purpose === "waitlist") {
+      if (
+        !result ||
+        typeof result !== "object" ||
+        !("joined" in result) ||
+        result.joined !== true
+      )
+        throw new Error("Invalid waitlist response");
+      return reply({ joined: true }, 201);
+    }
     if (
       !result ||
       typeof result !== "object" ||

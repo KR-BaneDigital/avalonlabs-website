@@ -139,3 +139,28 @@ test("attribution excludes arbitrary query fields and fragments", () => {
     }
   );
 });
+
+test("waitlist success requires an explicit saved signup and keeps references private", async () => {
+  const signup = {
+    purpose: "waitlist",
+    name: payload.name,
+    practice: payload.practice,
+    email: payload.email,
+    consent: true,
+    companyWebsite: "",
+    submissionKey: id,
+    attribution: { utm_source: "launch" },
+  };
+  let saved = false;
+  mock.method(globalThis, "fetch", async (_url: string, init: RequestInit) => {
+    assert.deepEqual(JSON.parse(init.body as string), signup);
+    return Response.json(saved ? { joined: true, id } : { id }, {
+      status: 201,
+    });
+  });
+  assert.equal((await POST(request(signup))).status, 503);
+  saved = true;
+  const response = await POST(request(signup));
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { joined: true });
+});

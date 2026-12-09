@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site-metadata";
 export const metadata = pageMetadata(
   "Website Terms | Avalon Labs",
-  "Terms for the Avalon Labs practice software website, illustrative demos and business inquiries.",
+  "Terms for the Avalon Labs practice software website, product previews and waitlist.",
   "/terms"
 );
 const sections: LegalSection[] = [
@@ -18,8 +18,8 @@ const sections: LegalSection[] = [
           business inquiry features.
         </p>
         <p>
-          Platform access and managed services require a separate agreement. A
-          demo request does not create a paid subscription, reserve
+          Platform access and managed services require a separate agreement.
+          Joining the waitlist does not create a paid subscription, reserve
           implementation capacity or authorize access to patient information.
         </p>
       </>
@@ -31,15 +31,15 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          The practice platform is in private pilot. Pages distinguish pilot
-          features, integrations in development and planned capabilities.
-          Roadmap items are not a promise of availability by a particular date.
+          Avalon Nexus is in development. Joining the waitlist lets us contact
+          you about availability. Features, integrations and release timing may
+          change.
         </p>
         <p>
-          The homepage booking preview is illustrative. Its providers and times
-          are not real availability and cannot be used to book care. Live
-          integrations require practice authorization, validation and the
-          applicable contractual arrangements.
+          The booking preview is illustrative. Its providers and times are not
+          real availability and cannot be used to book care. Live integrations
+          require practice authorization, validation and the applicable
+          contractual arrangements.
         </p>
         <p>
           Third-party names identify intended integrations and do not imply
@@ -111,7 +111,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Website terms"
-      introduction="Using our public website, product preview and demo-request form."
+      introduction="Using our public website, product preview and Nexus waitlist."
       sections={sections}
     />
   );

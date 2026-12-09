@@ -2,23 +2,23 @@ import { ProductPage, FeatureRows } from "@/components/site/product-page";
 import { pageMetadata } from "@/lib/site-metadata";
 import { CONTACT_EMAIL } from "@/lib/contact";
 export const metadata = pageMetadata(
-  "Security & Patient Data | Avalon Labs",
+  "Security & Patient Data | Avalon Nexus",
   "How the practice platform approaches access control, isolation, audit history and patient-data readiness.",
   "/security"
 );
 export default function Security() {
   return (
     <ProductPage
-      eyebrow="Security & trust"
-      title="Patient data deserves deliberate boundaries."
-      intro="Security is part of the workflow: who can access a practice, what an integration can read, and what must be verified before patient data is enabled."
+      eyebrow="Avalon Nexus · Security"
+      title="How Nexus protects practice data"
+      intro="Before a practice connects patient records, we review staff permissions, integration access and the agreements covering each service."
     >
       <div className="site-wrap pb-16">
         <FeatureRows
           rows={[
             {
               title: "Access matched to responsibility",
-              status: "Implemented foundation",
+
               copy: "The platform uses invitation-based access, multifactor authentication for its workspaces and role-based practice permissions.",
               points: [
                 "Separate operator and clinic roles",
@@ -28,7 +28,7 @@ export default function Security() {
             },
             {
               title: "Isolation & traceability",
-              status: "Implemented foundation",
+
               copy: "Practice data is scoped at the database level. Administrative changes and workflow actions are recorded so activity can be reviewed.",
               points: [
                 "Postgres row-level tenant isolation",
@@ -48,12 +48,12 @@ export default function Security() {
             },
             {
               title: "Current assurance status",
-              status: "Private pilot",
-              copy: "We are not presenting the platform as SOC 2 attested or as having completed every HIPAA obligation. Contractual coverage, operating procedures and integration acceptance are part of the rollout review.",
+              status: "Prelaunch",
+              copy: "SOC 2 attestation is pending. HIPAA readiness depends on contractual coverage, operating procedures and verification of each integration.",
               points: [
                 "Ask for the current readiness and subprocessor information",
                 "Integration availability is confirmed in your scope",
-                "A vendor BAA alone is not a complete compliance program",
+                "Review the responsibilities of the practice and its service providers",
               ],
             },
           ]}
