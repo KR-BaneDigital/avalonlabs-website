@@ -44,12 +44,6 @@
   }
 }
 
-@keyframes rosette-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -61,11 +55,6 @@
   }
 }
 
-.rosette-spin {
-  transform-origin: center;
-  animation: rosette-spin 240s linear infinite;
-}
-
 .rise {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -74,7 +63,6 @@
   html {
     scroll-behavior: auto;
   }
-  .rosette-spin,
   .rise {
     animation: none;
   }
