@@ -1,4 +1,4 @@
-const INBOX_ORIGIN = "https://practicerelay.vercel.app";
+import { PORTAL_ORIGIN } from "@/lib/portal";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 export const dynamic = "force-dynamic";
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
       !process.env.VERCEL_ENV &&
       process.env.NODE_ENV === "development"
         ? "http://127.0.0.1:3100"
-        : INBOX_ORIGIN;
+        : PORTAL_ORIGIN;
     const upstream = await fetch(`${inbox}/api/demo-requests`, {
       method: "POST",
       redirect: "error",

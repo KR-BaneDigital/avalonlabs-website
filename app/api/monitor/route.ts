@@ -1,3 +1,4 @@
+import { PORTAL_ORIGIN } from '@/lib/portal';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {deliverNotice} from '@/lib/operational-notifications';
 export const runtime='nodejs';
@@ -8,7 +9,7 @@ export async function GET(request:Request){
   const expected=Buffer.from(`Bearer ${secret}`),provided=Buffer.from(request.headers.get('authorization')??'');
   if(expected.length!==provided.length||!timingSafeEqual(expected,provided))return new Response(null,{status:401});
   let healthy=false;
-  try{const r=await fetch('https://practicerelay.vercel.app/api/health',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});healthy=r.ok&&(await r.json()).status==='ok';}catch{/* Send a minimal operational notice, never raw errors. */}
+  try{const r=await fetch(`${PORTAL_ORIGIN}/api/health`,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});healthy=r.ok&&(await r.json()).status==='ok';}catch{/* Send a minimal operational notice, never raw errors. */}
   if(!healthy){
     const day=new Date().toISOString().slice(0,10);const h=createHash('sha256').update(`portal-health:${day}`).digest('hex');
     const id=`${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20,32)}`;

@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
+import { PORTAL_LOGIN } from "@/lib/portal";
 import { LogoLockup } from "./logo";
 
 const NAV = [
@@ -84,8 +85,8 @@ export function SiteHeader() {
             ...NAV,
             { href: "/waitlist", label: "Join the waitlist" },
             {
-              href: "https://practicerelay.vercel.app/login",
-              label: "Client sign in",
+              href: PORTAL_LOGIN,
+              label: "Nexus sign in",
             },
           ].map((item) => (
             <li key={item.href}>

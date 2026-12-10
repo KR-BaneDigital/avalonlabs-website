@@ -1,3 +1,4 @@
+import { PORTAL_LOGIN } from "@/lib/portal";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { LogoLockup } from "./logo";
 export function SiteFooter() {
@@ -23,7 +24,7 @@ export function SiteFooter() {
           <a href="/integrations">Integrations</a>
           <a href="/services">Growth services</a>
           <a href="/security">Security</a>
-          <a href="https://practicerelay.vercel.app/login">Client sign in ↗</a>
+          <a href={PORTAL_LOGIN}>Nexus sign in ↗</a>
         </nav>
         <nav
           aria-label="Company footer"

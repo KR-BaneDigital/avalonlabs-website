@@ -1,12 +1,12 @@
 # Avalon Labs website
 
-Practice SaaS and growth-services website for Avalon Labs LLC at https://www.avalonlabs.ai, deployed from this repository to Vercel. See [current scope and data flow](docs/PRACTICE-SAAS-WEBSITE.md).
+Avalon Nexus product and managed marketing website for Avalon Labs LLC at https://www.avalonlabs.ai, deployed from this repository to Vercel. See [current scope and data flow](docs/PRACTICE-SAAS-WEBSITE.md).
 
 ## Stack and scope
 
 - Next.js App Router, React, TypeScript, and Tailwind CSS.
-- Homepage, interactive illustrative booking, platform, integrations, growth services, security, demo request, privacy and terms pages.
-- Demo requests are stored through the existing PracticeRelay administrative inbox, with rate limits, consent checks and retry deduplication.
+- Homepage, interactive illustrative booking, platform, integrations, growth services, security, waitlist, privacy and terms pages.
+- Waitlist signups and demo requests are stored in the [Avalon Nexus administrator inbox](https://nexus.avalonlabs.ai/admin/demo-requests), with rate limits, consent checks and retry deduplication.
 - Resend receives company inquiries and forwards them to Kyle's mailbox.
 - No public website accounts, payments, chatbot, advertising pixels or third-party visitor analytics. Patient records are not part of this website.
 
@@ -36,7 +36,7 @@ pnpm audit
 
 - `components/site/saas-sections.tsx`: practice workflows, service positioning and roadmap.
 - `components/site/booking-preview.tsx`: illustrative booking interaction, never real appointments.
-- `components/site/demo-form.tsx` and `app/api/demo-requests/route.ts`: business inquiries to the central inbox.
+- `components/site/waitlist-form.tsx` and `app/api/demo-requests/route.ts`: business inquiries to the central inbox.
 - `components/site/hero.tsx`: homepage introduction.
 - `lib/contact.ts`: public inquiry address.
 - `lib/site-metadata.ts`: titles, descriptions, canonical origin, and sharing-image metadata.

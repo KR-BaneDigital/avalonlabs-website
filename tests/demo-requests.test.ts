@@ -43,10 +43,10 @@ test("persists in the fixed admin inbox and returns the saved reference", async 
   let calls = 0;
   mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
     calls++;
-    assert.equal(url, "https://practicerelay.vercel.app/api/demo-requests");
+    assert.equal(url, "https://nexus.avalonlabs.ai/api/demo-requests");
     assert.equal(
       (init.headers as Record<string, string>).origin,
-      "https://practicerelay.vercel.app"
+      "https://nexus.avalonlabs.ai"
     );
     assert.equal((init.headers as Record<string, string>).cookie, undefined);
     assert.deepEqual(JSON.parse(init.body as string), payload);
