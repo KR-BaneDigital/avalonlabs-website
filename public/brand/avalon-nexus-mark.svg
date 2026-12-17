@@ -1,0 +1,168 @@
+<svg
+  aria-label="Avalon Nexus symbol"
+  fill="#FFFFFF"
+  height="72.46"
+  role="img"
+  viewBox="13.77 13.77 72.46 72.46"
+  width="72.46"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>Avalon Nexus symbol</title>
+  <defs>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-L"
+      x1="50"
+      x2="50"
+      y1="3.04"
+      y2="40.14"
+    >
+      <stop data-ss="L0" offset="0" stop-color="#B9ABE9" />
+      <stop data-ss="L1" offset="0.18" stop-color="#9E93DF" />
+      <stop data-ss="L2" offset="0.42" stop-color="#8AA2E5" />
+      <stop data-ss="L3" offset="0.68" stop-color="#84BDEE" />
+      <stop data-ss="L4" offset="1" stop-color="#88DAEF" />
+    </linearGradient>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-R"
+      x1="50"
+      x2="50"
+      y1="3.04"
+      y2="40.14"
+    >
+      <stop data-ss="R0" offset="0" stop-color="#BDF2E3" />
+      <stop data-ss="R1" offset="0.18" stop-color="#B0ECDC" />
+      <stop data-ss="R2" offset="0.42" stop-color="#93DDD9" />
+      <stop data-ss="R3" offset="0.68" stop-color="#8DE0DE" />
+      <stop data-ss="R4" offset="1" stop-color="#8AE2E0" />
+    </linearGradient>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-vL"
+      x1="39.67"
+      x2="60.33"
+      y1="0"
+      y2="0"
+    >
+      <stop offset="0" stop-color="#7B74D2" stop-opacity="0.2" />
+      <stop offset="0.22" stop-color="#7B74D2" stop-opacity="0.5" />
+      <stop offset="0.5" stop-color="#7B74D2" stop-opacity="0" />
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.26" />
+    </linearGradient>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-vR"
+      x1="60.33"
+      x2="39.67"
+      y1="0"
+      y2="0"
+    >
+      <stop offset="0" stop-color="#6FC3CF" stop-opacity="0.2" />
+      <stop offset="0.22" stop-color="#6FC3CF" stop-opacity="0.5" />
+      <stop offset="0.5" stop-color="#6FC3CF" stop-opacity="0" />
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.26" />
+    </linearGradient>
+    <radialGradient
+      cx="55.2"
+      cy="6.97"
+      gradientUnits="userSpaceOnUse"
+      id="ss-cL"
+      r="15.5"
+    >
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.4" />
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient
+      cx="44.8"
+      cy="6.97"
+      gradientUnits="userSpaceOnUse"
+      id="ss-cR"
+      r="15.5"
+    >
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0.11" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient
+      cx="48.6"
+      cy="48.2"
+      gradientUnits="userSpaceOnUse"
+      id="ss-d"
+      r="10"
+    >
+      <stop data-ss="d0" offset="0" stop-color="#F3FFFB" />
+      <stop data-ss="d1" offset="1" stop-color="#E3FBF4" />
+    </radialGradient>
+  </defs>
+  <g transform="translate(0 0) scale(1)">
+    <g transform="rotate(315 50 50)">
+      <g data-sp="tl">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-L)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vL)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cL)"
+        />
+      </g>
+    </g>
+    <g transform="rotate(225 50 50)">
+      <g data-sp="bl">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-L)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vL)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cL)"
+        />
+      </g>
+    </g>
+    <g transform="rotate(45 50 50)">
+      <g data-sp="tr">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-R)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vR)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cR)"
+        />
+      </g>
+    </g>
+    <g transform="rotate(135 50 50)">
+      <g data-sp="br">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-R)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vR)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cR)"
+        />
+      </g>
+    </g>
+    <circle cx="50" cy="50" data-sp="dot" fill="url(#ss-d)" r="7.5" />
+  </g>
+</svg>

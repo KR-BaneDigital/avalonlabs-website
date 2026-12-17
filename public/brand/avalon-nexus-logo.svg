@@ -1,0 +1,196 @@
+<svg
+  aria-label="Avalon Nexus"
+  fill="#FFFFFF"
+  height="739.12"
+  role="img"
+  viewBox="431 675.94 9284.98 739.12"
+  width="9284.98"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>Avalon Nexus</title>
+  <defs>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-L"
+      x1="50"
+      x2="50"
+      y1="3.04"
+      y2="40.14"
+    >
+      <stop data-ss="L0" offset="0" stop-color="#B9ABE9" />
+      <stop data-ss="L1" offset="0.18" stop-color="#9E93DF" />
+      <stop data-ss="L2" offset="0.42" stop-color="#8AA2E5" />
+      <stop data-ss="L3" offset="0.68" stop-color="#84BDEE" />
+      <stop data-ss="L4" offset="1" stop-color="#88DAEF" />
+    </linearGradient>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-R"
+      x1="50"
+      x2="50"
+      y1="3.04"
+      y2="40.14"
+    >
+      <stop data-ss="R0" offset="0" stop-color="#BDF2E3" />
+      <stop data-ss="R1" offset="0.18" stop-color="#B0ECDC" />
+      <stop data-ss="R2" offset="0.42" stop-color="#93DDD9" />
+      <stop data-ss="R3" offset="0.68" stop-color="#8DE0DE" />
+      <stop data-ss="R4" offset="1" stop-color="#8AE2E0" />
+    </linearGradient>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-vL"
+      x1="39.67"
+      x2="60.33"
+      y1="0"
+      y2="0"
+    >
+      <stop offset="0" stop-color="#7B74D2" stop-opacity="0.2" />
+      <stop offset="0.22" stop-color="#7B74D2" stop-opacity="0.5" />
+      <stop offset="0.5" stop-color="#7B74D2" stop-opacity="0" />
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.26" />
+    </linearGradient>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="ss-vR"
+      x1="60.33"
+      x2="39.67"
+      y1="0"
+      y2="0"
+    >
+      <stop offset="0" stop-color="#6FC3CF" stop-opacity="0.2" />
+      <stop offset="0.22" stop-color="#6FC3CF" stop-opacity="0.5" />
+      <stop offset="0.5" stop-color="#6FC3CF" stop-opacity="0" />
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.26" />
+    </linearGradient>
+    <radialGradient
+      cx="55.2"
+      cy="6.97"
+      gradientUnits="userSpaceOnUse"
+      id="ss-cL"
+      r="15.5"
+    >
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.4" />
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient
+      cx="44.8"
+      cy="6.97"
+      gradientUnits="userSpaceOnUse"
+      id="ss-cR"
+      r="15.5"
+    >
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0.11" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient
+      cx="48.6"
+      cy="48.2"
+      gradientUnits="userSpaceOnUse"
+      id="ss-d"
+      r="10"
+    >
+      <stop data-ss="d0" offset="0" stop-color="#F3FFFB" />
+      <stop data-ss="d1" offset="1" stop-color="#E3FBF4" />
+    </radialGradient>
+  </defs>
+  <path
+    d="M431 1400 715 706H783L1066 1400H964L731 813H766L531 1400ZM566 1243V1161H931V1243Z"
+  />
+  <path
+    d="M1489.98 1400 1211.98 706H1313.98L1542.98 1293H1505.98L1736.98 706H1837.98L1557.98 1400Z"
+  />
+  <path
+    d="M1984.98 1400 2268.98 706H2336.98L2619.98 1400H2517.98L2284.98 813H2319.98L2084.98 1400ZM2119.98 1243V1161H2484.98V1243Z"
+  />
+  <path d="M2903.98 1400V706H2997.98V1400ZM2967.98 1400V1314H3339.98V1400Z" />
+  <path
+    d="M3891.98 1410Q3817.98 1410 3753.98 1382.5Q3689.98 1355 3641.98 1305.5Q3593.98 1256 3567.48 1191Q3540.98 1126 3540.98 1052Q3540.98 977 3567.48 912.5Q3593.98 848 3641.48 799Q3688.98 750 3752.48 723Q3815.98 696 3889.98 696Q3963.98 696 4027.48 723Q4090.98 750 4138.98 799Q4186.98 848 4213.98 913Q4240.98 978 4240.98 1053Q4240.98 1127 4213.98 1192Q4186.98 1257 4139.48 1306Q4091.98 1355 4028.48 1382.5Q3964.98 1410 3891.98 1410ZM3889.98 1320Q3964.98 1320 4021.48 1285.5Q4077.98 1251 4110.98 1190.5Q4143.98 1130 4143.98 1052Q4143.98 994 4124.98 945.5Q4105.98 897 4071.98 861Q4037.98 825 3991.98 805.5Q3945.98 786 3889.98 786Q3815.98 786 3759.48 820Q3702.98 854 3670.48 914Q3637.98 974 3637.98 1052Q3637.98 1110 3656.48 1159.5Q3674.98 1209 3708.48 1244.5Q3741.98 1280 3788.48 1300Q3834.98 1320 3889.98 1320Z"
+  />
+  <path
+    d="M4549.98 1400V706H4615.98L4643.98 815V1400ZM5029.98 1400 4603.98 831 4615.98 706 5042.98 1274ZM5029.98 1400 5001.98 1297V706H5095.98V1400Z"
+  />
+  <path
+    d="M5696 1400V691H5821L5875 836V1400ZM6185 1400 5771 874 5821 691 6236 1217ZM6185 1400 6139 1251V691H6318V1400Z"
+  />
+  <path
+    d="M6603.98 1400V691H6782.98V1400ZM6745.98 1400V1249H7129.98V1400ZM6745.98 1112V965H7093.98V1112ZM6745.98 842V691H7123.98V842Z"
+  />
+  <path
+    d="M8643 1411Q8553 1411 8484.5 1373.5Q8416 1336 8378 1269Q8340 1202 8340 1117V691H8518V1130Q8518 1168 8534.5 1195.5Q8551 1223 8579.5 1237.5Q8608 1252 8643 1252Q8679 1252 8706 1237.5Q8733 1223 8749 1196Q8765 1169 8765 1131V691H8945V1118Q8945 1203 8907 1269.5Q8869 1336 8801.5 1373.5Q8734 1411 8643 1411Z"
+  />
+  <path
+    d="M9432.98 1411Q9343.98 1411 9278.48 1384Q9212.98 1357 9158.98 1299L9271.98 1185Q9308.98 1224 9350.98 1244.5Q9392.98 1265 9445.98 1265Q9490.98 1265 9515.48 1249.5Q9539.98 1234 9539.98 1207Q9539.98 1182 9521.98 1165.5Q9503.98 1149 9474.48 1136.5Q9444.98 1124 9409.48 1112.5Q9373.98 1101 9338.48 1084.5Q9302.98 1068 9273.48 1044Q9243.98 1020 9225.98 984Q9207.98 948 9207.98 895Q9207.98 827 9240.48 779Q9272.98 731 9330.98 705Q9388.98 679 9465.98 679Q9542.98 679 9607.98 705Q9672.98 731 9714.98 777L9600.98 890Q9568.98 858 9535.98 842Q9502.98 826 9463.98 826Q9426.98 826 9405.98 839Q9384.98 852 9384.98 876Q9384.98 900 9402.98 915Q9420.98 930 9450.48 941.5Q9479.98 953 9515.48 965Q9550.98 977 9585.98 993Q9620.98 1009 9650.48 1034Q9679.98 1059 9697.98 1097Q9715.98 1135 9715.98 1189Q9715.98 1295 9641.48 1353Q9566.98 1411 9432.98 1411Z"
+  />
+  <g transform="translate(7218 535.5) scale(10.2)">
+    <g transform="rotate(315 50 50)">
+      <g data-sp="tl">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-L)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vL)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cL)"
+        />
+      </g>
+    </g>
+    <g transform="rotate(225 50 50)">
+      <g data-sp="bl">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-L)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vL)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cL)"
+        />
+      </g>
+    </g>
+    <g transform="rotate(45 50 50)">
+      <g data-sp="tr">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-R)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vR)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cR)"
+        />
+      </g>
+    </g>
+    <g transform="rotate(135 50 50)">
+      <g data-sp="br">
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-R)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-vR)"
+        />
+        <path
+          d="M40.2 16.64A10.33 10.33 0 1 1 59.8 16.64L52.57 38.29A2.71 2.71 0 0 1 47.43 38.29Z"
+          fill="url(#ss-cR)"
+        />
+      </g>
+    </g>
+    <circle cx="50" cy="50" data-sp="dot" fill="url(#ss-d)" r="7.5" />
+  </g>
+</svg>
