@@ -35,7 +35,9 @@ and the ids (`stage`, `gl`, `fx`, `fxb`, `world`, `lines`, `core`, `conv`, `fram
 - Use generic workflow steps in the animated panels. Label each panel "Illustrative workflow".
 - The sample practice wears its own colours (navy and white), never Avalon's. The palette is the
   `--s-*` variables in `app/nexus-home.css`; the class `s-clay` switches to the second sample.
-- The Avalon Nexus logo is only ever white or black.
+- The letters of the Avalon Nexus logo are only ever white or black. The symbol carries the Soft
+  Spectrum colour (lavender on the left, mint on the right, aqua at the inner tips), and the colour
+  moves through it with the `ss-*` keyframes in `app/globals.css`. It never glows.
 - Fonts are asked for by family name (Outfit, Geist, Geist Mono, Bricolage Grotesque) and are
   declared in `app/globals.css` from files in `public/fonts/`.
 
