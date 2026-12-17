@@ -33,7 +33,7 @@ const CAPTIONS = [
   {
     label: "WEBSITE + CUSTOM WIDGET",
     step: "01 / 03",
-    text: "A patient requests a visit on your own website.",
+    text: "A new patient requests a visit on your website, day or night.",
   },
   {
     label: "ALL-IN-ONE PORTAL",
@@ -43,7 +43,7 @@ const CAPTIONS = [
   {
     label: "PATIENT PHONE",
     step: "03 / 03",
-    text: "The patient knows right away. Reminder set.",
+    text: "The patient is confirmed and reminded. No phone tag.",
   },
 ];
 
@@ -74,11 +74,12 @@ export function HomeHero() {
           COMING SOON
         </div>
         <h1 className="h-h1">
-          <Lines lines={["Run your whole", "practice from", "one place."]} />
+          <Lines lines={["Turn interest", "into booked", "visits."]} />
         </h1>
         <p className="h-sub" data-in="2">
-          Your website, your booking widgets, your patients’ phones and your
-          front desk portal, all working together.
+          The all-in-one patient acquisition platform for your practice: a
+          website that takes bookings, a front desk that confirms in one click,
+          and reporting that shows which marketing becomes visits.
         </p>
         <div className="h-cta" data-in="3">
           <a className="p h-btn" href="/waitlist">
@@ -104,6 +105,81 @@ export function HomeHero() {
         ))}
       </div>
       <div className="h-legal">ILLUSTRATIVE WORKFLOW</div>
+    </section>
+  );
+}
+
+const OUTCOMES = [
+  {
+    icon: (
+      <>
+        <rect height="15" rx="2.5" width="18" x="3" y="4.5" />
+        <path d="M3 9h18M8 13.5h5M8 16.5h8" />
+      </>
+    ),
+    text: "Online booking on every page of your website, open day and night. A new patient never has to wait for office hours.",
+    title: "Capture every request",
+  },
+  {
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M8.5 12.2l2.4 2.4 4.6-5" />
+      </>
+    ),
+    text: "Every request lands in one list with what your staff need to say yes. They confirm it, and the patient knows within seconds.",
+    title: "Answer in one click",
+  },
+  {
+    icon: (
+      <>
+        <rect height="19" rx="2.8" width="10" x="7" y="2.5" />
+        <path d="M10.5 5.3h3M10 13l1.6 1.6 2.8-3.2" />
+      </>
+    ),
+    text: "Confirmations, reminders and intake forms go out on their own, so the visit starts on time.",
+    title: "Patients arrive ready",
+  },
+  {
+    icon: <path d="M4 19.5h16M7 16v-4M12 16V7M17 16v-7" />,
+    text: "Follow each campaign from the first click to an attended visit, by office and by provider.",
+    title: "Know what pays",
+  },
+];
+
+export function Outcomes() {
+  return (
+    <section className="h-sec h-vsec" id="results">
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <i />
+          What your practice gets
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["Four results.", "One platform."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          Avalon Nexus is built around the moments where practices lose new
+          patients: the after-hours visit to your website, the request nobody
+          answered, the forgotten appointment and the campaign nobody can
+          measure.
+        </p>
+        <div className="h-vals">
+          {OUTCOMES.map((outcome, index) => (
+            <div
+              className="h-val"
+              data-rv=""
+              key={outcome.title}
+              style={after(0.04 + index * 0.06)}
+            >
+              <em>{String(index + 1).padStart(2, "0")}</em>
+              <Icon>{outcome.icon}</Icon>
+              <b>{outcome.title}</b>
+              <p>{outcome.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -176,10 +252,10 @@ export function OnePlatform() {
           <Lines lines={["Stop stitching", "tools together."]} />
         </h2>
         <p className="h-lead" data-rv="" style={after(0.15)}>
-          Most practices run a website from one company, booking from another
-          and reminders from a third. Avalon Nexus builds all of it in one
-          place, so a visit requested on your website reaches your front desk
-          and your patient’s phone without anyone typing it twice.
+          Most practices pay one company for a website, another for booking, a
+          third for reminders and a fourth for reviews, and none of them talk to
+          each other. Avalon Nexus is built to replace that stack with one
+          platform, one login and one view of every new patient.
         </p>
         <div className="h-conv" id="conv">
           <div className="h-chips">
@@ -226,12 +302,12 @@ const PILLARS = [
     demo: "site",
     eyebrow: "Website + custom widgets",
     id: "website",
-    lead: "Nexus builds your practice website and the booking widget that lives inside it, in your colours and your words. Patients pick a day and a time. The request goes straight to your front desk.",
+    lead: "Most practice websites are brochures. Yours takes bookings. Nexus builds your site and the booking widget inside it, in your colours and your words, so a patient can pick a day and a time the moment they decide.",
     number: "01",
     points: [
-      "Your practice website, built in Nexus",
-      "Booking and intake widgets made to match it",
-      "Every request lands in one portal",
+      "Booking on every page, open day and night",
+      "Widgets matched to your brand, not ours",
+      "Every request reaches your front desk in seconds",
     ],
     tag: "SAMPLE PRACTICE SITE",
     title: ["A website that", "takes bookings."],
@@ -240,29 +316,29 @@ const PILLARS = [
     demo: "portal",
     eyebrow: "All-in-one portal",
     id: "portal",
-    lead: "Requests, the schedule, your website, widgets, intake forms and follow-up sit side by side. Your staff see each request the moment it arrives and confirm it with one click.",
+    lead: "No more juggling an inbox, a voicemail box and three logins. Every request arrives in one list with what your staff need to say yes. One click confirms it, and nothing reaches a patient without a person approving it.",
     number: "02",
     points: [
       "Staff confirm every request",
-      "Schedule, intake and follow-up together",
-      "Edit your website and widgets from the same place",
+      "Schedule, intake and follow-up side by side",
+      "Change your website and widgets without calling an agency",
     ],
     tag: "FRONT DESK VIEW",
-    title: ["One portal for", "your front desk."],
+    title: ["Answer requests", "in one click."],
   },
   {
     demo: "phone",
     eyebrow: "Patient phone",
     id: "phone",
-    lead: "The moment your front desk confirms, your patient gets the news on the phone they already carry, with a reminder set and intake forms ready to fill in before the visit.",
+    lead: "The moment your front desk confirms, the patient has the visit on the phone they already carry, with a reminder set and intake forms to finish before they walk in.",
     number: "03",
     points: [
       "Confirmation the moment staff approve",
-      "A reminder before the visit",
-      "Intake forms done ahead of time",
+      "Reminders before the visit",
+      "Intake forms done ahead of time, not in the waiting room",
     ],
     tag: "",
-    title: ["Patients know", "right away."],
+    title: ["Patients who", "arrive ready."],
   },
 ];
 
@@ -310,6 +386,132 @@ export function Pillars() {
             </div>
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+const REPORTS = [
+  {
+    text: "Compare tracked campaigns with what patients say brought them in.",
+    title: "From campaign to attended visit",
+  },
+  {
+    text: "Requests, confirmations and attended visits for every location and every provider.",
+    title: "By office and by provider",
+  },
+  {
+    text: "Plain-language notes on what changed and what is worth a closer look.",
+    title: "AI-assisted summaries",
+  },
+];
+
+export function Reporting() {
+  return (
+    <section className="h-sec h-vsec" id="reporting">
+      <div
+        className="h-glow"
+        style={{
+          background:
+            "radial-gradient(closest-side,rgba(122,92,255,.11),rgba(5,7,14,0))",
+          height: 820,
+          left: -220,
+          top: "6%",
+          width: 820,
+        }}
+      />
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <b>04</b>
+          <i />
+          Reporting
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["See which marketing", "becomes visits."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          Clicks do not keep a practice busy. Attended visits do. Nexus follows
+          each request from the campaign that brought it in to the visit that
+          happened, so you can put your budget where patients actually come
+          from.
+        </p>
+        <div className="c3 h-vals">
+          {REPORTS.map((report, index) => (
+            <div
+              className="h-val"
+              data-rv=""
+              key={report.title}
+              style={after(0.04 + index * 0.06)}
+            >
+              <b>{report.title}</b>
+              <p>{report.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ROLES = [
+  {
+    text: "See where new patients come from and what each campaign brings in.",
+    title: "Practice owners",
+  },
+  {
+    text: "One place to run requests, schedules and follow-up across every location.",
+    title: "Practice managers",
+  },
+  {
+    text: "One list, one click, and no typing the same patient twice.",
+    title: "Front desk teams",
+  },
+  {
+    text: "Reporting that ends at the attended visit, not at the click.",
+    title: "Marketing teams",
+  },
+];
+
+export function WhoItIsFor() {
+  return (
+    <section className="h-sec h-vsec" id="who">
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <i />
+          Who it is for
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["Built for", "specialty practices."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          From a single office to groups with many providers and locations.
+          Everyone who touches a new patient works from the same record.
+        </p>
+        <div className="h-vals">
+          {ROLES.map((role, index) => (
+            <div
+              className="h-val"
+              data-rv=""
+              key={role.title}
+              style={after(0.04 + index * 0.06)}
+            >
+              <b>{role.title}</b>
+              <p>{role.text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="h-band" data-rv="" style={after(0.1)}>
+          <div>
+            <b>Careful with patient data</b>
+            <p>
+              Invitation-only access with multifactor sign-in, permissions
+              matched to each role, practice data isolated at the database level
+              and a record of every administrative change. SOC 2 attestation is
+              pending.
+            </p>
+          </div>
+          <a href="/security">How Nexus protects practice data</a>
+        </div>
       </div>
     </section>
   );
