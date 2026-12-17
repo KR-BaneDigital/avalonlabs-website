@@ -366,6 +366,7 @@
 .nx-home .flow-list{display:grid;gap:10px;margin:18px 0}
 .nx-home .flow-step{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--s-line,#d4dfe9);border-radius:6px;padding:11px 12px;color:var(--s-head,#18334c);font-size:13px;font-weight:600}
 .nx-home .flow-step i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.nx-home .flow-step.on{color:#fff}
 .nx-home .flow-line{font-size:12px;padding:10px 6px;border-bottom:1px solid #ffffff17}
 .nx-home .flow-feature{font-size:21px;letter-spacing:-.04em;font-weight:600;margin-top:9px}
 
