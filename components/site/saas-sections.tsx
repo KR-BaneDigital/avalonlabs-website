@@ -23,11 +23,11 @@ const questions = [
   ],
   [
     "What is Nexus designed to replace?",
-    "For most practices: a separate website builder or agency, an online booking tool, a reminder service and a review tool. Your EHR stays where it is. Nexus is built to work around it.",
+    "A separate website builder or agency, a booking tool, a reminder service and a review tool. Your EHR stays. Nexus is built to work around it.",
   ],
   [
     "How is Nexus different from a booking tool?",
-    "A booking tool starts and ends at the appointment request. Nexus starts earlier and ends later. It builds the website that brings the patient in, gives your front desk one place to confirm, reminds the patient before the visit and reports which marketing led to an attended visit.",
+    "A booking tool starts and ends at the request. Nexus builds the website that brings the patient in, gives your front desk one place to confirm, reminds the patient and reports which marketing led to an attended visit.",
   ],
 ];
 
@@ -45,10 +45,9 @@ export function ManagedServices() {
       </div>
       <div>
         <p className="section-copy">
-          Want it done for you? Avalon Labs can build your website, manage
-          search campaigns and design landing pages around the appointments you
-          want to fill. Nexus connects those efforts to bookings and attended
-          visits.
+          Want it done for you? Avalon Labs builds your website, runs your
+          search campaigns and designs landing pages around the appointments you
+          want to fill. Nexus ties that work to booked and attended visits.
         </p>
         <a className="mt-6 inline-block text-link" href="/services">
           Explore managed services →
