@@ -34,10 +34,12 @@ pnpm audit
 
 ## Website content and metadata
 
-- `components/site/saas-sections.tsx`: practice workflows, service positioning and roadmap.
+- `components/site/saas-sections.tsx`: managed services, common questions and the waitlist callout.
 - `components/site/booking-preview.tsx`: illustrative booking interaction, never real appointments.
 - `components/site/waitlist-form.tsx` and `app/api/demo-requests/route.ts`: business inquiries to the central inbox.
-- `components/site/hero.tsx`: homepage introduction.
+- `components/nexus/home-sections.tsx`: the homepage's sections and words. `components/nexus/nexus-live.tsx` starts the live hero and product demos from `components/nexus/engine/` (see its README); their styles are in `app/nexus-home.css`.
+- `app/globals.css`: brand tokens, fonts and shared components. `.sample-practice` holds the invented practice's own colours for product demos.
+- `public/fonts/` (self-hosted, open licence) and `public/nexus/` (films, posters and the page grain).
 - `lib/contact.ts`: public inquiry address.
 - `lib/site-metadata.ts`: titles, descriptions, canonical origin, and sharing-image metadata.
 - `components/site/structured-data.tsx`: company and website JSON-LD.

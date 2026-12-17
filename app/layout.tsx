@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-export const dynamic = 'force-dynamic';
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+export const dynamic = "force-dynamic";
+
 import "./globals.css";
 import { AttributionCapture } from "@/components/site/attribution-capture";
 import {
@@ -9,20 +9,6 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "@/lib/site-metadata";
-
-const plexSans = IBM_Plex_Sans({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-plex-sans",
-  weight: ["400", "500", "600"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-plex-mono",
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   applicationName: SITE_NAME,
@@ -48,17 +34,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f3ef",
+  themeColor: "#05070e",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      className={`${plexSans.variable} ${plexMono.variable} bg-background`}
-      lang="en"
-    >
+    // The homepage adds a class to this element before React starts (app/page.tsx).
+    <html className="bg-background" lang="en" suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
         <AttributionCapture />
         {children}

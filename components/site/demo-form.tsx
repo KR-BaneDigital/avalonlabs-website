@@ -62,7 +62,7 @@ export function DemoForm() {
   if (reference)
     return (
       <div className="border-t border-primary py-8" role="status">
-        <span className="flex size-12 items-center justify-center rounded-full bg-primary text-xl text-white">
+        <span className="flex size-12 items-center justify-center rounded-full bg-primary text-xl text-primary-foreground">
           ✓
         </span>
         <h2 className="mt-6 text-3xl font-medium tracking-tight">
@@ -218,7 +218,7 @@ export function DemoForm() {
       {error ? (
         <p
           role="alert"
-          className="rounded-sm border border-red-700/25 bg-red-50 p-4 text-sm text-red-900"
+          className="rounded-md border border-danger/30 bg-danger/10 p-4 text-sm text-danger"
         >
           {error}
         </p>

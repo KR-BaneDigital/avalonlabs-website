@@ -3,7 +3,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site-metadata";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    background_color: "#f2f3ef",
+    background_color: "#05070e",
     description: SITE_DESCRIPTION,
     display: "browser",
     icons: [
@@ -16,6 +16,6 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     short_name: SITE_NAME,
     start_url: "/",
-    theme_color: "#f2f3ef",
+    theme_color: "#05070e",
   };
 }

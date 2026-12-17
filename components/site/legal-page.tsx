@@ -21,33 +21,29 @@ export function LegalPage({
     <>
       <SiteHeader />
       <main
-        className="mx-auto max-w-6xl px-6 py-14 md:py-20"
+        className="mx-auto max-w-6xl px-[max(24px,env(safe-area-inset-left,0px))] py-14 md:py-24"
         id="main-content"
         tabIndex={-1}
       >
         <div className="mb-12 flex max-w-3xl flex-col gap-5">
-          <p className="font-mono text-muted-foreground text-xs uppercase tracking-widest">
-            Avalon Labs LLC
-          </p>
-          <h1 className="font-medium text-4xl tracking-tight md:text-6xl">
-            {title}
-          </h1>
+          <p className="eyebrow">Avalon Labs LLC</p>
+          <h1 className="page-title">{title}</h1>
           <p className="text-muted-foreground text-sm">
             Effective December 9, 2026
           </p>
-          <p className="text-lg leading-relaxed">{introduction}</p>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            {introduction}
+          </p>
         </div>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <nav aria-label="On this page" className="lg:col-span-3">
             <div className="border-t pt-5 lg:sticky lg:top-24">
-              <p className="mb-4 font-mono text-muted-foreground text-xs uppercase tracking-widest">
-                On this page
-              </p>
+              <p className="label mb-4">On this page</p>
               <ul className="flex flex-col gap-3 text-sm">
                 {sections.map((section) => (
                   <li key={section.id}>
                     <a
-                      className="underline decoration-border underline-offset-4 hover:decoration-foreground"
+                      className="text-muted-foreground underline decoration-border-strong underline-offset-4 hover:text-foreground hover:decoration-primary"
                       href={`#${section.id}`}
                     >
                       {section.title}
@@ -65,7 +61,7 @@ export function LegalPage({
                 key={section.id}
               >
                 <h2
-                  className="mb-4 font-medium text-2xl tracking-tight"
+                  className="mb-4 font-medium text-2xl text-foreground"
                   id={section.id}
                 >
                   {section.title}

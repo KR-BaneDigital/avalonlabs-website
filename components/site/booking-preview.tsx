@@ -1,187 +1,95 @@
 "use client";
-import { useState } from "react";
-const providers = [
-  {
-    name: "Dr. Jordan Lee",
-    initials: "JL",
-    location: "Downtown",
-    times: ["10:30 AM", "1:00 PM", "3:15 PM"],
-  },
-  {
-    name: "Dr. Taylor Morgan",
-    initials: "TM",
-    location: "Downtown",
-    times: ["11:00 AM", "2:30 PM", "4:00 PM"],
-  },
-  {
-    name: "Dr. Alex Patel",
-    initials: "AP",
-    location: "Westside",
-    times: ["9:45 AM", "12:15 PM", "3:30 PM"],
-  },
-];
+
+import { CalendarDays } from "lucide-react";
+import { type MouseEvent, useCallback, useState } from "react";
+
+const previewDays = ["Today", "Tomorrow"];
+
 export function BookingPreview() {
-  const [location, setLocation] = useState("All locations");
-  const [visit, setVisit] = useState("New Patient");
-  const [day, setDay] = useState("Today");
-  const [selected, setSelected] = useState("");
+  const [day, setDay] = useState(previewDays[0]);
+  const chooseDay = useCallback((event: MouseEvent<HTMLButtonElement>) => {
+    setDay(event.currentTarget.value);
+  }, []);
+
   return (
     <section
-      className="border-y"
-      id="booking-preview"
       aria-labelledby="preview-title"
+      className="border-y bg-card/60"
+      id="booking-preview"
     >
       <div className="site-wrap section-space">
         <div className="section-intro">
           <div>
             <p className="eyebrow">A more welcoming front door</p>
-            <h2 id="preview-title" className="section-title">
+            <h2 className="section-title" id="preview-title">
               More appointments in view.
               <br />
               Fewer clicks in the way.
             </h2>
           </div>
           <p className="section-copy">
-            Compare providers and times together. Highlight same-day options.
-            Keep the experience consistent from your website to your landing
-            pages.
+            Patients can compare openings by date, doctor and location. The same
+            widget fits your practice website and your landing pages.
           </p>
         </div>
-        <div className="overflow-hidden rounded-sm border bg-white/55 shadow-xl shadow-primary/[.04]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4 md:px-7">
-            <div>
-              <p className="font-medium">Find a time that works for you</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Example specialty practice
-              </p>
-            </div>
-            <span className="rounded-full border px-3 py-1 font-mono text-xs text-muted-foreground">
-              INTERACTIVE PREVIEW
-            </span>
+        <p className="label mb-3">Sample practice widget</p>
+        <div className="sample-practice overflow-hidden rounded-[22px] border">
+          <div className="border-b bg-[#142e49] px-5 py-5 text-white md:px-7">
+            <h3 className="font-medium text-xl">Find an appointment</h3>
           </div>
-          <div className="grid gap-4 border-b bg-primary/[.025] p-5 sm:grid-cols-2 md:px-7">
-            <label className="field-label">
-              Visit type
-              <select
-                value={visit}
-                onChange={(e) => {
-                  setVisit(e.target.value);
-                  setSelected("");
-                }}
-              >
-                <option>New Patient</option>
-                <option>Follow-up</option>
-              </select>
-            </label>
+          <div className="grid gap-4 border-b p-5 sm:grid-cols-2 md:px-7">
             <label className="field-label">
               Location
-              <select
-                value={location}
-                onChange={(e) => {
-                  setLocation(e.target.value);
-                  setSelected("");
-                }}
-              >
+              <select aria-describedby="calendar-status" disabled>
                 <option>All locations</option>
-                <option>Downtown</option>
-                <option>Westside</option>
+              </select>
+            </label>
+            <label className="field-label">
+              Doctor
+              <select aria-describedby="calendar-status" disabled>
+                <option>All doctors</option>
               </select>
             </label>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 md:px-7">
-            <div className="flex gap-2" aria-label="Preview day">
-              {["Today", "Tomorrow"].map((d) => (
+          <div className="px-5 py-5 md:px-7">
+            <fieldset aria-label="Preview day" className="flex flex-wrap gap-2">
+              {previewDays.map((date) => (
                 <button
-                  aria-pressed={day === d}
-                  className={`day-pill ${day === d ? "selected" : ""}`}
-                  key={d}
-                  onClick={() => {
-                    setDay(d);
-                    setSelected("");
-                  }}
+                  aria-pressed={day === date}
+                  className={day === date ? "day-pill selected" : "day-pill"}
+                  key={date}
+                  onClick={chooseDay}
                   type="button"
+                  value={date}
                 >
-                  {d}
+                  {date}
                 </button>
               ))}
-            </div>
-            <span className="flex items-center gap-2 text-sm text-primary">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {day === "Today"
-                ? "Same-day options, easy to spot"
-                : "Plan ahead with more choice"}
-            </span>
-          </div>
-          <div className="grid gap-0 px-5 pb-3 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] md:px-7">
-            {providers
-              .filter(
-                (p) => location === "All locations" || p.location === location
-              )
-              .map((p) => (
-                <div className="border-t py-5 md:pr-6" key={p.name}>
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-sm text-primary">
-                      {p.initials}
-                    </span>
-                    <div>
-                      <h3 className="font-medium">{p.name}</h3>
-                      <p className="text-sm text-muted-foreground">
-                        {p.location}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mb-3 text-sm text-muted-foreground">
-                    {visit} · {day}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {(day === "Today"
-                      ? p.times
-                      : ["9:00 AM", "11:30 AM", "2:00 PM"]
-                    ).map((t) => {
-                      const key = `${p.name}, ${day} at ${t}`;
-                      return (
-                        <button
-                          className={`time-pill ${selected === key ? "selected" : ""}`}
-                          aria-pressed={selected === key}
-                          key={t}
-                          type="button"
-                          onClick={() => setSelected(key)}
-                        >
-                          {t}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-          </div>
-          <div
-            aria-live="polite"
-            className="border-t bg-primary/[.025] px-5 py-4 text-sm md:px-7"
-          >
-            {selected ? (
-              <>
-                <strong>{selected}</strong>
-                <p className="mt-1 text-muted-foreground">
-                  In your practice’s booking flow, this is where the patient
-                  continues to request this time. This preview doesn’t reserve
-                  an appointment.
+            </fieldset>
+            <div
+              aria-live="polite"
+              className="mt-5 flex items-start gap-4 border-t py-6"
+              id="calendar-status"
+            >
+              <CalendarDays
+                aria-hidden="true"
+                className="mt-1 size-5 shrink-0 text-primary"
+              />
+              <div>
+                <p className="font-medium">
+                  Availability for {day.toLowerCase()} is unavailable in this
+                  preview.
                 </p>
-                <a href="/waitlist" className="text-link mt-3 inline-block">
-                  Join the Nexus waitlist →
-                </a>
-              </>
-            ) : (
-              <p className="text-muted-foreground">
-                Choose a time to try the interaction. All providers and
-                availability shown here are illustrative.
-              </p>
-            )}
+                <p className="mt-1 text-muted-foreground text-sm">
+                  A connected practice calendar supplies doctors, locations and
+                  bookable times.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Designed for embedded widgets and hosted booking pages, with a layout
-          that adapts to mobile.
+        <p className="mt-4 font-mono text-subtle-foreground text-xs uppercase tracking-wider">
+          Illustrative workflow · No live calendar connected
         </p>
       </div>
     </section>

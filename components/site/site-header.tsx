@@ -1,9 +1,9 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PORTAL_LOGIN } from "@/lib/portal";
-import { LogoLockup } from "./logo";
+import { Logo } from "./logo";
 
 const NAV = [
   { href: "/nexus", label: "Avalon Nexus" },
@@ -12,8 +12,20 @@ const NAV = [
   { href: "/security", label: "Security" },
 ];
 
-export function SiteHeader() {
+const MOBILE_NAV = [
+  ...NAV,
+  { href: "/waitlist", label: "Join the waitlist" },
+  { href: PORTAL_LOGIN, label: "Nexus sign in" },
+];
+
+interface SiteHeaderProps {
+  /** Float over the page instead of taking up room, for the homepage's full-height hero. */
+  overlay?: boolean;
+}
+
+export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -25,24 +37,48 @@ export function SiteHeader() {
     }
   }, []);
 
+  // Clear over the top of the page, a dark glass bar once the page has moved.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const solid = scrolled || menuOpen;
+
   return (
-    <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
+    <header
+      className={`${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-[100] border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-300 ${
+        solid
+          ? "border-white/[.07] bg-background/75 backdrop-blur-lg backdrop-saturate-150"
+          : "border-transparent"
+      }`}
+    >
       <a
-        className="sr-only z-30 rounded-sm bg-primary p-3 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-4"
+        className="sr-only z-30 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground text-sm focus:not-sr-only focus:absolute focus:top-3 focus:left-4"
         href="#main-content"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
-        <a aria-label="Avalon Labs home" href="/" onClick={closeMenu}>
-          <LogoLockup className="max-sm:h-7" />
+      <div className="site-wrap flex h-[72px] max-w-none items-center justify-between gap-6">
+        <a
+          aria-label="Avalon Nexus home"
+          className="flex shrink-0 items-center"
+          href="/"
+          onClick={closeMenu}
+        >
+          <Logo className="h-[clamp(11px,1.02vw,19.5px)] w-auto text-white" />
         </a>
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          <ul className="flex items-center gap-7">
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-[clamp(18px,2.2vw,38px)] lg:flex"
+        >
+          <ul className="flex items-center gap-[clamp(18px,2.2vw,38px)]">
             {NAV.map((item) => (
               <li key={item.href}>
                 <a
-                  className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+                  className="relative block py-2 font-medium text-[14.5px] text-muted-foreground transition-colors duration-200 after:absolute after:right-full after:bottom-0.5 after:left-0 after:h-[1.5px] after:bg-primary after:shadow-[0_0_8px_var(--primary)] after:transition-[right] after:duration-300 hover:text-white hover:after:right-0"
                   href={item.href}
                 >
                   {item.label}
@@ -50,10 +86,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <a
-            className="rounded-sm bg-primary px-5 py-3 font-medium text-sm text-white hover:bg-foreground"
-            href="/waitlist"
-          >
+          <a className="button-primary button-small" href="/waitlist">
             Join the waitlist
           </a>
         </nav>
@@ -61,7 +94,7 @@ export function SiteHeader() {
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          className="inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 text-sm lg:hidden"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-4 font-medium text-sm lg:hidden"
           onClick={toggleMenu}
           onKeyDown={closeOnEscape}
           ref={menuButton}
@@ -77,21 +110,14 @@ export function SiteHeader() {
       </div>
       <nav
         aria-label="Mobile"
-        className={`${menuOpen ? "block" : "hidden"} border-t px-6 py-4 lg:hidden`}
+        className={`${menuOpen ? "block" : "hidden"} site-wrap max-w-none border-t py-4 lg:hidden`}
         id="mobile-navigation"
       >
         <ul className="flex flex-col">
-          {[
-            ...NAV,
-            { href: "/waitlist", label: "Join the waitlist" },
-            {
-              href: PORTAL_LOGIN,
-              label: "Nexus sign in",
-            },
-          ].map((item) => (
+          {MOBILE_NAV.map((item) => (
             <li key={item.href}>
               <a
-                className="block py-3 text-sm"
+                className="block py-3 text-muted-foreground hover:text-white"
                 href={item.href}
                 onClick={closeMenu}
                 onKeyDown={closeOnEscape}

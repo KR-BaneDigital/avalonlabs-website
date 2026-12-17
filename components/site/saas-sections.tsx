@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { PracticeTour } from "./practice-tour";
 
 const questions = [
   [
@@ -23,73 +22,83 @@ const questions = [
     "Joining is free. We’ll discuss pricing, locations and setup with your practice before enrollment.",
   ],
 ];
-export function WorkflowSections() {
-  return (
-    <>
-      <PracticeTour />
-      <section className="site-wrap section-space grid gap-7 md:grid-cols-2 md:gap-16">
-        <div>
-          <p className="eyebrow">Managed services</p>
-          <h2 className="section-title mt-4">
-            A marketing team for your practice
-          </h2>
-        </div>
-        <div>
-          <p className="section-copy">
-            Avalon Labs can build your website, manage search campaigns and
-            design landing pages around the appointments you want to fill. Nexus
-            connects those efforts to bookings and attended visits.
-          </p>
-          <a className="text-link mt-5 inline-block" href="/services">
-            Explore managed services →
-          </a>
-        </div>
-      </section>
-      <section className="border-y bg-white/35">
-        <div className="site-wrap section-space grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
-          <div>
-            <p className="eyebrow">Before launch</p>
-            <h2 className="section-title mt-4">Common questions</h2>
-          </div>
-          <div className="divide-y">
-            {questions.map(([question, answer]) => (
-              <details key={question} className="group py-5 first:pt-0">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-medium">
-                  <span>{question}</span>
-                  <span
-                    className="text-xl font-normal text-primary group-open:rotate-45"
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  {answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-export function WaitlistCallout() {
+
+export function ManagedServices() {
   return (
     <section
-      id="contact"
-      className="site-wrap flex flex-col items-start justify-between gap-7 py-16 md:flex-row md:items-center"
+      className="site-wrap section-space grid gap-7 md:grid-cols-2 md:gap-16"
+      id="managed-services"
     >
       <div>
-        <p className="eyebrow">Coming soon</p>
-        <h2 className="section-title mt-4">Get early access updates</h2>
-        <p className="section-copy mt-3">
-          We’ll email you when Avalon Nexus opens to new practices.
-        </p>
+        <p className="eyebrow">Managed services</p>
+        <h2 className="section-title mt-5">
+          A marketing team for your practice
+        </h2>
       </div>
-      <a className="button-primary shrink-0" href="/waitlist">
-        Join the waitlist <ArrowRight size={17} aria-hidden="true" />
-      </a>
+      <div>
+        <p className="section-copy">
+          Avalon Labs can build your website, manage search campaigns and design
+          landing pages around the appointments you want to fill. Nexus connects
+          those efforts to bookings and attended visits.
+        </p>
+        <a className="mt-6 inline-block text-link" href="/services">
+          Explore managed services →
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function CommonQuestions() {
+  return (
+    <section className="border-y bg-card/60">
+      <div className="site-wrap section-space grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
+        <div>
+          <p className="eyebrow">Before launch</p>
+          <h2 className="section-title mt-5">Common questions</h2>
+        </div>
+        <div className="divide-y">
+          {questions.map(([question, answer]) => (
+            <details className="group py-6 first:pt-0" key={question}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-medium text-[17px] text-foreground [&::-webkit-details-marker]:hidden">
+                <span>{question}</span>
+                <span
+                  aria-hidden="true"
+                  className="font-normal text-2xl text-primary leading-none transition-transform duration-300 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">
+                {answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WaitlistCallout() {
+  return (
+    <section className="site-wrap pb-[clamp(64px,8vw,140px)]" id="contact">
+      <div className="card relative flex flex-col items-start justify-between gap-8 overflow-hidden p-7 sm:p-10 md:flex-row md:items-center md:p-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-40 -right-32 size-[520px] bg-[radial-gradient(closest-side,rgb(61_255_192/.14),transparent)]"
+        />
+        <div className="relative">
+          <p className="eyebrow">Coming soon</p>
+          <h2 className="section-title mt-5">Get early access updates</h2>
+          <p className="section-copy mt-4">
+            We’ll email you when Avalon Nexus opens to new practices.
+          </p>
+        </div>
+        <a className="button-primary relative shrink-0" href="/waitlist">
+          Join the waitlist <ArrowRight aria-hidden="true" size={17} />
+        </a>
+      </div>
     </section>
   );
 }
