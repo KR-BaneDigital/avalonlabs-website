@@ -3,7 +3,8 @@
 /* ---------------------------------------------------------------------
    Avalon Nexus brand, approved 17 December 2026.
    Dark first: the page is obsidian, the light is mint and it is rare.
-   The logo is only ever white or black.
+   The logo's letters are only ever white or black. Its symbol carries the
+   Soft Spectrum colour (lavender to mint), approved the same day.
    --------------------------------------------------------------------- */
 
 /* Fonts are served from this site: the Content Security Policy allows fonts from 'self' only.
@@ -29,6 +30,13 @@
   font-style: normal;
   font-display: swap;
   src: url("/fonts/outfit-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-800-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Geist";
@@ -402,5 +410,627 @@
     color: #fff;
     background: var(--primary);
     border-color: var(--primary);
+  }
+}
+
+/* Soft Spectrum: the colour that moves through the logo symbol. One wave travels from the outer end of
+   every spoke to the centre every 4 seconds. The still colours are the stop colours in
+   components/site/logo.tsx and the engine; these keyframes are sampled from the same source as the films. */
+@media (prefers-reduced-motion: no-preference) {
+  .ss-l0 {
+    animation: ss-l0 4s linear infinite;
+  }
+  .ss-l1 {
+    animation: ss-l1 4s linear infinite;
+  }
+  .ss-l2 {
+    animation: ss-l2 4s linear infinite;
+  }
+  .ss-l3 {
+    animation: ss-l3 4s linear infinite;
+  }
+  .ss-l4 {
+    animation: ss-l4 4s linear infinite;
+  }
+  .ss-r0 {
+    animation: ss-r0 4s linear infinite;
+  }
+  .ss-r1 {
+    animation: ss-r1 4s linear infinite;
+  }
+  .ss-r2 {
+    animation: ss-r2 4s linear infinite;
+  }
+  .ss-r3 {
+    animation: ss-r3 4s linear infinite;
+  }
+  .ss-r4 {
+    animation: ss-r4 4s linear infinite;
+  }
+  .ss-d {
+    animation: ss-d 4s linear infinite;
+  }
+}
+@keyframes ss-l0 {
+  0% {
+    stop-color: #b4a6e7;
+  }
+  6.25% {
+    stop-color: #9e93df;
+  }
+  12.5% {
+    stop-color: #9a96e0;
+  }
+  18.75% {
+    stop-color: #9997e1;
+  }
+  25% {
+    stop-color: #9b95e0;
+  }
+  31.25% {
+    stop-color: #9d94df;
+  }
+  37.5% {
+    stop-color: #9e93df;
+  }
+  43.75% {
+    stop-color: #a599e2;
+  }
+  50% {
+    stop-color: #b4a6e7;
+  }
+  56.25% {
+    stop-color: #bbadea;
+  }
+  62.5% {
+    stop-color: #c8bdee;
+  }
+  68.75% {
+    stop-color: #d9d0f4;
+  }
+  75% {
+    stop-color: #e1daf6;
+  }
+  81.25% {
+    stop-color: #e0d9f6;
+  }
+  87.5% {
+    stop-color: #d5cbf2;
+  }
+  93.75% {
+    stop-color: #c0b3eb;
+  }
+  100% {
+    stop-color: #b4a6e7;
+  }
+}
+@keyframes ss-l1 {
+  0% {
+    stop-color: #b9abe9;
+  }
+  6.25% {
+    stop-color: #9f94df;
+  }
+  12.5% {
+    stop-color: #949be2;
+  }
+  18.75% {
+    stop-color: #8ba2e5;
+  }
+  25% {
+    stop-color: #8aa2e5;
+  }
+  31.25% {
+    stop-color: #8aa2e5;
+  }
+  37.5% {
+    stop-color: #8ba2e5;
+  }
+  43.75% {
+    stop-color: #8d9fe4;
+  }
+  50% {
+    stop-color: #929ce3;
+  }
+  56.25% {
+    stop-color: #9997e1;
+  }
+  62.5% {
+    stop-color: #9e93df;
+  }
+  68.75% {
+    stop-color: #b1a4e6;
+  }
+  75% {
+    stop-color: #bbadea;
+  }
+  81.25% {
+    stop-color: #c5b9ed;
+  }
+  87.5% {
+    stop-color: #c9bdee;
+  }
+  93.75% {
+    stop-color: #c1b4ec;
+  }
+  100% {
+    stop-color: #b9abe9;
+  }
+}
+@keyframes ss-l2 {
+  0% {
+    stop-color: #ada1e5;
+  }
+  6.25% {
+    stop-color: #a196e0;
+  }
+  12.5% {
+    stop-color: #9897e1;
+  }
+  18.75% {
+    stop-color: #8aa2e5;
+  }
+  25% {
+    stop-color: #87afe9;
+  }
+  31.25% {
+    stop-color: #85baed;
+  }
+  37.5% {
+    stop-color: #84bdee;
+  }
+  43.75% {
+    stop-color: #84bcee;
+  }
+  50% {
+    stop-color: #85b9ed;
+  }
+  56.25% {
+    stop-color: #86b5eb;
+  }
+  62.5% {
+    stop-color: #87afe9;
+  }
+  68.75% {
+    stop-color: #89a7e7;
+  }
+  75% {
+    stop-color: #8aa2e5;
+  }
+  81.25% {
+    stop-color: #949be2;
+  }
+  87.5% {
+    stop-color: #9e93df;
+  }
+  93.75% {
+    stop-color: #a99de3;
+  }
+  100% {
+    stop-color: #ada1e5;
+  }
+}
+@keyframes ss-l3 {
+  0% {
+    stop-color: #89a4e6;
+  }
+  6.25% {
+    stop-color: #8ba1e5;
+  }
+  12.5% {
+    stop-color: #8da0e4;
+  }
+  18.75% {
+    stop-color: #8aa2e5;
+  }
+  25% {
+    stop-color: #88abe8;
+  }
+  31.25% {
+    stop-color: #84bdee;
+  }
+  37.5% {
+    stop-color: #86c9ee;
+  }
+  43.75% {
+    stop-color: #88d6ef;
+  }
+  50% {
+    stop-color: #88d9ef;
+  }
+  56.25% {
+    stop-color: #88d9ef;
+  }
+  62.5% {
+    stop-color: #88d6ef;
+  }
+  68.75% {
+    stop-color: #87d2ef;
+  }
+  75% {
+    stop-color: #86cbee;
+  }
+  81.25% {
+    stop-color: #85c3ee;
+  }
+  87.5% {
+    stop-color: #84bdee;
+  }
+  93.75% {
+    stop-color: #86b4eb;
+  }
+  100% {
+    stop-color: #89a4e6;
+  }
+}
+@keyframes ss-l4 {
+  0% {
+    stop-color: #88dcec;
+  }
+  6.25% {
+    stop-color: #88d8ef;
+  }
+  12.5% {
+    stop-color: #85c8ee;
+  }
+  18.75% {
+    stop-color: #84bdee;
+  }
+  25% {
+    stop-color: #85baed;
+  }
+  31.25% {
+    stop-color: #84bbed;
+  }
+  37.5% {
+    stop-color: #84beee;
+  }
+  43.75% {
+    stop-color: #87d1ef;
+  }
+  50% {
+    stop-color: #88dcec;
+  }
+  56.25% {
+    stop-color: #8ae2e0;
+  }
+  62.5% {
+    stop-color: #8de0de;
+  }
+  68.75% {
+    stop-color: #8ee0dd;
+  }
+  75% {
+    stop-color: #8de1de;
+  }
+  81.25% {
+    stop-color: #8be2e0;
+  }
+  87.5% {
+    stop-color: #8ae2e0;
+  }
+  93.75% {
+    stop-color: #89e0e4;
+  }
+  100% {
+    stop-color: #88dcec;
+  }
+}
+@keyframes ss-r0 {
+  0% {
+    stop-color: #bef2e4;
+  }
+  6.25% {
+    stop-color: #cbf5e9;
+  }
+  12.5% {
+    stop-color: #d5f8ed;
+  }
+  18.75% {
+    stop-color: #d8f8ee;
+  }
+  25% {
+    stop-color: #d5f7ed;
+  }
+  31.25% {
+    stop-color: #d0f6eb;
+  }
+  37.5% {
+    stop-color: #caf5e9;
+  }
+  43.75% {
+    stop-color: #c4f4e6;
+  }
+  50% {
+    stop-color: #bef2e4;
+  }
+  56.25% {
+    stop-color: #bbf1e2;
+  }
+  62.5% {
+    stop-color: #b1eddd;
+  }
+  68.75% {
+    stop-color: #aceadc;
+  }
+  75% {
+    stop-color: #a4e6db;
+  }
+  81.25% {
+    stop-color: #a5e6db;
+  }
+  87.5% {
+    stop-color: #afebdc;
+  }
+  93.75% {
+    stop-color: #b7efe0;
+  }
+  100% {
+    stop-color: #bef2e4;
+  }
+}
+@keyframes ss-r1 {
+  0% {
+    stop-color: #9ee3da;
+  }
+  6.25% {
+    stop-color: #b0ecdc;
+  }
+  12.5% {
+    stop-color: #b8f0e1;
+  }
+  18.75% {
+    stop-color: #bdf2e3;
+  }
+  25% {
+    stop-color: #bff2e4;
+  }
+  31.25% {
+    stop-color: #bef2e3;
+  }
+  37.5% {
+    stop-color: #bdf2e3;
+  }
+  43.75% {
+    stop-color: #bcf2e3;
+  }
+  50% {
+    stop-color: #baf1e1;
+  }
+  56.25% {
+    stop-color: #b5eede;
+  }
+  62.5% {
+    stop-color: #b0ecdc;
+  }
+  68.75% {
+    stop-color: #a6e7db;
+  }
+  75% {
+    stop-color: #96dfd9;
+  }
+  81.25% {
+    stop-color: #93ddd9;
+  }
+  87.5% {
+    stop-color: #92deda;
+  }
+  93.75% {
+    stop-color: #93ddd9;
+  }
+  100% {
+    stop-color: #9ee3da;
+  }
+}
+@keyframes ss-r2 {
+  0% {
+    stop-color: #89dceb;
+  }
+  6.25% {
+    stop-color: #89e0e5;
+  }
+  12.5% {
+    stop-color: #8be1df;
+  }
+  18.75% {
+    stop-color: #93ddd9;
+  }
+  25% {
+    stop-color: #a0e4da;
+  }
+  31.25% {
+    stop-color: #aceadc;
+  }
+  37.5% {
+    stop-color: #afecdc;
+  }
+  43.75% {
+    stop-color: #aeebdc;
+  }
+  50% {
+    stop-color: #abeadc;
+  }
+  56.25% {
+    stop-color: #a7e7db;
+  }
+  62.5% {
+    stop-color: #a0e4da;
+  }
+  68.75% {
+    stop-color: #98e0da;
+  }
+  75% {
+    stop-color: #93ddd9;
+  }
+  81.25% {
+    stop-color: #8de0dd;
+  }
+  87.5% {
+    stop-color: #8ae2e1;
+  }
+  93.75% {
+    stop-color: #89dde9;
+  }
+  100% {
+    stop-color: #89dceb;
+  }
+}
+@keyframes ss-r3 {
+  0% {
+    stop-color: #88dcec;
+  }
+  6.25% {
+    stop-color: #88d9ef;
+  }
+  12.5% {
+    stop-color: #88d8ef;
+  }
+  18.75% {
+    stop-color: #88daef;
+  }
+  25% {
+    stop-color: #89dfe6;
+  }
+  31.25% {
+    stop-color: #8ce1de;
+  }
+  37.5% {
+    stop-color: #93ddd9;
+  }
+  43.75% {
+    stop-color: #9ae1da;
+  }
+  50% {
+    stop-color: #a0e4da;
+  }
+  56.25% {
+    stop-color: #9fe3da;
+  }
+  62.5% {
+    stop-color: #9ae1da;
+  }
+  68.75% {
+    stop-color: #96dfd9;
+  }
+  75% {
+    stop-color: #93ddd9;
+  }
+  81.25% {
+    stop-color: #92deda;
+  }
+  87.5% {
+    stop-color: #8de0de;
+  }
+  93.75% {
+    stop-color: #8ae2e1;
+  }
+  100% {
+    stop-color: #88dcec;
+  }
+}
+@keyframes ss-r4 {
+  0% {
+    stop-color: #8be1df;
+  }
+  6.25% {
+    stop-color: #8ae1e2;
+  }
+  12.5% {
+    stop-color: #88dbed;
+  }
+  18.75% {
+    stop-color: #88d7ef;
+  }
+  25% {
+    stop-color: #87d0ef;
+  }
+  31.25% {
+    stop-color: #87d1ef;
+  }
+  37.5% {
+    stop-color: #88d9ef;
+  }
+  43.75% {
+    stop-color: #89dee7;
+  }
+  50% {
+    stop-color: #8be1df;
+  }
+  56.25% {
+    stop-color: #92ddd9;
+  }
+  62.5% {
+    stop-color: #94ded9;
+  }
+  68.75% {
+    stop-color: #95ded9;
+  }
+  75% {
+    stop-color: #94ded9;
+  }
+  81.25% {
+    stop-color: #93ddd9;
+  }
+  87.5% {
+    stop-color: #92deda;
+  }
+  93.75% {
+    stop-color: #8fdfdc;
+  }
+  100% {
+    stop-color: #8be1df;
+  }
+}
+@keyframes ss-d {
+  0% {
+    stop-color: #e8f7f9;
+  }
+  6.25% {
+    stop-color: #e7f6f9;
+  }
+  12.5% {
+    stop-color: #e5f4f9;
+  }
+  18.75% {
+    stop-color: #e2f1f9;
+  }
+  25% {
+    stop-color: #dfeefa;
+  }
+  31.25% {
+    stop-color: #ddecfa;
+  }
+  37.5% {
+    stop-color: #dcebfa;
+  }
+  43.75% {
+    stop-color: #deedfa;
+  }
+  50% {
+    stop-color: #e1f0f9;
+  }
+  56.25% {
+    stop-color: #e5f4f9;
+  }
+  62.5% {
+    stop-color: #e9f8f9;
+  }
+  68.75% {
+    stop-color: #ebfaf8;
+  }
+  75% {
+    stop-color: #ecfbf8;
+  }
+  81.25% {
+    stop-color: #ebfaf8;
+  }
+  87.5% {
+    stop-color: #eaf9f8;
+  }
+  93.75% {
+    stop-color: #e9f8f9;
+  }
+  100% {
+    stop-color: #e8f7f9;
   }
 }
