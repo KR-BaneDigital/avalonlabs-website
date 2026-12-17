@@ -1,47 +1,68 @@
-import { PORTAL_LOGIN } from "@/lib/portal";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { LogoLockup } from "./logo";
+import { PORTAL_LOGIN } from "@/lib/portal";
+import { Logo } from "./logo";
+
+const LINK = "text-muted-foreground transition-colors hover:text-white";
+
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="site-wrap grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="relative border-white/[.07] border-t">
+      <div className="site-wrap grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <LogoLockup />
-          <p className="mt-5 max-w-xs text-sm text-muted-foreground leading-relaxed">
+          <Logo className="h-[13px] w-auto text-white" />
+          <p className="mt-6 max-w-xs text-muted-foreground text-sm leading-relaxed">
             Avalon Nexus brings patient access, practice operations and
             marketing together for specialty practices.
           </p>
-          <p className="mt-5 text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Avalon Labs LLC
+          <p className="mt-5 text-sm text-subtle-foreground">
+            A product of Avalon Labs. © {new Date().getFullYear()} Avalon Labs
+            LLC
           </p>
         </div>
         <nav
           aria-label="Product footer"
           className="flex flex-col items-start gap-3 text-sm"
         >
-          <span className="eyebrow mb-1">Explore</span>
-          <a href="/nexus">Avalon Nexus</a>
-          <a href="/integrations">Integrations</a>
-          <a href="/services">Growth services</a>
-          <a href="/security">Security</a>
-          <a href={PORTAL_LOGIN}>Nexus sign in ↗</a>
+          <span className="label mb-1">Explore</span>
+          <a className={LINK} href="/nexus">
+            Avalon Nexus
+          </a>
+          <a className={LINK} href="/integrations">
+            Integrations
+          </a>
+          <a className={LINK} href="/services">
+            Growth services
+          </a>
+          <a className={LINK} href="/security">
+            Security
+          </a>
+          <a className={LINK} href={PORTAL_LOGIN}>
+            Nexus sign in ↗
+          </a>
         </nav>
         <nav
           aria-label="Company footer"
           className="flex flex-col items-start gap-3 text-sm"
         >
-          <span className="eyebrow mb-1">Let’s talk</span>
-          <a href="/waitlist">Join the waitlist</a>
-          <a className="break-all" href={`mailto:${CONTACT_EMAIL}`}>
+          <span className="label mb-1">Let’s talk</span>
+          <a className={LINK} href="/waitlist">
+            Join the waitlist
+          </a>
+          <a className={`${LINK} break-all`} href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
-          <a href="/privacy">Privacy policy</a>
-          <a href="/terms">Website terms</a>
+          <a className={LINK} href="/privacy">
+            Privacy policy
+          </a>
+          <a className={LINK} href="/terms">
+            Website terms
+          </a>
         </nav>
       </div>
-      <div className="site-wrap border-t py-5 text-xs text-muted-foreground leading-relaxed">
+      <div className="site-wrap border-white/[.07] border-t py-6 text-subtle-foreground text-xs leading-relaxed">
         Avalon Labs LLC is a Delaware limited liability company. Avalon Nexus is
         coming soon. This website is for practice teams and business inquiries.
+        Product screens are illustrative workflows with sample data.
       </div>
     </footer>
   );

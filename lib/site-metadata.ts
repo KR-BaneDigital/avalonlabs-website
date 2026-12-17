@@ -5,9 +5,9 @@ export const SITE_NAME = "Avalon Labs";
 export const SITE_TITLE = "Avalon Nexus | Practice Software by Avalon Labs";
 export const SITE_DESCRIPTION =
   "Avalon Nexus brings scheduling, patient communication, reputation and marketing together for specialty practices. Coming soon from Avalon Labs. Join the waitlist.";
-export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261209";
+export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261217";
 export const SOCIAL_IMAGE_ALT =
-  "Avalon Nexus by Avalon Labs. Coming soon for specialty medical practices.";
+  "Avalon Nexus. The all-in-one platform for your practice. Coming soon.";
 
 export function pageMetadata(
   title: string,

@@ -21,15 +21,13 @@ export default function WaitlistPage() {
       >
         <div>
           <p className="eyebrow">Avalon Nexus · Coming soon</p>
-          <h1 className="mt-2 text-balance text-3xl sm:mt-5 sm:text-5xl font-medium leading-tight tracking-tight md:text-6xl">
-            Join the waitlist
-          </h1>
-          <p className="mt-2 max-w-md text-base sm:mt-5 sm:text-lg text-muted-foreground leading-relaxed">
+          <h1 className="page-title mt-4 sm:mt-6">Join the waitlist</h1>
+          <p className="mt-4 max-w-md text-base text-muted-foreground leading-relaxed sm:mt-6 sm:text-lg">
             We’ll email you when Avalon Nexus opens to new practices and let you
             know how to get started.
           </p>
         </div>
-        <div className="min-w-0 rounded-sm border bg-white/40 p-4 sm:p-8">
+        <div className="card min-w-0 p-5 sm:p-9">
           <WaitlistForm />
         </div>
         <p className="text-sm text-muted-foreground lg:col-span-2">

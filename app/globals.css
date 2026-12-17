@@ -1,27 +1,132 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------
+   Avalon Nexus brand, approved 17 December 2026.
+   Dark first: the page is obsidian, the light is mint and it is rare.
+   The logo is only ever white or black.
+   --------------------------------------------------------------------- */
+
+/* Fonts are served from this site: the Content Security Policy allows fonts from 'self' only.
+   The homepage's light engine asks for these families by name, so they keep their real names.
+   All four are under the SIL Open Font License (public/fonts/LICENSES.txt). */
+@font-face {
+  font-family: "Outfit";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/geist-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/geist-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/geist-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/geist-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/geist-mono-latin-600-normal.woff2") format("woff2");
+}
+/* Only inside the sample practice website shown in product demos. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2");
+}
+
 :root {
-  --background: #f2f3ef;
-  --foreground: #0d1b24;
-  --primary: #12474b;
-  --primary-foreground: #f2f3ef;
-  --muted-foreground: #5c676c;
-  --accent: #a88b4a;
-  --border: color-mix(in oklab, var(--foreground) 14%, transparent);
-  --radius: 0.25rem;
+  --background: #05070e; /* obsidian: the page */
+  --foreground: #f5f8ff; /* headlines and primary text */
+  --card: #0b1020; /* raised surfaces */
+  --well: #141c33; /* input wells, hover */
+  --primary: #3dffc0; /* mint as ink: labels, links, the focus ring, the one live thing */
+  --primary-foreground: #05070e; /* text on a mint fill */
+  --muted-foreground: #b9c4da; /* body copy */
+  --subtle-foreground: #7f8dac; /* small labels and legal lines */
+  --accent: #ffb454; /* ember: sparks and the awaiting-staff chip only */
+  --danger: #ff9d9d; /* form errors */
+  --border: #ffffff1f; /* hairlines and card edges */
+  --border-strong: #62708f; /* edges of inputs and outline buttons */
+  --radius: 22px;
+  --gutter: clamp(20px, 6.25vw, 120px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-well: var(--well);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
   --color-accent: var(--accent);
+  --color-danger: var(--danger);
   --color-border: var(--border);
-  --radius-sm: var(--radius);
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-border-strong: var(--border-strong);
+  --radius-sm: 7px;
+  --radius-md: 18px;
+  --radius-lg: var(--radius);
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 
 @layer base {
@@ -29,18 +134,41 @@
     border-color: var(--border);
   }
   html {
+    background: var(--background);
     scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  /* A fine grain over the whole page, the same one the films carry. */
+  body::after {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    content: "";
+    background-image: url("/nexus/noise.png");
+    background-size: 180px 180px;
+    opacity: 0.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
   [id] {
     scroll-margin-top: 6rem;
   }
   :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 5px;
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
   ::selection {
-    color: var(--primary-foreground);
-    background: var(--primary);
+    color: #fff;
+    background: rgb(61 255 192 / 0.35);
   }
 }
 
@@ -55,66 +183,224 @@
   }
 }
 
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
 .rise {
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.8s var(--ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise {
+  .rise,
+  .pill-soon i {
     animation: none;
   }
 }
 
 @layer components {
   .site-wrap {
-    @apply mx-auto w-full max-w-6xl px-6;
+    width: 100%;
+    max-width: calc(1360px + 2 * var(--gutter));
+    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    margin-inline: auto;
   }
   .section-space {
-    @apply py-16 md:py-24;
+    padding-block: clamp(64px, 8vw, 140px);
   }
+  /* Eyebrow: mono capitals in mint behind a short line of light. */
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[.13em] text-muted-foreground;
+    @apply flex items-center gap-3 font-mono font-semibold text-[12.5px] text-primary uppercase leading-normal tracking-[.2em];
+  }
+  .eyebrow::before {
+    flex: none;
+    width: 28px;
+    height: 1.5px;
+    content: "";
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+  }
+  /* Label: the same voice without the line, for statuses and small print. */
+  .label {
+    @apply font-mono font-medium text-[11.5px] text-subtle-foreground uppercase leading-normal tracking-[.14em];
+  }
+  .pill-soon {
+    @apply inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-primary/40 px-4 py-2 font-mono font-semibold text-[12.5px] text-primary leading-none tracking-[.18em];
+  }
+  .pill-soon i {
+    width: 7px;
+    height: 7px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  .page-title {
+    @apply text-balance font-display font-semibold text-[clamp(40px,5vw,84px)] text-foreground leading-[1.04] tracking-[-.025em];
   }
   .section-title {
-    @apply text-balance text-3xl font-medium leading-[1.15] tracking-tight md:text-4xl;
+    @apply text-balance font-display font-semibold text-[clamp(30px,3.5vw,60px)] text-foreground leading-[1.06] tracking-[-.022em];
   }
   .section-intro {
-    @apply mb-10 grid items-end gap-6 md:mb-12 md:grid-cols-[1.3fr_1fr] md:gap-16;
+    @apply mb-10 grid items-end gap-6 md:mb-14 md:grid-cols-[1.3fr_1fr] md:gap-16;
   }
   .section-intro .eyebrow {
-    @apply mb-4;
+    @apply mb-5;
   }
   .section-copy {
-    @apply max-w-lg text-muted-foreground leading-relaxed;
+    @apply max-w-xl text-[17px] text-muted-foreground leading-[1.55];
   }
   .text-link {
-    @apply text-sm font-medium underline decoration-primary/35 underline-offset-4 hover:decoration-primary;
+    @apply font-medium text-primary text-sm underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
   }
+  /* Primary button: the one bright thing in view. White, fully round, lights mint on hover. */
   .button-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60;
+    box-shadow:
+      0 0 0 0 rgb(61 255 192 / 0),
+      0 10px 30px rgb(0 0 0 / 0.35);
+    transition:
+      transform 0.18s var(--ease),
+      box-shadow 0.3s;
+    @apply inline-flex min-h-[54px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-foreground px-7 font-semibold text-base text-primary-foreground;
+  }
+  .button-primary:hover {
+    box-shadow:
+      0 0 0 1.5px rgb(61 255 192 / 0.95),
+      0 0 38px rgb(61 255 192 / 0.6),
+      0 10px 30px rgb(0 0 0 / 0.35);
+    transform: translateY(-1px);
+  }
+  .button-primary:active {
+    transform: scale(0.98);
+  }
+  .button-primary:disabled {
+    @apply cursor-wait opacity-60;
+  }
+  .button-ghost {
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    transition:
+      transform 0.18s var(--ease),
+      box-shadow 0.3s;
+    @apply inline-flex min-h-[54px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-white/[.06] px-7 font-semibold text-base text-foreground;
+  }
+  .button-ghost:hover {
+    box-shadow:
+      inset 0 0 0 1px rgb(61 255 192 / 0.85),
+      0 0 26px rgb(61 255 192 / 0.28);
+    transform: translateY(-1px);
+  }
+  .button-small {
+    @apply min-h-[42px] px-5 text-[14.5px];
+  }
+  /* Card: a raised surface with a hairline edge. */
+  .card {
+    box-shadow: inset 0 0 0 1px var(--border);
+    @apply rounded-lg bg-card;
   }
   .field-label {
-    @apply flex min-w-0 flex-col gap-2 text-sm font-medium;
+    @apply flex min-w-0 flex-col gap-2 font-medium text-sm;
   }
   .field-label input,
   .field-label select,
   .field-label textarea {
-    @apply w-full min-w-0 rounded-sm border bg-white/70 px-3 py-3 text-base font-normal text-foreground;
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s;
+    @apply min-h-[54px] w-full min-w-0 rounded-full border border-border-strong bg-well px-6 py-3 font-normal text-base text-foreground;
   }
   .field-label textarea {
-    @apply min-h-28 resize-y;
+    @apply min-h-28 resize-y rounded-lg;
+  }
+  .field-label ::placeholder {
+    color: var(--subtle-foreground);
+  }
+  .field-label input:focus-visible,
+  .field-label select:focus-visible,
+  .field-label textarea:focus-visible {
+    outline: 0;
+    border-color: rgb(61 255 192 / 0.9);
+    box-shadow:
+      0 0 0 4px rgb(61 255 192 / 0.14),
+      0 0 30px rgb(61 255 192 / 0.2);
   }
   .day-pill {
     @apply min-h-10 rounded-full border px-4 py-2 text-sm;
   }
   .time-pill {
-    @apply min-h-11 rounded-sm border border-primary/25 px-3 py-2 text-sm text-primary;
+    @apply min-h-11 rounded-sm border border-primary/30 px-3 py-2 text-primary text-sm;
   }
   .day-pill.selected,
   .time-pill.selected {
     @apply border-primary bg-primary text-primary-foreground;
+  }
+
+  /* -------------------------------------------------------------------
+     Sample practice. Product demos show an invented practice's own
+     website and widgets, and those use the practice's colours, never
+     Avalon's. Practice A, Colonia Family Health, is navy and white and is
+     the one shown everywhere. Inside this class the site's colour names
+     point at the practice's palette, so ordinary utilities just work.
+     ------------------------------------------------------------------- */
+  .sample-practice {
+    --background: #f7f9fc;
+    --foreground: #12283e;
+    --card: #ffffff;
+    --well: #ffffff;
+    --primary: #225a88; /* action blue: white on it is 7.3:1 */
+    --primary-foreground: #ffffff;
+    --muted-foreground: #526678;
+    --subtle-foreground: #6c7f90;
+    --accent: #225a88;
+    --danger: #b3261e;
+    --border: rgb(18 40 62 / 0.14);
+    --border-strong: #8494a3;
+    --sample-navy: #142e49; /* the practice's own brand colour */
+    --sample-ice: #e7eff5;
+    color: var(--foreground);
+    color-scheme: light;
+    background: var(--background);
+  }
+  .sample-practice h1,
+  .sample-practice h2,
+  .sample-practice h3 {
+    font-family: "Bricolage Grotesque", var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .sample-practice .field-label select,
+  .sample-practice .field-label input {
+    @apply min-h-12 rounded-[12px] px-4;
+  }
+  .sample-practice .field-label select:focus-visible,
+  .sample-practice .field-label input:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgb(34 90 136 / 0.16);
+  }
+  .sample-practice :focus-visible {
+    outline-color: var(--primary);
+  }
+  .sample-practice .day-pill.selected {
+    color: #fff;
+    background: var(--sample-navy);
+    border-color: var(--sample-navy);
+  }
+  .sample-practice .time-pill {
+    border-color: #c5d3e0;
+    box-shadow: 0 1px 0 rgb(18 40 62 / 0.05);
+    @apply rounded-[10px] bg-white font-medium;
+  }
+  .sample-practice .time-pill.selected {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
   }
 }

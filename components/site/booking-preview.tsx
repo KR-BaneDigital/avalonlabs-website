@@ -27,7 +27,7 @@ export function BookingPreview() {
   const [selected, setSelected] = useState("");
   return (
     <section
-      className="border-y"
+      className="border-y bg-card/60"
       id="booking-preview"
       aria-labelledby="preview-title"
     >
@@ -47,19 +47,22 @@ export function BookingPreview() {
             pages.
           </p>
         </div>
-        <div className="overflow-hidden rounded-sm border bg-white/55 shadow-xl shadow-primary/[.04]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4 md:px-7">
+        {/* An invented practice's own widget, so it wears the practice's colours, never Avalon's. */}
+        <div className="sample-practice overflow-hidden rounded-lg shadow-[0_40px_120px_rgb(0_0_0/.55),0_0_0_1px_rgb(255_255_255/.08)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-card px-5 py-5 md:px-7">
             <div>
-              <p className="font-medium">Find a time that works for you</p>
+              <p className="font-semibold text-[17px]">
+                Find a time that works for you
+              </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Example specialty practice
+                Colonia Family Health · example practice
               </p>
             </div>
-            <span className="rounded-full border px-3 py-1 font-mono text-xs text-muted-foreground">
-              INTERACTIVE PREVIEW
+            <span className="rounded-full border px-3 py-1.5 font-mono text-[11px] text-muted-foreground tracking-[.12em]">
+              SAMPLE PRACTICE WIDGET
             </span>
           </div>
-          <div className="grid gap-4 border-b bg-primary/[.025] p-5 sm:grid-cols-2 md:px-7">
+          <div className="grid gap-4 border-b bg-[var(--sample-ice)]/60 p-5 sm:grid-cols-2 md:px-7">
             <label className="field-label">
               Visit type
               <select
@@ -88,7 +91,7 @@ export function BookingPreview() {
               </select>
             </label>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 md:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-card px-5 py-4 md:px-7">
             <div className="flex gap-2" aria-label="Preview day">
               {["Today", "Tomorrow"].map((d) => (
                 <button
@@ -106,13 +109,13 @@ export function BookingPreview() {
               ))}
             </div>
             <span className="flex items-center gap-2 text-sm text-primary">
-              <span className="size-1.5 rounded-full bg-accent" />
+              <span className="size-1.5 rounded-full bg-primary" />
               {day === "Today"
                 ? "Same-day options, easy to spot"
                 : "Plan ahead with more choice"}
             </span>
           </div>
-          <div className="grid gap-0 px-5 pb-3 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] md:px-7">
+          <div className="grid gap-0 bg-card px-5 pb-3 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] md:px-7">
             {providers
               .filter(
                 (p) => location === "All locations" || p.location === location
@@ -120,11 +123,11 @@ export function BookingPreview() {
               .map((p) => (
                 <div className="border-t py-5 md:pr-6" key={p.name}>
                   <div className="mb-5 flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-sm text-primary">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--sample-ice)] font-mono text-sm text-primary">
                       {p.initials}
                     </span>
                     <div>
-                      <h3 className="font-medium">{p.name}</h3>
+                      <h3 className="font-semibold">{p.name}</h3>
                       <p className="text-sm text-muted-foreground">
                         {p.location}
                       </p>
@@ -157,7 +160,7 @@ export function BookingPreview() {
           </div>
           <div
             aria-live="polite"
-            className="border-t bg-primary/[.025] px-5 py-4 text-sm md:px-7"
+            className="border-t bg-[var(--sample-ice)]/60 px-5 py-4 text-sm md:px-7"
           >
             {selected ? (
               <>
@@ -179,10 +182,13 @@ export function BookingPreview() {
             )}
           </div>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Designed for embedded widgets and hosted booking pages, with a layout
-          that adapts to mobile.
-        </p>
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <p className="text-muted-foreground text-sm">
+            Designed for embedded widgets and hosted booking pages, with a
+            layout that adapts to mobile.
+          </p>
+          <p className="label">Illustrative workflow · Sample data</p>
+        </div>
       </div>
     </section>
   );
