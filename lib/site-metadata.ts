@@ -8,7 +8,7 @@ export const SITE_DESCRIPTION =
   "Avalon Nexus, the all-in-one patient acquisition platform for your practice: website, booking, patient messaging and marketing. Coming soon. Join the waitlist.";
 // The day the public pages last changed. Search engines read it from the sitemap.
 export const SITE_LAST_UPDATED = "2026-12-17";
-export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261217b";
+export const SOCIAL_IMAGE_PATH = "/opengraph-image?v=20261217c";
 export const SOCIAL_IMAGE_ALT =
   "Avalon Nexus. The all-in-one patient acquisition platform for your practice. Coming soon.";
 
