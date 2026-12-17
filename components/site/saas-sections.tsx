@@ -3,23 +3,23 @@ import { ArrowRight } from "lucide-react";
 const questions = [
   [
     "When can my practice start using Nexus?",
-    "Nexus is coming soon. Join the waitlist and Avalon Labs will email you about availability and opportunities for early access.",
+    "Nexus is coming soon. Join the waitlist and we email you the day early access opens.",
   ],
   [
     "Who is Nexus designed for?",
-    "Specialty and direct-to-consumer practices, from a single office to groups with multiple providers and locations. Front desk staff, practice managers and marketing teams share the same platform.",
+    "Specialty and direct-to-consumer practices, one office or many. Front desk staff, practice managers and marketing teams work from the same platform.",
   ],
   [
     "How will Nexus work with our EHR?",
-    "Your team keeps its clinical records in the EHR. Nexus coordinates booking, intake and follow-up around it. DrChrono is the first planned connection. Live scheduling is undergoing validation.",
+    "Your clinical records stay in your EHR. Nexus handles booking, intake and follow-up around it. DrChrono is the first planned connection. Live scheduling is still in validation.",
   ],
   [
     "Can Avalon Labs manage our website and advertising?",
-    "Yes. Practices can add managed services for website design, search visibility, landing pages and advertising. The same Nexus reports will help your team see how those campaigns contribute to visits.",
+    "Yes. Add managed services for your website, search visibility, landing pages and advertising. The same Nexus reporting shows which campaigns become visits.",
   ],
   [
     "Does joining the waitlist cost anything?",
-    "Joining is free. We’ll discuss pricing, locations and setup with your practice before enrollment.",
+    "No. Joining is free. Pricing, locations and setup are discussed with your practice before you enroll.",
   ],
   [
     "What is Nexus designed to replace?",
@@ -98,9 +98,9 @@ export function WaitlistCallout() {
         />
         <div className="relative">
           <p className="eyebrow">Coming soon</p>
-          <h2 className="section-title mt-5">Get early access updates</h2>
+          <h2 className="section-title mt-5">Hear first when Nexus opens.</h2>
           <p className="section-copy mt-4">
-            We’ll email you when Avalon Nexus opens to new practices.
+            Join the waitlist. We email you the day early access opens.
           </p>
         </div>
         <a className="button-primary relative shrink-0" href="/waitlist">

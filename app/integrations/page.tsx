@@ -11,17 +11,17 @@ const features = [
   {
     status: "Scheduling · In development",
     title: "DrChrono",
-    copy: "We’re starting with read-only calendar validation. During setup, the practice will compare Nexus openings against its actual schedule before offering appointments online.",
+    copy: "We start read-only. During setup, your practice checks Nexus openings against the real schedule before any appointment is offered online.",
     points: [
       "Map providers, offices and visit types",
       "Check blocked time and schedule exceptions",
-      "Authorize appointment changes separately after testing",
+      "Authorize appointment changes separately, after testing",
     ],
   },
   {
     status: "Patient communication · Planned",
     title: "Podium and phone inquiries",
-    copy: "Bring text inquiries and call activity into the same follow-up process as online requests. Your practice can keep its main number and existing messaging service.",
+    copy: "Texts and calls are planned to join the same follow-up list as online requests. You keep your main number and your messaging service.",
     points: [
       "Review available connections with your phone provider",
       "Match inquiries to patient requests when the evidence is clear",
@@ -31,7 +31,7 @@ const features = [
   {
     status: "Reviews · In development",
     title: "Google Business Profile",
-    copy: "Link each listing to the right office or provider so staff can review public feedback alongside private follow-up tasks.",
+    copy: "Each listing is linked to the right office or provider, so staff see public reviews beside private follow-up.",
     points: [
       "Connect an authorized Google account",
       "Import reviews from verified listings",
@@ -41,7 +41,7 @@ const features = [
   {
     status: "Attribution · In development",
     title: "Google Ads",
-    copy: "Nexus is designed to connect campaign sources to booking outcomes inside the practice. Any external conversion reporting depends on data permissions and platform eligibility.",
+    copy: "Nexus is designed to tie campaign sources to booking outcomes inside the practice. Any external conversion reporting depends on data permissions and platform eligibility.",
     points: [
       "Compare requests, confirmations and attended visits",
       "Review eligible events before enabling exports",
@@ -53,8 +53,8 @@ export default function Integrations() {
   return (
     <ProductPage
       eyebrow="Nexus integrations · Coming soon"
-      title="How Nexus will connect with your practice"
-      intro="DrChrono is our first EHR integration. We’re developing additional connections for patient messaging, reviews and advertising. Each practice will choose which services to authorize."
+      title="Built to connect with the tools you already run."
+      intro="Keep your EHR, your phone number and your listings. DrChrono is our first EHR integration, now in development. Messaging, reviews and advertising follow. Your practice authorizes each connection."
     >
       <div className="site-wrap pb-16">
         <FeatureRows rows={features} />

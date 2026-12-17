@@ -11,8 +11,7 @@ export function SiteFooter() {
         <div>
           <Logo className="h-[13px] w-auto text-white" />
           <p className="mt-6 max-w-xs text-muted-foreground text-sm leading-relaxed">
-            Avalon Nexus brings patient access, practice operations and
-            marketing together for specialty practices.
+            The all-in-one patient acquisition platform for your practice.
           </p>
           <p className="mt-5 text-sm text-subtle-foreground">
             A product of Avalon Labs. © {new Date().getFullYear()} Avalon Labs

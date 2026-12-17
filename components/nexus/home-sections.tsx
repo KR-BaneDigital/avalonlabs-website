@@ -301,7 +301,7 @@ const PILLARS = [
     demo: "site",
     eyebrow: "Website + custom widgets",
     id: "website",
-    lead: "Most practice websites are brochures. Yours books visits. Nexus builds the site and the booking widget inside it, in your colours and your words.",
+    lead: "Most practice websites are brochures. Yours books visits. Nexus builds the site and the booking widget inside it, in your colors and your words.",
     number: "01",
     points: [
       "Booking on every page, day and night",

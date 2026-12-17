@@ -23,8 +23,8 @@ export default function WaitlistPage() {
           <p className="eyebrow">Avalon Nexus · Coming soon</p>
           <h1 className="page-title mt-4 sm:mt-6">Join the waitlist</h1>
           <p className="mt-4 max-w-md text-base text-muted-foreground leading-relaxed sm:mt-6 sm:text-lg">
-            We’ll email you when Avalon Nexus opens to new practices and let you
-            know how to get started.
+            Get the email the day Avalon Nexus opens to new practices, with how
+            to get started. Joining is free.
           </p>
         </div>
         <div className="card min-w-0 p-5 sm:p-9">
