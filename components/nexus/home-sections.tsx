@@ -60,11 +60,11 @@ export function HomeHero() {
         </div>
         <video
           className="h-fb"
-          data-src="/nexus/hero-loop.mp4"
+          data-src="/nexus/logo-ignition.mp4"
           loop
           muted
           playsInline
-          poster="/nexus/hero-poster.jpg"
+          poster="/nexus/end-poster.jpg"
           preload="none"
         />
       </div>
@@ -103,7 +103,7 @@ export function HomeHero() {
           </div>
         ))}
       </div>
-      <div className="h-legal">ILLUSTRATIVE WORKFLOW · SAMPLE DATA</div>
+      <div className="h-legal">ILLUSTRATIVE WORKFLOW</div>
     </section>
   );
 }
@@ -306,7 +306,7 @@ export function Pillars() {
                   </div>
                 ) : null}
               </div>
-              <div className="h-note">Illustrative workflow · Sample data</div>
+              <div className="h-note">Illustrative workflow</div>
             </div>
           </article>
         ))}

@@ -37,12 +37,12 @@ export function startHome(root = document) {
       const B = Math.round(Math.min(vw * 1.02, 600)), crop = 640, S = B / crop;
       L.sx = 960; L.zoom = .57; L.notype = true; hero.style.height = ''; vis.style.height = B + 'px';
       stage.style.transform = `translate(${vw / 2 - 960 * S}px,${-(1080 - crop) / 2 * S}px) scale(${S})`;
-      const S2 = B / 800; fbv.style.transform = `translate(${vw / 2 - 1320 * S2}px,${-(1080 * S2 - B) / 2}px) scale(${S2})`;
+
       capBox.style.transform = ''; copy.style.top = copy.style.transform = '';
     } else {                                            // wide screens: the full composition, copy on the dark left side
       const S = vw / 1920, full = 1080 * S, Hh = Math.round(Math.max(full * .84, Math.min(full, vh))), off = (full - Hh) * .75;
       L.sx = 1320; L.zoom = 1; L.notype = false; hero.style.height = Hh + 'px'; vis.style.height = '';
-      stage.style.transform = fbv.style.transform = `translate(0,${-off}px) scale(${S})`;
+      stage.style.transform = `translate(0,${-off}px) scale(${S})`;
       capBox.style.transform = `translate(${1320 * S}px,${Math.min(Hh - 66, 950 * S - off)}px)`;
       // the copy always fits between the nav and the legal line: it shrinks as one block on short windows
       const top = 84, av = Hh - top - 58, k = Math.min(1, av / copy.offsetHeight);
@@ -52,7 +52,7 @@ export function startHome(root = document) {
   fit(); listen(window, 'resize', fit); document.fonts.ready.then(() => { if (!dead) fit(); });
 
   // ------------------------------------------------------------------ hero loop
-  const capO = t => [t < 8 ? 1 - seg(t, 2.95, 3.15) : seg(t, 15.65, 15.95), seg(t, 4.0, 4.3) * (1 - seg(t, 6.75, 6.95)), seg(t, 7.8, 8.1) * (1 - seg(t, 10.7, 10.95))];
+
   const setCaps = co => caps.forEach((e, i) => { e.style.opacity = co[i]; e.style.transform = `translate(-50%,${(1 - eo(co[i])) * 10}px)`; });
   let sc = null, tm = 0, last = 0, on = false, inView = true, fb = false, pn = 0, pacc = 0;
   function tick(now) {
@@ -65,17 +65,23 @@ export function startHome(root = document) {
   const run = v => { const want = v && inView && !document.hidden && sc && !fb && !RM && !dead; if (want && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } else if (!want) on = false; };
   function useVideo() {
     fb = true; on = false; hero.classList.add('fb');
-    if (RM) return; fbv.muted = true; fbv.src = fbv.dataset.src; fbv.play().catch(() => 0);
-    const loop = () => { if (dead) return; if (inView) setCaps(capO(fbv.currentTime % 16)); requestAnimationFrame(loop); }; loop();
+    setCaps([0,0,0]);
+    if (RM) return;
+    fbv.muted = true; fbv.src = fbv.dataset.src;
+    if (inView && !document.hidden) fbv.play().catch(() => 0);
   }
-  watch(es => { inView = es[0].isIntersecting; run(true); if (fb && !RM) inView ? fbv.play().catch(() => 0) : fbv.pause(); }, { threshold: .02 }).observe(hero);
-  listen(document, 'visibilitychange', () => run(true));
-  boot(root, { layout: () => L }).then(s => {
+  watch(es => { inView = es[0].isIntersecting; run(true); if (fb && !RM) inView && !document.hidden ? fbv.play().catch(() => 0) : fbv.pause(); }, { threshold: .02 }).observe(hero);
+  listen(document, 'visibilitychange', () => {
+    run(true);
+    if (fb && !RM) { if (inView && !document.hidden) fbv.play().catch(() => 0); else fbv.pause(); }
+  });
+  if (RM) { html.classList.add('rdy'); useVideo(); }
+  else boot(root, { layout: () => L }).then(s => {
     if (dead) { s.dispose(); return; }
     sc = s; html.classList.add('rdy');
     DBG.hero = t => { on = false; pn = 999; tm = t; setCaps(sc.frame(t).co); };
     DBG.state = () => ({ on, fb, tm, pn, avg: pn > 20 ? pacc / (pn - 20) : 0 });
-    if (RM) { setCaps([0, 0, 0]); sc.frame(12.6); } else { sc.frame(0); run(true); }
+    sc.frame(0); run(true);
   }).catch(() => { if (dead) return; html.classList.add('rdy'); useVideo(); });   // no WebGL here: play the film of the hero instead
 
   // ------------------------------------------------------------------ product demos (same panels, same light)

@@ -352,7 +352,7 @@
      point at the practice's palette, so ordinary utilities just work.
      ------------------------------------------------------------------- */
   .sample-practice {
-    --background: #f7f9fc;
+    --background: #ffffff;
     --foreground: #12283e;
     --card: #ffffff;
     --well: #ffffff;

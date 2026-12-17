@@ -25,16 +25,14 @@ and the ids (`stage`, `gl`, `fx`, `fxb`, `world`, `lines`, `core`, `conv`, `fram
 
 ## What it does when things go wrong
 
-- No WebGL, or frames slower than about 42 ms on average: the hero plays `/nexus/hero-loop.mp4`
-  with the captions kept in step.
-- Reduced motion: the hero shows a still (`/nexus/hero-poster.jpg`) and nothing animates.
+- The hero uses the muted brand ignition film when WebGL is unavailable or frame time averages over 42 ms.
+- Reduced motion: the hero shows a still (`/nexus/end-poster.jpg`) and nothing animates.
 - The engine fails to load: `nexus-live.tsx` removes the `js` class and the page reads as a
   normal static page.
 
 ## Rules that are part of the design
 
-- Every name, time and number on the product panels is invented sample data. Keep
-  "Illustrative workflow · Sample data" beside every demo.
+- Use generic workflow steps in the animated panels. Label each panel "Illustrative workflow".
 - The sample practice wears its own colours (navy and white), never Avalon's. The palette is the
   `--s-*` variables in `app/nexus-home.css`; the class `s-clay` switches to the second sample.
 - The Avalon Nexus logo is only ever white or black.
