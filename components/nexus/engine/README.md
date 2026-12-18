@@ -20,7 +20,7 @@ inside the site's Content Security Policy (`proxy.ts`): no inline engine code, n
 
 The markup it drives is in `components/nexus/home-sections.tsx` and its styles are in
 `app/nexus-home.css`. The class names (`h-…`, and the panels' `st-`, `wg-`, `pt-`, `rq-`, `ph-`)
-and the ids (`stage`, `gl`, `fx`, `fxb`, `world`, `lines`, `core`, `conv`, `frame`, `filmv`,
+and the ids (`stage`, `gl`, `fx`, `fxb`, `world`, `lines`, `conv`, `record`, `frame`, `filmv`,
 `playb`, `endv`) are shared by all three, so rename them in all three or not at all.
 
 ## What it does when things go wrong

@@ -148,36 +148,46 @@ export function startHome(root = document) {
     }, { threshold: .3 }).observe(el);
   });
 
-  // ------------------------------------------------------------------ converge diagram: four inputs, one point
+  // ------------------------------------------------------------------ converge diagram: four parts, one record
   (() => {
-    const conv = $('#conv'), svg = $('#lines'), chips = $$('.h-chip', conv), core = $('#core'), NS = 'http://www.w3.org/2000/svg';
-    const base = chips.map(() => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'base'); svg.appendChild(p); return p; });
-    const runs = chips.map(() => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'run'); svg.appendChild(p); return p; });
-    let len = [], Hs = 230;
+    const conv = $('#conv'), svg = $('#lines'), chips = $$('.h-chip', conv), rec = $('#record'), cells = $$('.h-rcell', conv), NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, cls) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); svg.appendChild(e); made.push(e); return e; };
+    // each part sends a bundle of three filaments; the middle one carries the light
+    const strands = chips.map(() => [mk('path', 'strand'), mk('path', 'strand')]);
+    const base = chips.map(() => mk('path', 'base')), runs = chips.map(() => mk('path', 'run'));
+    const heads = chips.map(() => { const c = mk('circle', 'head'); c.setAttribute('r', 3.4); return c; });
+    let len = [], Hs = 190;
     const layout = () => {
-      const r0 = svg.getBoundingClientRect(), w = r0.width; svg.setAttribute('viewBox', `0 0 ${w} ${Hs}`);
+      const r0 = svg.getBoundingClientRect(), w = r0.width; Hs = r0.height || Hs; svg.setAttribute('viewBox', `0 0 ${w} ${Hs}`);
       const rows = new Set(chips.map(c => Math.round(c.getBoundingClientRect().bottom)));
       chips.forEach((ch, i) => {
-        const r = ch.getBoundingClientRect(), x = r.left + r.width / 2 - r0.left, y0 = rows.size > 1 && r.bottom < Math.max(...rows) - 4 ? -4 : 0;
+        const r = ch.getBoundingClientRect(), x = r.left + r.width / 2 - r0.left, y0 = rows.size > 1 && r.bottom < Math.max(...rows) - 4 ? -4 : 0, s = Math.min(26, r.width * .11);
         const d = `M${x} ${y0}C${x} ${Hs * .55} ${w / 2} ${Hs * .42} ${w / 2} ${Hs - 6}`; base[i].setAttribute('d', d); runs[i].setAttribute('d', d); len[i] = runs[i].getTotalLength();
+        strands[i].forEach((p, k) => { const o = k ? s : -s; p.setAttribute('d', `M${x + o} ${y0}C${x + o} ${Hs * (.66 - k * .1)} ${w / 2 + o * .5} ${Hs * (.3 + k * .1)} ${w / 2} ${Hs - 6}`); });
       });
     };
-    layout(); listen(window, 'resize', layout); made.push(...base, ...runs);
-    // a glint runs down each line in turn, the chip lights as it leaves, the core swells as it lands
-    const CY = 4.2; let t = 0, last = 0, on = false;
+    layout(); listen(window, 'resize', layout); if (document.fonts) document.fonts.ready.then(() => { if (!dead) layout(); });
+    // a light runs down each bundle in turn: the part lights as it leaves, the core swells as it lands and that
+    // part's entry on the record comes on. When all four are in, the record is whole; it holds, then starts again.
+    const STEP = 1.05, LAND = .8, WHOLE = 3 * STEP + LAND + .45, END = 7.5, CY = 8.5; let t = 0, last = 0, on = false;
     const draw = () => {
       let p = 0;
       chips.forEach((ch, i) => {
-        const a = t - i * .42, u = seg(a, 0, .85), e = u * u * (3 - 2 * u), g = Math.max(40, len[i] * .22);
-        runs[i].style.opacity = a > 0 && a < .95 ? Math.sin(Math.PI * cl(a / .95)) ** .6 : 0;
+        const a = t - i * STEP, u = seg(a, 0, .85), e = u * u * (3 - 2 * u), g = Math.max(40, len[i] * .22), lit = a > 0 && a < .95;
+        runs[i].style.opacity = lit ? Math.sin(Math.PI * cl(a / .95)) ** .6 : 0;
         runs[i].setAttribute('stroke-dasharray', `${g} ${len[i] + g}`); runs[i].setAttribute('stroke-dashoffset', `${g - e * (len[i] + g)}`);
-        ch.classList.toggle('hot', a > -.12 && a < .5); p = Math.max(p, pulse(a, .8, .08, .8));
+        const pt = runs[i].getPointAtLength(cl(e * (len[i] + g), 0, len[i])); heads[i].setAttribute('cx', pt.x); heads[i].setAttribute('cy', pt.y);
+        heads[i].style.opacity = lit && e < .97 ? Math.sin(Math.PI * cl(a / .95)) ** .4 : 0;
+        ch.classList.toggle('hot', a > -.12 && a < .6); if (cells[i]) cells[i].classList.toggle('on', a >= LAND && t < END);
+        p = Math.max(p, pulse(a, .8, .08, .8));
       });
-      core.style.setProperty('--p', p.toFixed(3));
+      const whole = t >= WHOLE && t < END; if (rec) rec.classList.toggle('done', whole);
+      if (whole) p = Math.max(p, .3 + .3 * pulse(t, WHOLE + .1, .12, 1.4));
+      conv.style.setProperty('--p', p.toFixed(3));
     };
     const tick = now => { if (!on || dead) return; t = (t + Math.min(.1, Math.max(0, (now - last) / 1000))) % CY; last = now; draw(); requestAnimationFrame(tick); };
     DBG.conv = x => { on = false; t = x; draw(); };
-    if (RM) { t = 9; draw(); return; }
+    if (RM) { t = 6; draw(); return; }
     watch(es => { const v = es[0].isIntersecting; if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } else if (!v) on = false; }, { threshold: .25 }).observe(conv);
   })();
 
