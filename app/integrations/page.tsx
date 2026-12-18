@@ -87,7 +87,7 @@ const features = [
     title: "Google Ads",
   },
   {
-    copy: "See which Facebook and Instagram campaigns brought patients who showed up, beside Google, in one report. Any external conversion reporting depends on data permissions and platform eligibility.",
+    copy: "See which Facebook and Instagram campaigns brought patients who showed up, beside Google, in one report. The campaign a patient came from is noted when they book, and Nexus is planned to read each campaign's spend from your ad account.",
     points: [
       "Compare ad spend with requests, confirmations and attended visits",
       "Read-only access to your ad account, granted by your practice",
