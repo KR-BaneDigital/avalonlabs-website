@@ -2,11 +2,11 @@ import { headers } from "next/headers";
 import "./nexus-home.css";
 import {
   Closing,
+  Differences,
   Film,
   HomeHero,
   InsideThePortal,
   OnePlatform,
-  Outcomes,
   Pillars,
   Reporting,
   WhoItIsFor,
@@ -49,7 +49,7 @@ export default async function Home() {
       <SiteHeader overlay />
       <main className="nx-home" id="main-content" tabIndex={-1}>
         <HomeHero />
-        <Outcomes />
+        <Differences />
         <OnePlatform />
         <Pillars />
         <Reporting />

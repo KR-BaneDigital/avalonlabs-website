@@ -359,6 +359,30 @@
 .h-band a{flex:none;font:600 15px "Geist",sans-serif;color:var(--mint);white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(61,255,192,.4)}
 .h-band a:hover{text-decoration-color:var(--mint)}
 .h-band a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
+/* The side-by-side comparison: what the usual set of practice tools does, and what Nexus does. */
+.h-cmp{margin-top:clamp(36px,4vw,64px);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.h-ch,.h-cr{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr) minmax(0,1.12fr)}
+.h-ch span{padding:clamp(14px,1.3vw,20px) clamp(18px,1.9vw,30px);font:600 11.5px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8D99B4}
+.h-ch span:last-child{color:var(--mint)}
+.h-cr{border-top:1px solid rgba(255,255,255,.075)}
+.h-cr>*{min-width:0;padding:clamp(18px,1.7vw,28px) clamp(18px,1.9vw,30px)}
+.h-cr h3{font:600 clamp(17px,1.4vw,22px)/1.2 "Outfit",sans-serif;letter-spacing:-.012em;color:#fff}
+.h-cr p{font-size:clamp(14.5px,1.08vw,17px);line-height:1.52}
+.h-cr .u{color:#97A3BC}
+.h-cr .n,.h-ch span:last-child{background:rgba(61,255,192,.045);box-shadow:inset 1px 0 0 rgba(61,255,192,.22)}
+.h-cr .n{color:#EEF3FC}
+.h-ck{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.h-fine{font-size:13.5px;line-height:1.5;color:#8D99B4;margin-top:16px;max-width:62em}
+@media (max-width:860px){
+  .h-ch{display:none}
+  .h-cr{grid-template-columns:minmax(0,1fr);padding:6px 0 0}
+  .h-cr>*{padding:14px 20px}
+  .h-cr h3{padding-bottom:2px;font-size:19px}
+  .h-cr .u{padding-top:6px}
+  .h-cr .n{box-shadow:inset 0 1px 0 rgba(61,255,192,.22);padding-bottom:20px}
+  .h-ck{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;font:600 10.5px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8D99B4;margin-bottom:6px}
+  .h-cr .n .h-ck{color:var(--mint)}
+}
 @media (max-width:1100px){.h-vals,.h-vals.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.h-vals.c3>.h-val:last-child{grid-column:1/-1}}
 @media (max-width:860px){.h-band{flex-direction:column;align-items:flex-start}.h-band a{white-space:normal}}
 @media (max-width:520px){.h-vals,.h-vals.c3{grid-template-columns:minmax(0,1fr)}.h-vals.c3>.h-val:last-child{grid-column:auto}.h-val em{display:none}}

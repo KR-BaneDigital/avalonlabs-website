@@ -11,18 +11,18 @@ export const metadata = pageMetadata(
 const features = [
   {
     status: "Scheduling",
-    title: "Let patients pick the time",
-    copy: "Put a booking calendar on your website or on a landing page. It carries your colors, your wording and your visit types.",
+    title: "Every doctor and office in one calendar",
+    copy: "The calendar opens with all doctors and locations together, soonest openings first, with same-day times highlighted. Patients see times before they are asked anything. It runs on your website or any landing page, in your colors and wording.",
     points: [
-      "Same-day openings across locations",
-      "Visit lengths and provider schedules you set",
+      "Only the doctors, offices and visit types you approve",
+      "Visit lengths, buffers and closures you set",
       "Every request stamped with when it arrived and where it came from",
     ],
   },
   {
     status: "Patient records",
-    title: "Give staff the whole picture",
-    copy: "Open a request and see past visits, contact preferences and insurance details. If more than one patient record could match, staff pick the right one.",
+    title: "Staff confirm. Nexus prepares the request.",
+    copy: "A request never takes the slot by itself. It reaches staff with past visits, contact preferences and insurance details attached. If more than one patient record could match, staff pick the right one. Nexus rechecks for conflicts when they confirm.",
     points: [
       "Confirm, reschedule or assign follow-up",
       "Record benefits, the evidence and who verified them",
@@ -31,8 +31,8 @@ const features = [
   },
   {
     status: "Patient communication",
-    title: "Reminders before. Reviews after.",
-    copy: "Reminders run around the appointment. Review invitations follow attendance. Preferences are kept per message and per channel.",
+    title: "Permission for each message, not one checkbox",
+    copy: "Reminders are timed from the appointment. Review invitations follow attendance. Permission is kept for each kind of message and each channel, so agreeing to appointment texts covers reminders and nothing else.",
     points: [
       "See which reminders are due or on hold",
       "Route reviews by office or provider",
@@ -41,8 +41,8 @@ const features = [
   },
   {
     status: "Practice reporting",
-    title: "See which marketing becomes visits",
-    copy: "Follow a campaign from the first request to the attended visit. Compare offices and providers by the day patients reached out or the day they were seen.",
+    title: "Reports that end at the attended visit",
+    copy: "Each request keeps its source and its outcome: confirmed, attended or missed. Compare offices and providers by the day patients reached out or the day they were seen.",
     points: [
       "Tracked campaigns beside patient-reported referrals",
       "Insurance mix and unresolved cases",
@@ -55,8 +55,8 @@ export default function Nexus() {
   return (
     <ProductPage
       eyebrow="Avalon Nexus · Coming soon"
-      title="Book. Confirm. Remind. Report."
-      intro="A patient books on your website. Your team checks coverage and confirms. Reminders go out. Reporting shows which campaign brought them in. One platform, across every provider and location."
+      title="One system from the booking request to the attended visit."
+      intro="Nexus runs the booking calendar, the front desk queue, patient messages and reporting on one patient record, alongside your EHR. Here is what each part does, and where it differs from the tools practices usually piece together."
     >
       <BookingPreview />
       <div className="site-wrap section-space" id="roadmap">
