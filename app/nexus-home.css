@@ -315,14 +315,14 @@
 .h-sysw{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(36px,5.4vw,104px);align-items:center}
 .h-sys{list-style:none;margin:0;padding:6px 0;position:relative}
 .h-sys::before{content:"";position:absolute;left:8px;top:16px;bottom:30px;width:1.5px;background:linear-gradient(180deg,rgba(122,92,255,.75),rgba(61,255,192,.8) 55%,rgba(61,255,192,.12))}
-.h-sys::after{content:"";position:absolute;left:6.5px;top:16px;bottom:30px;width:4.5px;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 55%,rgba(61,255,192,0)) no-repeat 0 -110px/100% 110px;filter:drop-shadow(0 0 7px #3DFFC0);animation:h-rail 5.2s linear infinite}
+.h-sys::after{content:"";position:absolute;left:6.5px;top:16px;bottom:30px;width:4.5px;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 55%,rgba(61,255,192,0)) no-repeat 0 -110px/100% 110px;filter:drop-shadow(0 0 7px #3DFFC0);animation:h-rail var(--cy,5.2s) linear infinite}
 .h-sys li{position:relative;min-width:0;padding:0 0 clamp(26px,2.6vw,42px) clamp(38px,3.4vw,58px)}
 .h-sys li:last-child{padding-bottom:0}
-.h-sys li::before{content:"";position:absolute;left:2px;top:3px;width:13.5px;height:13.5px;border-radius:50%;background:#05070E;box-shadow:inset 0 0 0 1.5px rgba(190,255,236,.75);animation:h-node 5.2s linear infinite;animation-delay:calc(var(--i,0)*1.1s - .15s)}
+.h-sys li::before{content:"";position:absolute;left:2px;top:3px;width:13.5px;height:13.5px;border-radius:50%;background:#05070E;box-shadow:inset 0 0 0 1.5px rgba(190,255,236,.75);animation:h-node var(--cy,5.2s) linear infinite;animation-delay:var(--dl,calc(var(--i,0)*1.1s - .15s))}
 .h-sys em{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font:600 12.5px "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-style:normal}
 .h-sys em i{font:500 10.5px "Geist Mono",monospace;letter-spacing:.14em;color:#B9C4DA;font-style:normal;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px 4px}
 .h-sys b{display:block;font:600 clamp(20px,1.75vw,28px)/1.18 "Outfit",sans-serif;letter-spacing:-.014em;color:#fff;margin-top:clamp(10px,1vw,14px)}
-.h-sys p{font-size:clamp(14.5px,1.08vw,17px);line-height:1.55;color:#A9B4C8;margin-top:9px;max-width:38em}
+.h-sys p{font-size:clamp(14.5px,1.08vw,17px);line-height:1.55;color:#A9B4C8;margin-top:9px;max-width:38em;text-wrap:pretty}
 @keyframes h-rail{0%{background-position:0 -110px}100%{background-position:0 calc(100% + 110px)}}
 @keyframes h-node{0%,6%{background:#05070E;box-shadow:inset 0 0 0 1.5px rgba(190,255,236,.75)}10%,16%{background:#3DFFC0;box-shadow:inset 0 0 0 1.5px #EFFFFA,0 0 16px rgba(61,255,192,.9)}34%,100%{background:#05070E;box-shadow:inset 0 0 0 1.5px rgba(190,255,236,.75)}}
 /* "Getting started": four steps on one line of light */

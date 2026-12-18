@@ -627,7 +627,7 @@ const SYSTEMS = [
   {
     kind: "Your EHR",
     status: "In development",
-    text: "Nexus starts read-only. During setup, your practice checks its openings against the real schedule before any time is offered online. DrChrono is our first EHR integration, now in development.",
+    text: "Nexus starts read-only. During setup, your practice checks its openings against the real schedule before any time is offered online. DrChrono is our first EHR integration, now in development. More EHRs are planned.",
     title: "Your EHR stays your schedule of record.",
   },
   {
@@ -637,16 +637,28 @@ const SYSTEMS = [
     title: "Your website can stay.",
   },
   {
-    kind: "Your phone number",
+    kind: "Your phone and email",
     status: "Planned",
-    text: "Texts and calls are planned to join the same follow-up list as online requests. You keep your main number and your messaging service.",
+    text: "Confirmations and reminders are planned to come from your own office number and email address, and calls to be matched to the listing or ad behind them. Your phone company stays the same.",
     title: "Your phone number stays yours.",
+  },
+  {
+    kind: "Insurance plans",
+    status: "Planned",
+    text: "Nexus is being built to check a patient's coverage with the insurer before your front desk confirms. Your staff still make the call.",
+    title: "Coverage checked before the visit.",
   },
   {
     kind: "Your Google listings",
     status: "In development",
     text: "Each Google Business Profile is linked to the right office, so your staff see public reviews beside private follow-up.",
     title: "Your listings stay where patients find you.",
+  },
+  {
+    kind: "Your ad accounts",
+    status: "Planned",
+    text: "Google Ads reporting is in development, and Meta ads for Facebook and Instagram are planned. One report is built to show which campaigns bring patients in.",
+    title: "Your ad accounts stay yours.",
   },
 ];
 
