@@ -220,44 +220,82 @@ export function Gains() {
 
 const CHIPS = [
   {
+    gain: "Patients can book the moment they find you.",
     icon: (
       <>
         <rect height="15" rx="2.5" width="18" x="3" y="4.5" />
         <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" />
       </>
     ),
-    note: "Built in Nexus",
     title: "Website",
   },
   {
+    gain: "Open times on any page you already have.",
     icon: (
       <>
         <rect height="15" rx="2.5" width="16" x="4" y="5" />
         <path d="M8 3v4M16 3v4M4 10h16M8.5 14.5l2.2 2.2 4.3-4.6" />
       </>
     ),
-    note: "Made to match",
     title: "Booking widgets",
   },
   {
+    gain: "Every request arrives ready to confirm.",
     icon: (
       <>
         <rect height="16" rx="3" width="16" x="4" y="4" />
         <path d="M4 9.5h16M9 9.5V20M12.5 13.5h4M12.5 16.5h3" />
       </>
     ),
-    note: "Staff confirm",
     title: "Front desk portal",
   },
   {
+    gain: "Confirmed at once. Reminded before the visit.",
     icon: (
       <>
         <rect height="19" rx="2.8" width="10" x="7" y="2.5" />
         <path d="M10.5 5.3h3M10 13l1.6 1.6 2.8-3.2" />
       </>
     ),
-    note: "Told right away",
     title: "Patient phone",
+  },
+];
+
+const RECORD = [
+  {
+    from: "Captured by your website",
+    label: "Came from",
+    value: "Google search, 9:14 PM",
+  },
+  {
+    from: "With insurance, in the widget",
+    label: "Asked for",
+    value: "Tuesday at 2:30 PM",
+  },
+  {
+    from: "In the portal, insurance in hand",
+    label: "Front desk",
+    value: "Confirmed at 8:04 AM",
+  },
+  {
+    from: "By text, on their own phone",
+    label: "Patient",
+    value: "Told at once, reminder set",
+  },
+];
+
+const ONE_RECORD = [
+  {
+    text: "The request your website takes is the one your front desk confirms. There is no inbox in between.",
+    title: "No patient lost in a handoff.",
+  },
+  {
+    text: "What the patient entered when booking, insurance included, is in front of your staff when they confirm.",
+    title: "Your staff never start from zero.",
+  },
+  {
+    text: "Your report counts the same record your staff confirmed, so marketing is measured in patients who came in.",
+    title: "Numbers that agree.",
   },
 ];
 
@@ -303,12 +341,12 @@ export function OnePlatform() {
                 <Icon>{chip.icon}</Icon>
                 <div>
                   <b>{chip.title}</b>
-                  <span>{chip.note}</span>
+                  <span>{chip.gain}</span>
                 </div>
               </div>
             ))}
           </div>
-          <svg aria-hidden="true" className="h-lines" height="230" id="lines">
+          <svg aria-hidden="true" className="h-lines" id="lines">
             <defs>
               <linearGradient id="hg1" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stopColor="#7A5CFF" stopOpacity="0" />
@@ -319,12 +357,42 @@ export function OnePlatform() {
             </defs>
           </svg>
           <div className="h-core">
-            <div className="h-core-m" id="core">
+            <div className="h-core-m">
               <ConvergeGlyph className="text-white" />
             </div>
-            <Logo className="h-logo" />
-            <p>One record for every new patient</p>
+            <div className="h-rec" id="record">
+              <div className="h-rec-top">
+                <span>One record for every new patient</span>
+                <Logo className="h-logo" />
+                <span>Illustrative</span>
+              </div>
+              <ol className="h-rec-rows">
+                {RECORD.map((row) => (
+                  <li className="h-rcell" key={row.label}>
+                    <em>{row.label}</em>
+                    <b>{row.value}</b>
+                    <span>{row.from}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="h-rec-foot">
+                <i />
+                One patient, one record, from the first search to the visit.
+              </p>
+            </div>
           </div>
+          <ul className="h-keeps">
+            {ONE_RECORD.map((item, index) => (
+              <li
+                data-rv=""
+                key={item.title}
+                style={after(0.05 + index * 0.08)}
+              >
+                <b>{item.title}</b>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -549,6 +617,150 @@ export function WhoItIsFor() {
             </p>
           </div>
           <a href="/security">How Nexus protects practice data</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const SYSTEMS = [
+  {
+    kind: "Your EHR",
+    status: "In development",
+    text: "Nexus starts read-only. During setup, your practice checks its openings against the real schedule before any time is offered online. DrChrono is our first EHR integration, now in development.",
+    title: "Your EHR stays your schedule of record.",
+  },
+  {
+    kind: "Your website",
+    status: "Coming soon",
+    text: "Booking runs on the site and landing pages you already have, in your colors and wording. A site built in Nexus is there if you want one.",
+    title: "Your website can stay.",
+  },
+  {
+    kind: "Your phone number",
+    status: "Planned",
+    text: "Texts and calls are planned to join the same follow-up list as online requests. You keep your main number and your messaging service.",
+    title: "Your phone number stays yours.",
+  },
+  {
+    kind: "Your Google listings",
+    status: "In development",
+    text: "Each Google Business Profile is linked to the right office, so your staff see public reviews beside private follow-up.",
+    title: "Your listings stay where patients find you.",
+  },
+];
+
+export function Connects() {
+  return (
+    <section className="h-sec h-vsec" id="connects">
+      <div className="h-sysw h-wrap">
+        <div>
+          <div className="h-eye" data-rv="">
+            <i />
+            Your current systems
+          </div>
+          <h2 className="h-h3 h-rvl">
+            <Lines lines={["Keep the systems", "you already run."]} />
+          </h2>
+          <p className="h-lead" data-rv="" style={after(0.12)}>
+            Nexus is built to connect with your EHR, so your doctors keep the
+            schedule they already work from and nothing has to be replaced to
+            get started. Your practice authorizes each connection.
+          </p>
+          <div className="h-cta" data-rv="" style={after(0.18)}>
+            <a className="g sm h-btn" href="/integrations">
+              See every planned connection
+            </a>
+          </div>
+        </div>
+        <ol className="h-sys">
+          {SYSTEMS.map((system, index) => (
+            <li
+              data-rv=""
+              key={system.kind}
+              style={
+                {
+                  "--d": `${0.05 + index * 0.07}s`,
+                  "--i": index,
+                } as CSSProperties
+              }
+            >
+              <em>
+                {system.kind}
+                <i>{system.status}</i>
+              </em>
+              <b>{system.title}</b>
+              <p>{system.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const STEPS = [
+  {
+    text: "Offices, doctors, visit types and weekly hours go into one shared form. Save it and come back. No patient records or passwords belong in it.",
+    title: "One setup, done by your team or ours.",
+  },
+  {
+    text: "Which doctors, offices and visit types patients may request, how much notice you need, and whether same-day visits are offered.",
+    title: "Booking rules you approve.",
+  },
+  {
+    text: "A booking is run from request to staff confirmation before anything is offered online, and each staff member gets their own sign-in.",
+    title: "A test booking before any patient.",
+  },
+  {
+    text: "Training, who owns the request list and the launch date are settled before the first patient books.",
+    title: "A launch date your staff agree to.",
+  },
+];
+
+export function GettingStarted() {
+  return (
+    <section className="h-sec h-vsec" id="start">
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <i />
+          Getting started
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["Set up with you.", "Tested before launch."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          Getting started is one shared setup, filled in by your team or ours.
+          Nothing is offered to patients until you have approved the rules and a
+          test booking has gone through.
+        </p>
+        <ol className="h-steps">
+          {STEPS.map((step, index) => (
+            <li
+              className="h-step"
+              data-rv=""
+              key={step.title}
+              style={
+                {
+                  "--d": `${0.05 + index * 0.08}s`,
+                  "--i": index,
+                } as CSSProperties
+              }
+            >
+              <em>{String(index + 1).padStart(2, "0")}</em>
+              <b>{step.title}</b>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="h-startcta" data-rv="" style={after(0.1)}>
+          <a className="p h-btn" href="/waitlist">
+            Join the waitlist
+          </a>
+          <p>
+            Nexus is coming soon. This is how getting started is planned to
+            work.
+          </p>
         </div>
       </div>
     </section>

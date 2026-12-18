@@ -2,8 +2,10 @@ import { headers } from "next/headers";
 import "./nexus-home.css";
 import {
   Closing,
+  Connects,
   Film,
   Gains,
+  GettingStarted,
   HomeHero,
   InsideThePortal,
   OnePlatform,
@@ -54,8 +56,10 @@ export default async function Home() {
         <Pillars />
         <Reporting />
         <InsideThePortal />
+        <Connects />
         <Film />
         <WhoItIsFor />
+        <GettingStarted />
         <ManagedServices />
         <CommonQuestions />
         <Closing />
