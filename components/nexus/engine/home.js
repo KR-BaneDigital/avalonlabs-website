@@ -192,6 +192,20 @@ export function startHome(root = document) {
   })();
 
 
+  // ------------------------------------------------------------------ systems rail: each node lights as the light reaches it
+  (() => {
+    const rail = $('.h-sys'); if (!rail || RM) return;
+    const items = $$('li', rail), V = 142;   // px a second: the light keeps one speed however long the rail is
+    const time = () => {
+      const H = rail.clientHeight - 46, cy = Math.min(10, Math.max(4.5, (H + 110) / V));
+      rail.style.setProperty('--cy', cy.toFixed(2) + 's');
+      items.forEach(li => li.style.setProperty('--dl', (cy * (li.offsetTop + 43.25) / (H + 110) - .13 * cy).toFixed(2) + 's'));
+    };
+    time(); listen(window, 'resize', time); if (document.fonts) document.fonts.ready.then(() => { if (!dead) time(); });
+    DBG.rail = () => ({ cy: rail.style.getPropertyValue('--cy'), dl: items.map(li => li.style.getPropertyValue('--dl')) });
+  })();
+
+
   // ------------------------------------------------------------------ reveals and cards
   const io = watch(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
   $$('[data-rv], .h-rvl').forEach(e => io.observe(e));
