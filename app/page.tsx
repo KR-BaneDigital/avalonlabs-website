@@ -3,10 +3,13 @@ import "./nexus-home.css";
 import {
   Closing,
   Film,
+  Gains,
   HomeHero,
   InsideThePortal,
   OnePlatform,
   Pillars,
+  Reporting,
+  WhoItIsFor,
 } from "@/components/nexus/home-sections";
 import { NexusLive } from "@/components/nexus/nexus-live";
 import {
@@ -46,10 +49,13 @@ export default async function Home() {
       <SiteHeader overlay />
       <main className="nx-home" id="main-content" tabIndex={-1}>
         <HomeHero />
+        <Gains />
         <OnePlatform />
         <Pillars />
+        <Reporting />
         <InsideThePortal />
         <Film />
+        <WhoItIsFor />
         <ManagedServices />
         <CommonQuestions />
         <Closing />

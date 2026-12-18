@@ -33,17 +33,17 @@ const CAPTIONS = [
   {
     label: "WEBSITE + CUSTOM WIDGET",
     step: "01 / 03",
-    text: "A patient requests a visit on your own website.",
+    text: "Patients take an open time, even after hours.",
   },
   {
     label: "ALL-IN-ONE PORTAL",
     step: "02 / 03",
-    text: "Your front desk confirms it in one click.",
+    text: "Your staff confirm with everything in front of them.",
   },
   {
     label: "PATIENT PHONE",
     step: "03 / 03",
-    text: "The patient knows right away. Reminder set.",
+    text: "The patient knows at once, and gets a reminder.",
   },
 ];
 
@@ -74,11 +74,13 @@ export function HomeHero() {
           COMING SOON
         </div>
         <h1 className="h-h1">
-          <Lines lines={["Run your whole", "practice from", "one place."]} />
+          <Lines lines={["Stop losing", "new patients", "to phone tag."]} />
         </h1>
         <p className="h-sub" data-in="2">
-          Your website, your booking widgets, your patients’ phones and your
-          front desk portal, all working together.
+          The all-in-one patient acquisition platform for your practice.
+          Patients take an open time on your website instead of waiting for a
+          callback. Your front desk confirms with insurance and history already
+          in hand. You see which marketing brought the patients who showed up.
         </p>
         <div className="h-cta" data-in="3">
           <a className="p h-btn" href="/waitlist">
@@ -104,6 +106,114 @@ export function HomeHero() {
         ))}
       </div>
       <div className="h-legal">ILLUSTRATIVE WORKFLOW</div>
+    </section>
+  );
+}
+
+/*
+ * Each line leads with what the patient or the practice gains; the sentence under it says what
+ * makes that possible. Nothing here is a live claim: the product is coming soon.
+ */
+const GAINS = [
+  {
+    heading: "What your practice gets",
+    items: [
+      {
+        how: "People book when they are ready, nights and weekends included. Today’s open times are the first thing they see, so same-day gaps get a chance to fill.",
+        value: "New patients on the schedule, not in voicemail.",
+      },
+      {
+        how: "Nothing books itself. Only the doctors, offices and visit types you approve can be requested, and your staff confirm every one.",
+        value: "A schedule you still control.",
+      },
+      {
+        how: "Each request arrives with the patient’s history, any matching record and their insurance attached, ready to confirm. No retyping and no duplicate charts.",
+        value: "Less phone tag at the front desk.",
+      },
+      {
+        how: "Every request keeps its source through to attended or missed. You see which campaigns bring patients who show up, and which only bring inquiries.",
+        value: "Proof of which marketing brings patients.",
+      },
+      {
+        how: "Charts stay in your EHR. Nexus is built to connect to it, starting read-only, so there is nothing to migrate.",
+        value: "Nothing new for your doctors to learn.",
+      },
+    ],
+    side: "practice",
+  },
+  {
+    heading: "What your patients get",
+    items: [
+      {
+        how: "They see every doctor’s open times on your website and take the soonest one, even for today, at any hour. Most practice sites offer a form and a wait.",
+        value: "An appointment, not a callback.",
+      },
+      {
+        how: "Your staff confirm every request and Nexus checks the schedule again at that moment. A time they were given is not taken back by a double booking.",
+        value: "A visit they can count on.",
+      },
+      {
+        how: "Their insurance details come in with the request, so your staff can check coverage before the visit instead of in the waiting room.",
+        value: "No insurance surprise at the desk.",
+      },
+      {
+        how: "A confirmation and a reminder for the visit they booked. Agreeing to appointment texts never puts them on a marketing list.",
+        value: "Only the messages they agreed to.",
+      },
+      {
+        how: "The booking form loads no scripts from advertisers or other companies, and nothing they type is passed to the page around it.",
+        value: "Their details stay with your practice.",
+      },
+    ],
+    side: "patients",
+  },
+];
+
+export function Gains() {
+  return (
+    <section className="h-sec h-vsec" id="value">
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <i />
+          What it brings
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["For your practice.", "For your patients."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          Most practices lose new patients between the website and the first
+          visit: a form nobody answers until morning, a call that goes to
+          voicemail, an insurance surprise at the desk. Here is what each side
+          gains with Nexus, and what makes it possible.
+        </p>
+        <div className="h-two">
+          {GAINS.map((group, at) => (
+            <div
+              className={`h-side ${group.side}`}
+              data-rv=""
+              key={group.side}
+              style={after(0.04 + at * 0.08)}
+            >
+              <h3>{group.heading}</h3>
+              <ul>
+                {group.items.map((item, index) => (
+                  <li className="h-gain" key={item.value}>
+                    <em>{String(index + 1).padStart(2, "0")}</em>
+                    <div>
+                      <b>{item.value}</b>
+                      <p>{item.how}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="h-fine" data-rv="">
+          Avalon Nexus is coming soon. EHR connections are in development, and
+          each one is checked with your practice before it is switched on.
+        </p>
+      </div>
     </section>
   );
 }
@@ -173,13 +283,13 @@ export function OnePlatform() {
           <i />
         </div>
         <h2 className="h-h2 h-rvl">
-          <Lines lines={["Stop stitching", "tools together."]} />
+          <Lines lines={["Nothing falls", "between the tools."]} />
         </h2>
         <p className="h-lead" data-rv="" style={after(0.15)}>
-          Most practices run a website from one company, booking from another
-          and reminders from a third. Avalon Nexus builds all of it in one
-          place, so a visit requested on your website reaches your front desk
-          and your patient’s phone without anyone typing it twice.
+          A website from one company, booking from another, reminders from a
+          third. Every handoff is a place where a new patient gets lost and a
+          number stops adding up. In Nexus they share one record, so the
+          request, the confirmation and the report always agree.
         </p>
         <div className="h-conv" id="conv">
           <div className="h-chips">
@@ -213,7 +323,7 @@ export function OnePlatform() {
               <ConvergeGlyph className="text-white" />
             </div>
             <Logo className="h-logo" />
-            <p>Everything flows through one point</p>
+            <p>One record for every new patient</p>
           </div>
         </div>
       </div>
@@ -226,43 +336,43 @@ const PILLARS = [
     demo: "site",
     eyebrow: "Website + custom widgets",
     id: "website",
-    lead: "Nexus builds your practice website and the booking widget that lives inside it, in your colours and your words. Patients pick a day and a time. The request goes straight to your front desk.",
+    lead: "A patient who finds you at 9 PM can take an open time on the spot, instead of leaving a message and moving on to the next practice. They see every doctor and office together, with the soonest openings first.",
     number: "01",
     points: [
-      "Your practice website, built in Nexus",
-      "Booking and intake widgets made to match it",
-      "Every request lands in one portal",
+      "Same-day openings highlighted, so today’s gaps get seen",
+      "No questions to answer before the first time appears",
+      "Your brand and your wording, on your site or any landing page",
     ],
     tag: "SAMPLE PRACTICE SITE",
-    title: ["A website that", "takes bookings."],
+    title: ["Booking that", "never closes."],
   },
   {
     demo: "portal",
     eyebrow: "All-in-one portal",
     id: "portal",
-    lead: "Requests, the schedule, your website, widgets, intake forms and follow-up sit side by side. Your staff see each request the moment it arrives and confirm it with one click.",
+    lead: "No calling back for a birth date or an insurance card. Each request shows who the patient is, whether they have been seen before, the coverage they entered and where they came from. Your staff approve it, and Nexus checks the schedule once more.",
     number: "02",
     points: [
-      "Staff confirm every request",
-      "Schedule, intake and follow-up together",
-      "Edit your website and widgets from the same place",
+      "Returning patients recognized, so no duplicate charts",
+      "Coverage checked before the visit, with a record of who checked",
+      "Your staff approve every visit. Nothing books itself.",
     ],
     tag: "FRONT DESK VIEW",
-    title: ["One portal for", "your front desk."],
+    title: ["Requests arrive", "ready to confirm."],
   },
   {
     demo: "phone",
     eyebrow: "Patient phone",
     id: "phone",
-    lead: "The moment your front desk confirms, your patient gets the news on the phone they already carry, with a reminder set and intake forms ready to fill in before the visit.",
+    lead: "The moment your staff confirm, the visit is on the patient’s phone. A reminder goes out before the appointment without anyone at the front desk making calls. Patients only get the messages they agreed to, so a reminder is never mistaken for marketing.",
     number: "03",
     points: [
-      "Confirmation the moment staff approve",
-      "A reminder before the visit",
-      "Intake forms done ahead of time",
+      "Confirmed the moment staff approve",
+      "Reminded before the visit, with no calls to make",
+      "Feedback asked for only after the visit happened",
     ],
     tag: "",
-    title: ["Patients know", "right away."],
+    title: ["Patients who", "arrive ready."],
   },
 ];
 
@@ -315,6 +425,136 @@ export function Pillars() {
   );
 }
 
+const REPORTS = [
+  {
+    text: "Each campaign counted by the visits that happened.",
+    title: "Patients, not inquiries",
+  },
+  {
+    text: "See who is filling up and who has room, by request date or visit date.",
+    title: "By office and doctor",
+  },
+  {
+    text: "The plans new patients carry, and which cases are still open.",
+    title: "Your insurance mix",
+  },
+  {
+    text: "Drafts of what changed, in plain words. Your staff edit and approve them.",
+    title: "AI-assisted summaries",
+  },
+];
+
+export function Reporting() {
+  return (
+    <section className="h-sec h-vsec" id="reporting">
+      <div
+        className="h-glow"
+        style={{
+          background:
+            "radial-gradient(closest-side,rgba(122,92,255,.11),rgba(5,7,14,0))",
+          height: 820,
+          left: -220,
+          top: "6%",
+          width: 820,
+        }}
+      />
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <b>04</b>
+          <i />
+          Reporting
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["See which marketing", "brings patients in."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          Most practices know what they spend and how many inquiries come back.
+          Few can say which campaign brought patients through the door. Nexus
+          follows every request to attended or missed, so you can keep what
+          works and cut what only brings inquiries.
+        </p>
+        <div className="h-vals">
+          {REPORTS.map((report, index) => (
+            <div
+              className="h-val"
+              data-rv=""
+              key={report.title}
+              style={after(0.04 + index * 0.06)}
+            >
+              <b>{report.title}</b>
+              <p>{report.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ROLES = [
+  {
+    text: "Know what your marketing brings in, and keep control of who gets on the schedule.",
+    title: "Practice owners",
+  },
+  {
+    text: "One view of requests, schedules and open insurance questions across every location.",
+    title: "Practice managers",
+  },
+  {
+    text: "Requests arrive ready to confirm. Less phone tag and no retyping.",
+    title: "Front desk teams",
+  },
+  {
+    text: "Results counted in patients seen, so the campaigns that work are easy to defend.",
+    title: "Marketing teams",
+  },
+];
+
+export function WhoItIsFor() {
+  return (
+    <section className="h-sec h-vsec" id="who">
+      <div className="h-wrap">
+        <div className="h-eye" data-rv="">
+          <i />
+          Who it is for
+        </div>
+        <h2 className="h-h2 h-rvl">
+          <Lines lines={["Built for", "specialty practices."]} />
+        </h2>
+        <p className="h-lead" data-rv="" style={after(0.12)}>
+          One office or many. Everyone who touches a new patient works from the
+          same record.
+        </p>
+        <div className="h-vals">
+          {ROLES.map((role, index) => (
+            <div
+              className="h-val"
+              data-rv=""
+              key={role.title}
+              style={after(0.04 + index * 0.06)}
+            >
+              <b>{role.title}</b>
+              <p>{role.text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="h-band" data-rv="" style={after(0.1)}>
+          <div>
+            <b>Careful with patient data</b>
+            <p>
+              Invitation-only access, multifactor sign-in, role-based
+              permissions, practice-level data isolation and an audit record of
+              changes. The booking form loads no third-party scripts. SOC 2
+              attestation is pending.
+            </p>
+          </div>
+          <a href="/security">How Nexus protects practice data</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const CARDS = [
   {
     icon: (
@@ -323,7 +563,7 @@ const CARDS = [
         <path d="M12 7.5V12l3 2" />
       </>
     ),
-    text: "The day at a glance: who is coming in and what is waiting.",
+    text: "Who is coming in and what is waiting.",
     title: "Today",
   },
   {
@@ -375,7 +615,7 @@ const CARDS = [
         <path d="M14 3.5V8.5h5M10 13h6M10 16.5h4" />
       </>
     ),
-    text: "Forms patients fill in on their phone before the visit.",
+    text: "Forms patients finish on their phone before the visit.",
     title: "Intake",
   },
   {
@@ -503,8 +743,8 @@ export function Closing() {
           <Lines lines={["Be first in line."]} />
         </h2>
         <p className="h-lead" data-rv="" style={after(0.12)}>
-          Avalon Nexus is coming soon. Join the waitlist and we will email you
-          the day early access opens.
+          Avalon Nexus is coming soon. Join the waitlist and get the email the
+          day early access opens.
         </p>
         <div className="h-cta" data-rv="" style={after(0.2)}>
           <a className="p h-btn" href="/waitlist">

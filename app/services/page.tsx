@@ -10,18 +10,18 @@ export const metadata = pageMetadata(
 const features = [
   {
     status: "Websites",
-    title: "Help patients find the right office",
-    copy: "Build pages around the services patients search for, the doctors they can see and the locations they can reach.",
+    title: "A site built to book",
+    copy: "Pages built around the services patients search for, the doctors they can see and the offices they can reach.",
     points: [
       "Practice websites and campaign landing pages",
-      "Provider and location pages with tailored booking options",
+      "Provider and location pages with their own booking options",
       "Mobile booking and accessibility reviews",
     ],
   },
   {
     status: "Local visibility",
     title: "Keep every location easy to find",
-    copy: "Coordinate local search and profile management across offices, including practices with separate physician listings.",
+    copy: "Local search and profile management across every office, including practices with separate physician listings.",
     points: [
       "Google Business Profile setup and maintenance",
       "Location-specific content and search optimization",
@@ -30,8 +30,8 @@ const features = [
   },
   {
     status: "Advertising",
-    title: "Measure campaigns through attendance",
-    copy: "Plan campaigns around the visits your practice can accommodate. Use Nexus reporting to see where requests turn into confirmed and attended appointments.",
+    title: "Ads judged by attended visits",
+    copy: "Campaigns are planned around the visits your practice can take. Nexus reporting shows where requests turn into confirmed and attended appointments.",
     points: [
       "Paid search strategy and campaign management",
       "Landing page testing and source tracking",
@@ -44,8 +44,8 @@ export default function Services() {
   return (
     <ProductPage
       eyebrow="Managed services · Coming soon"
-      title="A marketing team for your practice"
-      intro="Practices using Nexus will be able to work directly with Avalon Labs on websites, search and advertising. Your team can choose the work you want us to manage."
+      title="Marketing judged by the patients it brings in."
+      intro="When Nexus opens, practices can hand Avalon Labs their website, search and advertising. Because the same system holds your schedule, you see what that work brought in as patients seen, not as traffic or leads. Choose what we manage."
     >
       <div className="site-wrap pb-16">
         <FeatureRows rows={features} />

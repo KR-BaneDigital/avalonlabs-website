@@ -343,6 +343,39 @@
 @media (min-width:861px) and (max-width:1010px){.h-cta{gap:10px;flex-wrap:nowrap}.h-cta .h-btn{height:44px;padding:0 16px;font-size:14.5px;gap:9px}.h-pill{font-size:11px;padding:7px 13px}}
 @media (min-width:2000px){.h-btn{height:66px;padding:0 34px;font-size:19px;gap:13px}.h-pill{font-size:15px;padding:11px 20px}.h-legal{font-size:14px}.h-cap .k{font-size:15px}.h-play{width:26px;height:26px}}
 
+/* ---------- value sections: results, reporting, who it is for ---------- */
+.h-vsec{padding-top:clamp(70px,8vw,140px);padding-bottom:clamp(70px,8vw,140px)}
+.h-vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(36px,4vw,64px)}
+.h-vals.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-val{position:relative;min-width:0;border-radius:22px;padding:clamp(20px,1.9vw,30px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden}
+.h-val::after{content:"";position:absolute;left:14%;right:14%;top:0;height:1.5px;background:linear-gradient(90deg,rgba(190,255,236,0),rgba(190,255,236,.75),rgba(190,255,236,0));opacity:.55}
+.h-val svg{width:30px;height:30px;stroke:#BFFFEC;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:clamp(16px,1.8vw,30px)}
+.h-val b{display:block;font:600 clamp(19px,1.55vw,25px)/1.18 "Outfit",sans-serif;letter-spacing:-.012em;color:#fff}
+.h-val p{font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.52;color:#A9B4C8;margin-top:10px}
+.h-val em{position:absolute;right:18px;top:18px;font:500 10.5px "Geist Mono",monospace;letter-spacing:.14em;color:#7F8DAC;font-style:normal}
+.h-band{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(14px,1.4vw,20px);border-radius:22px;padding:clamp(20px,2vw,30px) clamp(20px,2.2vw,34px);background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.h-band b{display:block;font:600 clamp(17px,1.35vw,21px)/1.2 "Outfit",sans-serif;color:#fff}
+.h-band p{font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.52;color:#A9B4C8;margin-top:8px;max-width:52em}
+.h-band a{flex:none;font:600 15px "Geist",sans-serif;color:var(--mint);white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(61,255,192,.4)}
+.h-band a:hover{text-decoration-color:var(--mint)}
+.h-band a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
+/* What patients get and what the practice gets: two lists, each line a value with the how under it. */
+.h-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,64px)}
+.h-side{position:relative;min-width:0;border-radius:22px;padding:0 clamp(20px,2.3vw,38px) clamp(6px,.6vw,10px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden}
+.h-side::after{content:"";position:absolute;left:14%;right:14%;top:0;height:1.5px;background:linear-gradient(90deg,rgba(190,255,236,0),rgba(190,255,236,.75),rgba(190,255,236,0));opacity:.55}
+.h-side>h3{font:600 12.5px "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);padding:clamp(20px,1.9vw,30px) 0 clamp(16px,1.5vw,24px)}
+.h-side.patients>h3{color:#C9BEFA}
+.h-side.patients::after{background:linear-gradient(90deg,rgba(201,190,250,0),rgba(201,190,250,.8),rgba(201,190,250,0))}
+.h-side ul{list-style:none;margin:0;padding:0}
+.h-gain{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,1.5vw,24px);padding:clamp(18px,1.7vw,28px) 0;border-top:1px solid rgba(255,255,255,.075)}
+.h-gain em{font:500 11px "Geist Mono",monospace;letter-spacing:.14em;color:#7F8DAC;font-style:normal;padding-top:.62em}
+.h-gain b{display:block;font:600 clamp(19px,1.62vw,26px)/1.18 "Outfit",sans-serif;letter-spacing:-.012em;color:#fff}
+.h-gain p{font-size:clamp(14.5px,1.06vw,16.5px);line-height:1.52;color:#A9B4C8;margin-top:9px;max-width:36em}
+.h-fine{font-size:13.5px;line-height:1.5;color:#8D99B4;margin-top:16px;max-width:62em}
+@media (max-width:860px){.h-two{grid-template-columns:minmax(0,1fr)}.h-gain em{display:none}.h-gain{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.h-vals,.h-vals.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.h-vals.c3>.h-val:last-child{grid-column:1/-1}}
+@media (max-width:860px){.h-band{flex-direction:column;align-items:flex-start}.h-band a{white-space:normal}}
+@media (max-width:520px){.h-vals,.h-vals.c3{grid-template-columns:minmax(0,1fr)}.h-vals.c3>.h-val:last-child{grid-column:auto}.h-val em{display:none}}
 @media (max-width:1100px){.h-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .h-hero{display:flex;flex-direction:column;padding-top:calc(72px + env(safe-area-inset-top,0px));min-height:0}

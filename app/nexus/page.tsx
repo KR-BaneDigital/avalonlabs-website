@@ -11,42 +11,42 @@ export const metadata = pageMetadata(
 const features = [
   {
     status: "Scheduling",
-    title: "Start with the patient’s choice",
-    copy: "Offer a booking calendar on your website or a dedicated landing page. Match the colors, language and appointment options to each practice.",
+    title: "Patients take an open time instead of waiting for a call",
+    copy: "They see every doctor and office in one calendar, soonest openings first, with same-day times highlighted. There is no form to send and wait on. It runs on your website or any landing page, in your colors and wording.",
     points: [
-      "Show same-day openings across locations",
-      "Set visit lengths and provider schedules",
-      "Keep a record of when each request arrived and where it came from",
+      "Same-day openings shown first, so today’s gaps get seen",
+      "Only the doctors, offices and visit types you approve",
+      "Every request stamped with when it arrived and where it came from",
     ],
   },
   {
     status: "Patient records",
-    title: "Give staff the full request history",
-    copy: "Open a request to see previous visits, contact preferences and insurance details. When more than one patient record could match, staff choose the correct one.",
+    title: "Requests your staff can confirm without calling back",
+    copy: "Each request arrives with past visits, contact preferences and insurance details. Returning patients are recognized, so there are no duplicate charts. Your staff approve every visit, and Nexus rechecks the schedule so nothing is double booked.",
     points: [
       "Confirm, reschedule or assign follow-up",
-      "Record benefits, supporting evidence and the verifier",
-      "Refer unclear coverage to a manager",
+      "Record benefits, the evidence and who verified them",
+      "Send unclear coverage to a manager",
     ],
   },
   {
     status: "Patient communication",
-    title: "Coordinate the next conversation",
-    copy: "Plan reminders around the appointment and review invitations around attendance. Keep preferences specific to the message and delivery channel.",
+    title: "Patients reminded, without your staff on the phone",
+    copy: "Confirmations go out when staff approve. Reminders are timed from the appointment. Patients only get the kinds of message they agreed to, so a reminder is never mistaken for marketing.",
     points: [
       "See which reminders are due or on hold",
-      "Manage review destinations by office or provider",
-      "Assign private feedback to a staff member for follow-up",
+      "Route reviews by office or provider",
+      "Assign private feedback to a staff member",
     ],
   },
   {
     status: "Practice reporting",
-    title: "See which inquiries become visits",
-    copy: "Follow a campaign from the first request through attendance. Compare offices and providers by the date patients reached out or the date they received care.",
+    title: "Know which marketing brings patients who show up",
+    copy: "Each request keeps its source through to attended or missed. Compare offices and doctors by the day patients reached out or the day they were seen, and see which campaigns to keep.",
     points: [
-      "Compare tracked campaigns with patient-reported referrals",
-      "Review insurance mix and unresolved cases",
-      "Use AI-assisted summaries to identify changes worth investigating",
+      "Tracked campaigns beside patient-reported referrals",
+      "Insurance mix and unresolved cases",
+      "AI-assisted summaries of what changed",
     ],
   },
 ];
@@ -55,8 +55,8 @@ export default function Nexus() {
   return (
     <ProductPage
       eyebrow="Avalon Nexus · Coming soon"
-      title="From appointment request to follow-up"
-      intro="A patient finds an opening on your website. Your team checks coverage, confirms the visit and follows up afterward. Nexus brings that work into one place across providers and locations."
+      title="From your website to the first visit, without losing the patient."
+      intro="Patients get a real time instead of a callback. Your front desk gets requests that are ready to confirm. You see which marketing brought the patients who showed up. Nexus works alongside the EHR you already use."
     >
       <BookingPreview />
       <div className="site-wrap section-space" id="roadmap">

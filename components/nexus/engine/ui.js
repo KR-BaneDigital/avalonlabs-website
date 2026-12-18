@@ -28,8 +28,8 @@ export function buildSite() {
 <div class="st-hero"><div class="st-eye">PRACTICE WEBSITE</div><div class="st-h1">Make finding care <em>feel simple.</em></div><div class="st-p">Bring your practice, your care team and your booking options together.</div>
 <div class="st-btns"><div class="st-b1">Find a visit</div><div class="st-b2">Meet the team</div></div>
 <div class="st-facts"><div><b>Providers</b>Care team</div><div><b>Locations</b>Practice offices</div><div><b>Booking</b>Online requests</div></div></div>
-<div class="wg" data-k="wg"><div class="wg-tag">BOOKING WORKFLOW</div><div class="wg-h">Find a visit</div><div class="wg-s">Explore the steps in a booking request.</div>
-<div class="flow-list"><div class="flow-step"><i></i>Choose a location</div><div class="flow-step"><i></i>Find a provider</div><div class="flow-step wg-slot" data-k="slot"><i></i>Calendar availability</div></div>
+<div class="wg" data-k="wg"><div class="wg-tag">BOOKING WORKFLOW</div><div class="wg-h">Find a visit</div><div class="wg-s">Openings across the whole practice.</div>
+<div class="flow-list"><div class="flow-step"><i></i>All locations</div><div class="flow-step"><i></i>All doctors</div><div class="flow-step wg-slot" data-k="slot"><i></i>Calendar availability</div></div>
 <div class="wg-btn" data-k="btn"><div class="a">Request details</div><div class="b" data-k="btnb">Request details</div></div>
 <div class="wg-note">Booking workflow illustration</div></div>${CUR}</div>${OV}</div>`);
   const r = refs(el); let A = null;

@@ -20,16 +20,17 @@ export function BookingPreview() {
       <div className="site-wrap section-space">
         <div className="section-intro">
           <div>
-            <p className="eyebrow">A more welcoming front door</p>
+            <p className="eyebrow">The booking widget</p>
             <h2 className="section-title" id="preview-title">
-              More appointments in view.
+              Patients see open times.
               <br />
-              Fewer clicks in the way.
+              Not a contact form.
             </h2>
           </div>
           <p className="section-copy">
-            Patients can compare openings by date, doctor and location. The same
-            widget fits your practice website and your landing pages.
+            They compare openings by date, doctor and location in one view and
+            take the one that suits them, without choosing an office or a visit
+            type first. One widget fits your website and every landing page.
           </p>
         </div>
         <p className="label mb-3">Sample practice widget</p>
