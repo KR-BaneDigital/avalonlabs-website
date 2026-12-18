@@ -359,30 +359,20 @@
 .h-band a{flex:none;font:600 15px "Geist",sans-serif;color:var(--mint);white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(61,255,192,.4)}
 .h-band a:hover{text-decoration-color:var(--mint)}
 .h-band a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
-/* The side-by-side comparison: what the usual set of practice tools does, and what Nexus does. */
-.h-cmp{margin-top:clamp(36px,4vw,64px);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.h-ch,.h-cr{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr) minmax(0,1.12fr)}
-.h-ch span{padding:clamp(14px,1.3vw,20px) clamp(18px,1.9vw,30px);font:600 11.5px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8D99B4}
-.h-ch span:last-child{color:var(--mint)}
-.h-cr{border-top:1px solid rgba(255,255,255,.075)}
-.h-cr>*{min-width:0;padding:clamp(18px,1.7vw,28px) clamp(18px,1.9vw,30px)}
-.h-cr h3{font:600 clamp(17px,1.4vw,22px)/1.2 "Outfit",sans-serif;letter-spacing:-.012em;color:#fff}
-.h-cr p{font-size:clamp(14.5px,1.08vw,17px);line-height:1.52}
-.h-cr .u{color:#97A3BC}
-.h-cr .n,.h-ch span:last-child{background:rgba(61,255,192,.045);box-shadow:inset 1px 0 0 rgba(61,255,192,.22)}
-.h-cr .n{color:#EEF3FC}
-.h-ck{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* What patients get and what the practice gets: two lists, each line a value with the how under it. */
+.h-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,64px)}
+.h-side{position:relative;min-width:0;border-radius:22px;padding:0 clamp(20px,2.3vw,38px) clamp(6px,.6vw,10px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden}
+.h-side::after{content:"";position:absolute;left:14%;right:14%;top:0;height:1.5px;background:linear-gradient(90deg,rgba(190,255,236,0),rgba(190,255,236,.75),rgba(190,255,236,0));opacity:.55}
+.h-side>h3{font:600 12.5px "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);padding:clamp(20px,1.9vw,30px) 0 clamp(16px,1.5vw,24px)}
+.h-side.patients>h3{color:#C9BEFA}
+.h-side.patients::after{background:linear-gradient(90deg,rgba(201,190,250,0),rgba(201,190,250,.8),rgba(201,190,250,0))}
+.h-side ul{list-style:none;margin:0;padding:0}
+.h-gain{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,1.5vw,24px);padding:clamp(18px,1.7vw,28px) 0;border-top:1px solid rgba(255,255,255,.075)}
+.h-gain em{font:500 11px "Geist Mono",monospace;letter-spacing:.14em;color:#7F8DAC;font-style:normal;padding-top:.62em}
+.h-gain b{display:block;font:600 clamp(19px,1.62vw,26px)/1.18 "Outfit",sans-serif;letter-spacing:-.012em;color:#fff}
+.h-gain p{font-size:clamp(14.5px,1.06vw,16.5px);line-height:1.52;color:#A9B4C8;margin-top:9px;max-width:36em}
 .h-fine{font-size:13.5px;line-height:1.5;color:#8D99B4;margin-top:16px;max-width:62em}
-@media (max-width:860px){
-  .h-ch{display:none}
-  .h-cr{grid-template-columns:minmax(0,1fr);padding:6px 0 0}
-  .h-cr>*{padding:14px 20px}
-  .h-cr h3{padding-bottom:2px;font-size:19px}
-  .h-cr .u{padding-top:6px}
-  .h-cr .n{box-shadow:inset 0 1px 0 rgba(61,255,192,.22);padding-bottom:20px}
-  .h-ck{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;font:600 10.5px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8D99B4;margin-bottom:6px}
-  .h-cr .n .h-ck{color:var(--mint)}
-}
+@media (max-width:860px){.h-two{grid-template-columns:minmax(0,1fr)}.h-gain em{display:none}.h-gain{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.h-vals,.h-vals.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.h-vals.c3>.h-val:last-child{grid-column:1/-1}}
 @media (max-width:860px){.h-band{flex-direction:column;align-items:flex-start}.h-band a{white-space:normal}}
 @media (max-width:520px){.h-vals,.h-vals.c3{grid-template-columns:minmax(0,1fr)}.h-vals.c3>.h-val:last-child{grid-column:auto}.h-val em{display:none}}

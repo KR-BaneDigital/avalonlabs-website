@@ -44,8 +44,8 @@ export default function Services() {
   return (
     <ProductPage
       eyebrow="Managed services · Coming soon"
-      title="Marketing judged by attended visits."
-      intro="When Nexus opens, practices can hand Avalon Labs their website, search and advertising. The same system holds your schedule, so our work is reported in confirmed and attended visits, not in leads. Choose what we manage."
+      title="Marketing judged by the patients it brings in."
+      intro="When Nexus opens, practices can hand Avalon Labs their website, search and advertising. Because the same system holds your schedule, you see what that work brought in as patients seen, not as traffic or leads. Choose what we manage."
     >
       <div className="site-wrap pb-16">
         <FeatureRows rows={features} />

@@ -27,7 +27,7 @@ const questions = [
   ],
   [
     "How is Nexus different from a booking tool?",
-    "A booking tool ends at the request. Nexus also holds what happens next: staff confirmation with a conflict check, insurance verification, reminders and whether the visit was attended. That is how it can report which marketing led to visits, not only to requests.",
+    "A booking tool hands you a request and stops. Nexus gets the patient to the visit: your staff confirm with insurance and history in front of them, the patient is reminded, and you see which marketing brought the patients who showed up.",
   ],
   [
     "Does online booking change our schedule by itself?",
@@ -44,15 +44,15 @@ export function ManagedServices() {
       <div>
         <p className="eyebrow">Managed services</p>
         <h2 className="section-title mt-5">
-          A marketing team judged by attended visits
+          A marketing team judged by patients seen
         </h2>
       </div>
       <div>
         <p className="section-copy">
           Want it done for you? Avalon Labs can build your website, manage your
-          local listings and run your search campaigns. Unlike an outside
-          agency, our work is reported in the system that holds your schedule,
-          so it is measured in attended visits.
+          local listings and run your search campaigns. Because that work is
+          reported in the system that holds your schedule, you can see whether
+          it brought patients through the door.
         </p>
         <a className="mt-6 inline-block text-link" href="/services">
           Explore managed services →

@@ -22,15 +22,15 @@ export function BookingPreview() {
           <div>
             <p className="eyebrow">The booking widget</p>
             <h2 className="section-title" id="preview-title">
-              Open times first.
+              Patients see open times.
               <br />
-              Questions after.
+              Not a contact form.
             </h2>
           </div>
           <p className="section-copy">
-            Patients compare openings by date, doctor and location in one view,
-            without choosing an office or a visit type first. One widget fits
-            your website and every landing page.
+            They compare openings by date, doctor and location in one view and
+            take the one that suits them, without choosing an office or a visit
+            type first. One widget fits your website and every landing page.
           </p>
         </div>
         <p className="label mb-3">Sample practice widget</p>

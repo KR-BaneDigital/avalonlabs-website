@@ -11,18 +11,18 @@ export const metadata = pageMetadata(
 const features = [
   {
     status: "Scheduling",
-    title: "Every doctor and office in one calendar",
-    copy: "The calendar opens with all doctors and locations together, soonest openings first, with same-day times highlighted. Patients see times before they are asked anything. It runs on your website or any landing page, in your colors and wording.",
+    title: "Patients take an open time instead of waiting for a call",
+    copy: "They see every doctor and office in one calendar, soonest openings first, with same-day times highlighted. There is no form to send and wait on. It runs on your website or any landing page, in your colors and wording.",
     points: [
+      "Same-day openings shown first, so today’s gaps get seen",
       "Only the doctors, offices and visit types you approve",
-      "Visit lengths, buffers and closures you set",
       "Every request stamped with when it arrived and where it came from",
     ],
   },
   {
     status: "Patient records",
-    title: "Staff confirm. Nexus prepares the request.",
-    copy: "A request never takes the slot by itself. It reaches staff with past visits, contact preferences and insurance details attached. If more than one patient record could match, staff pick the right one. Nexus rechecks for conflicts when they confirm.",
+    title: "Requests your staff can confirm without calling back",
+    copy: "Each request arrives with past visits, contact preferences and insurance details. Returning patients are recognized, so there are no duplicate charts. Your staff approve every visit, and Nexus rechecks the schedule so nothing is double booked.",
     points: [
       "Confirm, reschedule or assign follow-up",
       "Record benefits, the evidence and who verified them",
@@ -31,8 +31,8 @@ const features = [
   },
   {
     status: "Patient communication",
-    title: "Permission for each message, not one checkbox",
-    copy: "Reminders are timed from the appointment. Review invitations follow attendance. Permission is kept for each kind of message and each channel, so agreeing to appointment texts covers reminders and nothing else.",
+    title: "Patients reminded, without your staff on the phone",
+    copy: "Confirmations go out when staff approve. Reminders are timed from the appointment. Patients only get the kinds of message they agreed to, so a reminder is never mistaken for marketing.",
     points: [
       "See which reminders are due or on hold",
       "Route reviews by office or provider",
@@ -41,8 +41,8 @@ const features = [
   },
   {
     status: "Practice reporting",
-    title: "Reports that end at the attended visit",
-    copy: "Each request keeps its source and its outcome: confirmed, attended or missed. Compare offices and providers by the day patients reached out or the day they were seen.",
+    title: "Know which marketing brings patients who show up",
+    copy: "Each request keeps its source through to attended or missed. Compare offices and doctors by the day patients reached out or the day they were seen, and see which campaigns to keep.",
     points: [
       "Tracked campaigns beside patient-reported referrals",
       "Insurance mix and unresolved cases",
@@ -55,8 +55,8 @@ export default function Nexus() {
   return (
     <ProductPage
       eyebrow="Avalon Nexus · Coming soon"
-      title="One system from the booking request to the attended visit."
-      intro="Nexus runs the booking calendar, the front desk queue, patient messages and reporting on one patient record, alongside your EHR. Here is what each part does, and where it differs from the tools practices usually piece together."
+      title="From your website to the first visit, without losing the patient."
+      intro="Patients get a real time instead of a callback. Your front desk gets requests that are ready to confirm. You see which marketing brought the patients who showed up. Nexus works alongside the EHR you already use."
     >
       <BookingPreview />
       <div className="site-wrap section-space" id="roadmap">

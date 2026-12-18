@@ -33,17 +33,17 @@ const CAPTIONS = [
   {
     label: "WEBSITE + CUSTOM WIDGET",
     step: "01 / 03",
-    text: "A patient picks an open time. Any doctor, any office.",
+    text: "Patients take an open time, even after hours.",
   },
   {
     label: "ALL-IN-ONE PORTAL",
     step: "02 / 03",
-    text: "Your staff check it and confirm. Nothing books itself.",
+    text: "Your staff confirm with everything in front of them.",
   },
   {
     label: "PATIENT PHONE",
     step: "03 / 03",
-    text: "Confirmed on their phone. Reminded before the visit.",
+    text: "The patient knows at once, and gets a reminder.",
   },
 ];
 
@@ -74,13 +74,13 @@ export function HomeHero() {
           COMING SOON
         </div>
         <h1 className="h-h1">
-          <Lines lines={["From request", "to attended", "visit."]} />
+          <Lines lines={["Stop losing", "new patients", "to phone tag."]} />
         </h1>
         <p className="h-sub" data-in="2">
-          The all-in-one patient acquisition platform for your practice. Your
-          website, booking calendar, front desk and reporting run on one patient
-          record, alongside the EHR you already use. So you can see which
-          marketing ended in a visit that happened.
+          The all-in-one patient acquisition platform for your practice.
+          Patients take an open time on your website instead of waiting for a
+          callback. Your front desk confirms with insurance and history already
+          in hand. You see which marketing brought the patients who showed up.
         </p>
         <div className="h-cta" data-in="3">
           <a className="p h-btn" href="/waitlist">
@@ -111,114 +111,107 @@ export function HomeHero() {
 }
 
 /*
- * "The usual setup" describes common practice tools by type, never a named product.
- * Every line in the Nexus column is something the platform is built to do; nothing here is a live claim.
+ * Each line leads with what the patient or the practice gains; the sentence under it says what
+ * makes that possible. Nothing here is a live claim: the product is coming soon.
  */
-const DIFFERENCES = [
+const GAINS = [
   {
-    area: "Booking",
-    nexus:
-      "One calendar opens with every doctor and every office. The soonest openings come first, and same-day times are highlighted.",
-    usual:
-      "A contact form, or a scheduler that asks for an office, a doctor and a visit type before it shows one open time.",
+    heading: "What your practice gets",
+    items: [
+      {
+        how: "People book when they are ready, nights and weekends included. Today’s open times are the first thing they see, so same-day gaps get a chance to fill.",
+        value: "New patients on the schedule, not in voicemail.",
+      },
+      {
+        how: "Nothing books itself. Only the doctors, offices and visit types you approve can be requested, and your staff confirm every one.",
+        value: "A schedule you still control.",
+      },
+      {
+        how: "Each request arrives with the patient’s history, any matching record and their insurance attached, ready to confirm. No retyping and no duplicate charts.",
+        value: "Less phone tag at the front desk.",
+      },
+      {
+        how: "Every request keeps its source through to attended or missed. You see which campaigns bring patients who show up, and which only bring inquiries.",
+        value: "Proof of which marketing brings patients.",
+      },
+      {
+        how: "Charts stay in your EHR. Nexus is built to connect to it, starting read-only, so there is nothing to migrate.",
+        value: "Nothing new for your doctors to learn.",
+      },
+    ],
+    side: "practice",
   },
   {
-    area: "Your schedule",
-    nexus:
-      "A request never takes the slot by itself. Staff confirm it, and Nexus rechecks for conflicts at that moment.",
-    usual:
-      "Online booking writes straight into the schedule, or it is only a form and the phone tag begins.",
-  },
-  {
-    area: "Existing patients",
-    nexus:
-      "Nexus flags the patient records that could match. Staff choose the right one before the visit is confirmed.",
-    usual:
-      "Each online request arrives as a new contact. Duplicate records are found later, if at all.",
-  },
-  {
-    area: "Insurance",
-    nexus:
-      "Insurance details arrive with the request. Staff record the benefits, the evidence and who verified them. Unclear cases go to a manager.",
-    usual:
-      "Coverage is sorted out by phone afterwards, and the answer lives in someone’s notes.",
-  },
-  {
-    area: "Messages",
-    nexus:
-      "Permission is kept for each kind of message and each channel. Agreeing to appointment texts covers reminders, nothing else.",
-    usual:
-      "One checkbox is treated as permission for every text and email that follows.",
-  },
-  {
-    area: "Reporting",
-    nexus:
-      "Each request keeps its source and its outcome: confirmed, attended or missed. Reports end at attended visits, by office and by doctor.",
-    usual:
-      "Reports stop at leads and form fills, because the marketing tool never learns who showed up.",
-  },
-  {
-    area: "Your EHR",
-    nexus:
-      "Charts stay in your EHR. Nexus is built to connect to it, starting read-only, and your practice checks the openings before any time goes online.",
-    usual:
-      "Software that brings its own charting, or tools that never see your real schedule.",
-  },
-  {
-    area: "Patient privacy",
-    nexus:
-      "The booking form runs in its own frame and loads no third-party scripts. What a patient types is never passed to the page around it.",
-    usual:
-      "Booking forms often sit on pages that also load advertising and analytics scripts.",
+    heading: "What your patients get",
+    items: [
+      {
+        how: "They see every doctor’s open times on your website and take the soonest one, even for today, at any hour. Most practice sites offer a form and a wait.",
+        value: "An appointment, not a callback.",
+      },
+      {
+        how: "Your staff confirm every request and Nexus checks the schedule again at that moment. A time they were given is not taken back by a double booking.",
+        value: "A visit they can count on.",
+      },
+      {
+        how: "Their insurance details come in with the request, so your staff can check coverage before the visit instead of in the waiting room.",
+        value: "No insurance surprise at the desk.",
+      },
+      {
+        how: "A confirmation and a reminder for the visit they booked. Agreeing to appointment texts never puts them on a marketing list.",
+        value: "Only the messages they agreed to.",
+      },
+      {
+        how: "The booking form loads no scripts from advertisers or other companies, and nothing they type is passed to the page around it.",
+        value: "Their details stay with your practice.",
+      },
+    ],
+    side: "patients",
   },
 ];
 
-export function Differences() {
+export function Gains() {
   return (
-    <section className="h-sec h-vsec" id="difference">
+    <section className="h-sec h-vsec" id="value">
       <div className="h-wrap">
         <div className="h-eye" data-rv="">
           <i />
-          What is different
+          What it brings
         </div>
         <h2 className="h-h2 h-rvl">
-          <Lines lines={["What Nexus does", "that others don’t."]} />
+          <Lines lines={["For your practice.", "For your patients."]} />
         </h2>
         <p className="h-lead" data-rv="" style={after(0.12)}>
-          Most practices piece together a website, a booking form, a reminder
-          service and a review tool. Here is where that setup usually falls
-          short, and what Nexus does in each place.
+          Most practices lose new patients between the website and the first
+          visit: a form nobody answers until morning, a call that goes to
+          voicemail, an insurance surprise at the desk. Here is what each side
+          gains with Nexus, and what makes it possible.
         </p>
-        <div className="h-cmp">
-          <div aria-hidden="true" className="h-ch" data-rv="">
-            <span />
-            <span>The usual setup</span>
-            <span>Avalon Nexus</span>
-          </div>
-          {DIFFERENCES.map((row, index) => (
+        <div className="h-two">
+          {GAINS.map((group, at) => (
             <div
-              className="h-cr"
+              className={`h-side ${group.side}`}
               data-rv=""
-              key={row.area}
-              style={after(0.03 + index * 0.04)}
+              key={group.side}
+              style={after(0.04 + at * 0.08)}
             >
-              <h3>{row.area}</h3>
-              <p className="u">
-                <span className="h-ck">The usual setup</span>
-                {row.usual}
-              </p>
-              <p className="n">
-                <span className="h-ck">Avalon Nexus</span>
-                {row.nexus}
-              </p>
+              <h3>{group.heading}</h3>
+              <ul>
+                {group.items.map((item, index) => (
+                  <li className="h-gain" key={item.value}>
+                    <em>{String(index + 1).padStart(2, "0")}</em>
+                    <div>
+                      <b>{item.value}</b>
+                      <p>{item.how}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
         <p className="h-fine" data-rv="">
           Avalon Nexus is coming soon. EHR connections are in development, and
-          each one is checked with your practice before it is switched on. “The
-          usual setup” describes common practice tools in general, not any one
-          product.
+          each one is checked with your practice before it is switched on.
         </p>
       </div>
     </section>
@@ -290,13 +283,13 @@ export function OnePlatform() {
           <i />
         </div>
         <h2 className="h-h2 h-rvl">
-          <Lines lines={["One record,", "not four tools."]} />
+          <Lines lines={["Nothing falls", "between the tools."]} />
         </h2>
         <p className="h-lead" data-rv="" style={after(0.15)}>
-          In Nexus the website, the booking calendar, the front desk queue and
-          the patient’s phone all work from the same record. A request arrives
-          with its source attached. A confirmation reaches the patient without
-          retyping. The report knows whether the visit happened.
+          A website from one company, booking from another, reminders from a
+          third. Every handoff is a place where a new patient gets lost and a
+          number stops adding up. In Nexus they share one record, so the
+          request, the confirmation and the report always agree.
         </p>
         <div className="h-conv" id="conv">
           <div className="h-chips">
@@ -330,7 +323,7 @@ export function OnePlatform() {
               <ConvergeGlyph className="text-white" />
             </div>
             <Logo className="h-logo" />
-            <p>Every step writes to one record</p>
+            <p>One record for every new patient</p>
           </div>
         </div>
       </div>
@@ -343,43 +336,43 @@ const PILLARS = [
     demo: "site",
     eyebrow: "Website + custom widgets",
     id: "website",
-    lead: "The booking calendar shows every doctor and office together, soonest openings first. Patients see times before they are asked anything. The same calendar runs on your Nexus website and on any landing page.",
+    lead: "A patient who finds you at 9 PM can take an open time on the spot, instead of leaving a message and moving on to the next practice. They see every doctor and office together, with the soonest openings first.",
     number: "01",
     points: [
-      "No office, doctor or visit-type questions before the first time appears",
-      "Only the doctors, offices and visit types you approve",
-      "Your colors and your wording, on your site or any landing page",
+      "Same-day openings highlighted, so today’s gaps get seen",
+      "No questions to answer before the first time appears",
+      "Your brand and your wording, on your site or any landing page",
     ],
     tag: "SAMPLE PRACTICE SITE",
-    title: ["Every doctor.", "Every office.", "One calendar."],
+    title: ["Booking that", "never closes."],
   },
   {
     demo: "portal",
     eyebrow: "All-in-one portal",
     id: "portal",
-    lead: "Each request reaches the front desk with the work already done: the time asked for, where the patient came from, the records that could match and the insurance they entered. The schedule never changes without a person.",
+    lead: "No calling back for a birth date or an insurance card. Each request shows who the patient is, whether they have been seen before, the coverage they entered and where they came from. Your staff approve it, and Nexus checks the schedule once more.",
     number: "02",
     points: [
-      "Possible duplicate patients flagged before you confirm",
-      "Benefits, evidence and who verified them, saved with the request",
-      "Conflicts rechecked at the moment of confirmation",
+      "Returning patients recognized, so no duplicate charts",
+      "Coverage checked before the visit, with a record of who checked",
+      "Your staff approve every visit. Nothing books itself.",
     ],
     tag: "FRONT DESK VIEW",
-    title: ["Staff confirm.", "Nexus checks."],
+    title: ["Requests arrive", "ready to confirm."],
   },
   {
     demo: "phone",
     eyebrow: "Patient phone",
     id: "phone",
-    lead: "When staff confirm, the patient is told. Reminders are timed from the appointment, and feedback requests wait until the visit is marked attended. Each kind of message needs its own permission.",
+    lead: "The moment your staff confirm, the visit is on the patient’s phone. A reminder goes out before the appointment without anyone at the front desk making calls. Patients only get the messages they agreed to, so a reminder is never mistaken for marketing.",
     number: "03",
     points: [
-      "Confirmation sent when staff approve",
-      "Reminders timed from the appointment",
-      "Separate permission for texts, emails and surveys",
+      "Confirmed the moment staff approve",
+      "Reminded before the visit, with no calls to make",
+      "Feedback asked for only after the visit happened",
     ],
     tag: "",
-    title: ["Messages tied", "to the visit."],
+    title: ["Patients who", "arrive ready."],
   },
 ];
 
@@ -434,19 +427,19 @@ export function Pillars() {
 
 const REPORTS = [
   {
-    text: "Tracked campaigns shown beside what patients say brought them in.",
-    title: "Source to attended visit",
+    text: "Each campaign counted by the visits that happened.",
+    title: "Patients, not inquiries",
   },
   {
-    text: "Compared by the day patients reached out or the day they were seen.",
+    text: "See who is filling up and who has room, by request date or visit date.",
     title: "By office and doctor",
   },
   {
-    text: "Which plans new patients carry, and which cases are still unresolved.",
-    title: "Insurance mix",
+    text: "The plans new patients carry, and which cases are still open.",
+    title: "Your insurance mix",
   },
   {
-    text: "Drafts of what changed. Your staff edit and approve them.",
+    text: "Drafts of what changed, in plain words. Your staff edit and approve them.",
     title: "AI-assisted summaries",
   },
 ];
@@ -472,12 +465,13 @@ export function Reporting() {
           Reporting
         </div>
         <h2 className="h-h2 h-rvl">
-          <Lines lines={["Reports that end", "at the visit."]} />
+          <Lines lines={["See which marketing", "brings patients in."]} />
         </h2>
         <p className="h-lead" data-rv="" style={after(0.12)}>
-          An ad platform can count requests. It cannot know who showed up. Nexus
-          holds the outcome of every request, so each one keeps its source
-          through confirmed, attended or missed.
+          Most practices know what they spend and how many inquiries come back.
+          Few can say which campaign brought patients through the door. Nexus
+          follows every request to attended or missed, so you can keep what
+          works and cut what only brings inquiries.
         </p>
         <div className="h-vals">
           {REPORTS.map((report, index) => (
@@ -499,19 +493,19 @@ export function Reporting() {
 
 const ROLES = [
   {
-    text: "Which marketing ended in attended visits, by office and by doctor.",
+    text: "Know what your marketing brings in, and keep control of who gets on the schedule.",
     title: "Practice owners",
   },
   {
-    text: "Requests, schedules and unresolved insurance for every location in one place.",
+    text: "One view of requests, schedules and open insurance questions across every location.",
     title: "Practice managers",
   },
   {
-    text: "Requests arrive with source, matching records and insurance attached. No retyping.",
+    text: "Requests arrive ready to confirm. Less phone tag and no retyping.",
     title: "Front desk teams",
   },
   {
-    text: "Campaigns counted in attended visits, beside what patients say brought them in.",
+    text: "Results counted in patients seen, so the campaigns that work are easy to defend.",
     title: "Marketing teams",
   },
 ];
