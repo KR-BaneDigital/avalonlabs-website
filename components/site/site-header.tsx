@@ -10,6 +10,7 @@ const NAV = [
   { href: "/integrations", label: "Integrations" },
   { href: "/services", label: "Growth services" },
   { href: "/security", label: "Security" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const MOBILE_NAV = [

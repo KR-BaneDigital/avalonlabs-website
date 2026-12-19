@@ -35,6 +35,9 @@ export function SiteFooter() {
           <a className={LINK} href="/security">
             Security
           </a>
+          <a className={LINK} href="/blog">
+            Blog
+          </a>
           <a className={LINK} href={PORTAL_LOGIN}>
             Nexus sign in ↗
           </a>

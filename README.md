@@ -50,6 +50,20 @@ pnpm audit
 
 Keep product availability consistent between visible copy, metadata, structured data and sharing images. The platform is in private pilot; planned EHR, AI and marketing integrations must not be presented as generally available. Business inquiries are used for replies and follow-up only. Preview deployments are noindexed and cannot submit real demo requests.
 
+## Blog
+
+The blog lives at `/blog`. It is plain files in this repository: no content system, no database, nothing loaded from outside the site.
+
+- `content/blog/*.tsx`: one file per article (words, headings, search title and description). `content/blog/index.ts` lists them; the order there decides which article leads the page.
+- `lib/blog.ts`: the article type, reading time, page metadata, article and breadcrumb JSON-LD, and the RSS feed.
+- `app/blog/page.tsx` (the list), `app/blog/[slug]/page.tsx` (an article), `app/blog/blog.css` (their styles), `components/blog/` (cards and the facts line).
+- `app/blog/feed.xml/route.ts` (RSS) and `app/blog/sitemap.ts` (`/blog/sitemap.xml`, listed in `robots.txt` beside the site's own sitemap).
+- `public/blog-media/<slug>-cover.jpg` (2000 x 1125, no words) and `public/blog-media/<slug>-share.jpg` (1200 x 630, with the title): finished pictures, served as they are.
+
+To add an article: copy an existing file in `content/blog/`, give it a new `slug` (never change a slug once it is live), write it, add its two pictures, and add it to `content/blog/index.ts`. `pnpm test` then checks its address, title and description lengths, links, pictures, feed and sitemap entries. To change an article in substance, set its `updated` day.
+
+Articles follow the same rules as the rest of the site: plain words about what a practice or a patient gains, no invented numbers, customers or results, no compliance claims, and Avalon Nexus described as coming soon. Each article talks about the product only in its closing "Where Avalon Nexus fits" card.
+
 ## Email and deployment
 
 The webhook is `POST /api/webhooks/resend`. Production requires `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET` in Vercel; incoming events must have a valid Resend signature. See [inquiry-email.md](docs/inquiry-email.md) for routing, setup, and testing details.
