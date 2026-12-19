@@ -20,6 +20,9 @@ import {
   stateOf,
 } from "@/lib/blog-schedule";
 import { SITE_URL } from "@/lib/site-metadata";
+import { post as reviewRequests } from "./asking-patients-for-google-reviews";
+import { post as voicemailGreeting } from "./closed-hours-voicemail-greeting";
+import { post as conditionPages } from "./condition-pages-for-medical-practices";
 import { post as googleProfile } from "./google-business-profile-for-medical-practices";
 import { post as localRanking } from "./how-google-ranks-local-medical-practices";
 import { post as insuranceCheck } from "./insurance-check-before-first-visit";
@@ -28,15 +31,26 @@ import { post as newPatientPage } from "./new-patient-page-questions-to-answer";
 import { post as onlineBooking } from "./online-booking-medical-practice-decisions";
 import { post as patientAcquisition } from "./patient-acquisition-first-search-to-first-visit";
 import { post as agencyQuestions } from "./questions-to-ask-a-medical-marketing-agency";
+import { post as crawlerFile } from "./robots-txt-ai-crawlers-practice-website";
 import { post as phoneTag } from "./stop-losing-new-patients-to-phone-tag";
+import { post as linkTags } from "./tagging-links-to-see-where-requests-come-from";
+import { post as doctorPage } from "./what-a-doctors-page-should-say";
 import { post as aiAssistants } from "./what-ai-assistants-read-about-your-practice";
 import { post as marketing } from "./which-marketing-brings-patients-in";
+import { post as visitTypes } from "./which-visit-types-to-offer-online-first";
 
 // Every article written for the blog, the newest written first. To add one: write its file in
 // this folder (the rules are in STANDARD.md), put its two pictures in public/blog-media/, and add
 // it at the top of this list. A new article is a draft: it shows on no page, feed or sitemap
 // until the approval record (schedule.json) gives it a day, and then only from that morning.
 export const ARTICLES: Article[] = [
+  doctorPage,
+  linkTags,
+  conditionPages,
+  visitTypes,
+  crawlerFile,
+  voicemailGreeting,
+  reviewRequests,
   googleProfile,
   agencyQuestions,
   insuranceCheck,

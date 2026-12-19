@@ -67,5 +67,56 @@
     "variant": "card",
     "topic": "Getting found",
     "title": "Your Google Business Profile, field by field"
+  },
+  {
+    "slug": "asking-patients-for-google-reviews",
+    "motif": "pin",
+    "seed": 311,
+    "topic": "Getting found",
+    "title": "How to ask every patient for a Google review, within Google’s rules"
+  },
+  {
+    "slug": "closed-hours-voicemail-greeting",
+    "motif": "tag",
+    "seed": 127,
+    "topic": "Front desk",
+    "title": "What your closed-hours voicemail greeting should say",
+    "smallTitle": true
+  },
+  {
+    "slug": "robots-txt-ai-crawlers-practice-website",
+    "motif": "answer",
+    "seed": 419,
+    "topic": "Getting found",
+    "title": "Your website’s robots.txt: which crawlers are you letting in?"
+  },
+  {
+    "slug": "which-visit-types-to-offer-online-first",
+    "motif": "grid",
+    "seed": 233,
+    "topic": "Online booking",
+    "title": "Which visit types to offer online first"
+  },
+  {
+    "slug": "condition-pages-for-medical-practices",
+    "motif": "page",
+    "seed": 157,
+    "topic": "Getting found",
+    "title": "Should your practice write a page for each condition it treats?"
+  },
+  {
+    "slug": "tagging-links-to-see-where-requests-come-from",
+    "motif": "source",
+    "seed": 523,
+    "topic": "Marketing",
+    "title": "How to tag your links so you can see where requests come from"
+  },
+  {
+    "slug": "what-a-doctors-page-should-say",
+    "motif": "page",
+    "variant": "card",
+    "seed": 349,
+    "topic": "Getting found",
+    "title": "What a doctor’s page on your website should say"
   }
 ]

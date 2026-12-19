@@ -381,9 +381,12 @@ test("an article shows nowhere until 6 AM New York time on its day", () => {
     livePosts(new Date("2026-12-21T11:00:00Z"), ALL_APPROVED).length,
     out.length + 1
   );
+  // the last one is out on the morning of its own day, however many there are
+  const lastMorning = new Date(Date.UTC(2026, 11, 21 + DAILY.length - 1, 11));
+  assert.equal(livePosts(lastMorning, ALL_APPROVED).length, EVERY.length);
   assert.equal(
-    livePosts(new Date("2026-12-27T11:00:00Z"), ALL_APPROVED).length,
-    EVERY.length
+    livePosts(new Date(lastMorning.getTime() - 1000), ALL_APPROVED).length,
+    EVERY.length - 1
   );
 });
 

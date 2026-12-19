@@ -19,6 +19,13 @@ Lanes: **Found** (being found on Google and by AI assistants), **Desk** (phone a
 | 2026-12-23 | Visit | How do we check insurance before the first visit? | `insurance-check-before-first-visit` |
 | 2026-12-24 | Marketing | What should we ask a marketing agency before signing? | `questions-to-ask-a-medical-marketing-agency` |
 | 2026-12-25 | Found | How should a practice fill in its Google Business Profile? | `google-business-profile-for-medical-practices` |
+| Draft | Found | How do we ask every patient for a review, the same way, within Google's rules? | `asking-patients-for-google-reviews` |
+| Draft | Desk | What should the closed-hours voicemail greeting say? | `closed-hours-voicemail-greeting` |
+| Draft | Found | What does `robots.txt` do, and which crawlers is our website letting in? | `robots-txt-ai-crawlers-practice-website` |
+| Draft | Booking | Which visit types should we offer online first? | `which-visit-types-to-offer-online-first` |
+| Draft | Found | Should we write a page for each condition we treat? | `condition-pages-for-medical-practices` |
+| Draft | Marketing | How do we tag our links so we can see where requests come from? | `tagging-links-to-see-where-requests-come-from` |
+| Draft | Found | What should a doctor's page on the website say? | `what-a-doctors-page-should-say` |
 
 ## Next
 
@@ -27,20 +34,15 @@ Take these in any order that mixes the lanes. Strike a topic sooner than stretch
 ### Found
 
 - One office, several doctors: which Google profiles should exist, and who looks after them?
-- How do we ask every patient for a review, the same way, within Google's rules? (Read Google's review policies first.)
 - How do we reply to a review without saying anything about a patient?
 - Holiday hours and closures: how do we keep Google, the website and the voicemail in agreement?
 - The same name, address and phone everywhere: a one-hour check.
-- What should a doctor's page on the website say?
 - Which photos belong on a practice's Google profile?
 - Two offices: what does each one need of its own, on the website and on Google?
-- What does `robots.txt` do, and which crawlers is our website letting in?
 - A monthly check of what AI assistants say about our practice: the questions to ask and what to do with wrong answers.
-- Should we write a page for each condition we treat? (Only where the practice has something of its own to say. Read Google's guidance on query-variation pages first.)
 
 ### Desk
 
-- What should the closed-hours voicemail greeting say?
 - The first minute of a new-patient call: what to ask and in what order.
 - How do we keep one list of every new-patient request with the tools we already have?
 - Who answers the phone during the morning rush and at lunch? Three ways to cover it.
@@ -49,7 +51,6 @@ Take these in any order that mixes the lanes. Strike a topic sooner than stretch
 
 ### Booking
 
-- Which visit types should we offer online first?
 - A request our staff confirm, or a time the patient books outright: how do we choose?
 - How far ahead, and how soon, should patients be able to book?
 - What should the booking form ask, and what should wait for the visit?
@@ -67,7 +68,6 @@ Take these in any order that mixes the lanes. Strike a topic sooner than stretch
 
 ### Marketing
 
-- How do we tag our links so we can see where requests come from?
 - What goes on a one-page monthly marketing report for a practice?
 - Call tracking numbers: what they do, and what they can break.
 - Cost per kept visit: a worked example to fill in with our own numbers.
