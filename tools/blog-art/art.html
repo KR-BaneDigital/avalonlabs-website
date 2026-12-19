@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blog art</title>
+    <style>
+      @font-face {
+        font-family: "Outfit";
+        font-weight: 600;
+        src: url("/fonts/outfit-latin-600-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        font-weight: 500;
+        src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        background: #05070e;
+      }
+      #stage {
+        position: relative;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgb(5 7 14 / 0.97) 0%, rgb(5 7 14 / 0.97) 24%, rgb(5 7 14 / 0.9) 42%, rgb(5 7 14 / 0.5) 60%, rgb(5 7 14 / 0) 78%),
+          linear-gradient(0deg, rgb(5 7 14 / 0.55) 0%, rgb(5 7 14 / 0) 28%);
+      }
+      .txt {
+        position: absolute;
+        top: 74px;
+        left: 72px;
+        width: 720px;
+      }
+      .topic {
+        margin: 0;
+        font: 500 17px/1 "Geist Mono", monospace;
+        color: #3dffc0;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+      h1 {
+        margin: 26px 0 0;
+        font: 600 62px/1.06 "Outfit", sans-serif;
+        color: #f5f8ff;
+        text-wrap: balance;
+        letter-spacing: -0.025em;
+      }
+      h1.long {
+        font-size: 54px;
+      }
+      .logo {
+        position: absolute;
+        bottom: 66px;
+        left: 72px;
+        height: 22px;
+      }
+      .site {
+        position: absolute;
+        right: 72px;
+        bottom: 66px;
+        margin: 0;
+        font: 500 15px/22px "Geist Mono", monospace;
+        color: #b9c4da;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script src="/art.js"></script>
+    <script src="/page.js"></script>
+  </body>
+</html>

@@ -5,7 +5,7 @@ import { Facts, PostCard } from "@/components/blog/post-card";
 import { WaitlistCallout } from "@/components/site/saas-sections";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { findPost, relatedPosts } from "@/content/blog";
+import { findLivePost, relatedPosts } from "@/content/blog";
 import {
   BLOG_AUTHOR,
   BLOG_PATH,
@@ -26,18 +26,21 @@ export async function generateMetadata({
   params,
 }: ArticleProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = findPost(slug);
+  const post = findLivePost(slug);
   return post ? postMetadata(post) : {};
 }
 
 export default async function ArticlePage({ params }: ArticleProps) {
   const { slug } = await params;
-  const post = findPost(slug);
+  // An article whose day has not come is not found, like an address that was never used.
+  const post = findLivePost(slug);
   if (!post) {
     notFound();
   }
   const related = relatedPosts(post);
   const changed = lastChanged(post);
+  const questions = post.questions ?? [];
+  const sources = post.sources ?? [];
 
   return (
     <>
@@ -99,6 +102,11 @@ export default async function ArticlePage({ params }: ArticleProps) {
                       <a href={`#${section.id}`}>{section.title}</a>
                     </li>
                   ))}
+                  {questions.length > 0 ? (
+                    <li>
+                      <a href="#common-questions">Common questions</a>
+                    </li>
+                  ) : null}
                 </ol>
               </nav>
             </div>
@@ -125,6 +133,43 @@ export default async function ArticlePage({ params }: ArticleProps) {
                   {section.content}
                 </section>
               ))}
+
+              {questions.length > 0 ? (
+                <section aria-labelledby="common-questions">
+                  <h2 className="scroll-mt-24" id="common-questions">
+                    Common questions
+                  </h2>
+                  <dl className="blog-qa">
+                    {questions.map((item) => (
+                      <div key={item.question}>
+                        <dt>{item.question}</dt>
+                        <dd>{item.answer}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+
+              {sources.length > 0 ? (
+                <section aria-labelledby="sources" className="blog-sources">
+                  <p className="label" id="sources">
+                    Sources
+                  </p>
+                  <ul>
+                    {sources.map((source) => (
+                      <li key={source.href}>
+                        <a
+                          href={source.href}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
               <aside aria-labelledby="where-nexus-fits" className="blog-nexus">
                 <p className="eyebrow" id="where-nexus-fits">

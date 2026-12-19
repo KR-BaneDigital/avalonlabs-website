@@ -15,9 +15,23 @@ export const BLOG_AUTHOR = "The Avalon Nexus team";
 
 export type PostCategory =
   | "Patient acquisition"
+  | "Getting found"
   | "Front desk"
   | "Online booking"
+  | "First visit"
   | "Marketing";
+
+/** A short question a reader would ask, with an answer that stands by itself. Plain text. */
+export interface PostQuestion {
+  answer: string;
+  question: string;
+}
+
+/** A page the article relies on for a fact. Only pages read on the day of writing. */
+export interface PostSource {
+  href: string;
+  label: string;
+}
 
 export interface PostSection {
   content: ReactNode;
@@ -37,13 +51,17 @@ export interface Post {
   keyPoints: string[];
   /** Where Avalon Nexus fits. Coming soon: never say a planned feature is available. */
   nexus: ReactNode;
-  /** The day the article went live, as YYYY-MM-DD. */
+  /** The day the article goes live, as YYYY-MM-DD. A later day keeps it hidden until then. */
   published: string;
+  /** "Common questions" at the end of the article: three to five, each answered in full. */
+  questions?: PostQuestion[];
   sections: PostSection[];
   /** The browser and search title, without the site name. 50 characters at most. */
   seoTitle: string;
   /** The address: /blog/<slug>. Never change it after the article is live. */
   slug: string;
+  /** Where the article's outside facts come from. The only outside links an article may hold. */
+  sources?: PostSource[];
   /** The headline on the page. */
   title: string;
   /** The day the article last changed in substance, as YYYY-MM-DD. */
@@ -72,6 +90,38 @@ export function lastChanged(post: Pick<Post, "published" | "updated">) {
   return post.updated ?? post.published;
 }
 
+/** Articles appear at this hour, New York time, on their day. */
+export const RELEASE_HOUR = 6;
+
+const DAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  day: "2-digit",
+  month: "2-digit",
+  timeZone: "America/New_York",
+  year: "numeric",
+});
+
+/**
+ * The blog's day right now, as YYYY-MM-DD: the date in New York, where a day starts at
+ * RELEASE_HOUR. A preview deployment shows every waiting article, and a copy of the site
+ * running outside Vercel can set BLOG_PREVIEW_DAY to see the blog as it will be on that day.
+ */
+export function blogDay(now = new Date()) {
+  if (process.env.VERCEL_ENV === "preview") {
+    return "9999-12-31";
+  }
+  if (!process.env.VERCEL && process.env.BLOG_PREVIEW_DAY) {
+    return process.env.BLOG_PREVIEW_DAY;
+  }
+  return DAY_FORMAT.format(
+    new Date(now.getTime() - RELEASE_HOUR * 60 * 60 * 1000)
+  );
+}
+
+/** True once an article's day has come. Until then it is on no page, feed or sitemap. */
+export function isLive(post: Pick<Post, "published">, now = new Date()) {
+  return post.published <= blogDay(now);
+}
+
 export function newestFirst(posts: Post[]) {
   return [...posts].sort(
     (a, b) =>
@@ -89,6 +139,17 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
 /** "2026-12-19" becomes "December 19, 2026". */
 export function formatDate(day: string) {
   return DATE_FORMAT.format(new Date(`${day}T00:00:00Z`));
+}
+
+const MONTH_FORMAT = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
+/** "2026-12-19" becomes "December 2026". */
+export function formatMonth(day: string) {
+  return MONTH_FORMAT.format(new Date(`${day}T00:00:00Z`));
 }
 
 const WHITESPACE = /\s+/;
@@ -117,6 +178,10 @@ export function postWords(post: Post) {
     post.sections.reduce(
       (sum, section) =>
         sum + wordCount(section.title) + wordCount(section.content),
+      0
+    ) +
+    (post.questions ?? []).reduce(
+      (sum, item) => sum + wordCount(item.question) + wordCount(item.answer),
       0
     ) +
     wordCount(post.nexus)
@@ -179,9 +244,22 @@ const PUBLISHER = {
   url: `${SITE_URL}/`,
 };
 
-/** Article and breadcrumb data for search engines. */
+/** Article and breadcrumb data for search engines, and the common questions when there are any. */
 export function postStructuredData(post: Post) {
   const url = postUrl(post);
+  const questions = post.questions?.length
+    ? [
+        {
+          "@id": `${url}#questions`,
+          "@type": "FAQPage",
+          mainEntity: post.questions.map((item) => ({
+            "@type": "Question",
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+            name: item.question,
+          })),
+        },
+      ]
+    : [];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -223,6 +301,7 @@ export function postStructuredData(post: Post) {
           { "@type": "ListItem", item: url, name: post.title, position: 3 },
         ],
       },
+      ...questions,
     ],
   };
 }
