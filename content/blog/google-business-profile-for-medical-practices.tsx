@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Getting found",
   coverAlt:
     "A profile card drawn in faint lines, with a strand of light running down it and lighting each field in turn.",
@@ -44,7 +45,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-27",
   questions: [
     {
       answer:
@@ -118,9 +118,9 @@ export const post: Post = {
           </ul>
           <p>
             Why this matters for being found is covered in{" "}
-            <a href="/blog/how-google-ranks-local-medical-practices">
+            <PostLink to="how-google-ranks-local-medical-practices">
               how Google decides which practice shows on the map
-            </a>
+            </PostLink>
             .
           </p>
         </>
@@ -282,9 +282,9 @@ export const post: Post = {
           </div>
           <p>
             The website link deserves a second look. It should lead to your{" "}
-            <a href="/blog/new-patient-page-questions-to-answer">
+            <PostLink to="new-patient-page-questions-to-answer">
               new-patient page
-            </a>
+            </PostLink>
             , or to a page where a patient can ask for a visit, and not to a
             homepage that makes them start over.
           </p>

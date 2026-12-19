@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Getting found",
   coverAlt:
     "A faint street map with several dim points and one bright point, where strands of light arrive from every side.",
@@ -47,7 +48,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-21",
   questions: [
     {
       answer:
@@ -216,9 +216,9 @@ export const post: Post = {
             None of this moves in a week. It is also the part a competitor
             cannot copy in a week. To see whether it is paying off in visits and
             not only in views, read{" "}
-            <a href="/blog/which-marketing-brings-patients-in">
+            <PostLink to="which-marketing-brings-patients-in">
               how to tell which marketing brings patients in
-            </a>
+            </PostLink>
             .
           </p>
         </>

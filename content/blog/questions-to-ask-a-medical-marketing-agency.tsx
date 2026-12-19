@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Marketing",
   coverAlt:
     "Several coloured strands of light run toward one bright point. Some fade on the way and a few arrive.",
@@ -43,7 +44,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-26",
   questions: [
     {
       answer:
@@ -119,9 +119,9 @@ export const post: Post = {
           <p>
             A good answer describes a method and admits where it has gaps. The
             method matters more than the tool. The article on{" "}
-            <a href="/blog/which-marketing-brings-patients-in">
+            <PostLink to="which-marketing-brings-patients-in">
               which marketing brings patients in
-            </a>{" "}
+            </PostLink>{" "}
             explains what to look for.
           </p>
           <h3>

@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Front desk",
   coverAlt:
     "Three arcs of light leave a line and come back down to it. The third lands on a bright point.",
@@ -45,7 +46,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-22",
   questions: [
     {
       answer:
@@ -84,7 +84,9 @@ export const post: Post = {
             A new patient has no tie to your practice yet, so each of those gaps
             can cost a visit. A routine closes them, because it replaces a
             decision with a habit. The earlier article on{" "}
-            <a href="/blog/stop-losing-new-patients-to-phone-tag">phone tag</a>{" "}
+            <PostLink to="stop-losing-new-patients-to-phone-tag">
+              phone tag
+            </PostLink>{" "}
             shows how to count the gap. This one is what to do about each call.
           </p>
         </>

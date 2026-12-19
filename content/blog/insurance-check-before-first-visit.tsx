@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "First visit",
   coverAlt:
     "Strands of light pass through a row of upright marks and come out as one bright line that ends at a point.",
@@ -43,7 +44,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-25",
   questions: [
     {
       answer:
@@ -231,9 +231,9 @@ export const post: Post = {
           <p>
             A patient who hears this two days ahead can still act on it. Put the
             line about checking coverage on your{" "}
-            <a href="/blog/new-patient-page-questions-to-answer">
+            <PostLink to="new-patient-page-questions-to-answer">
               new-patient page
-            </a>{" "}
+            </PostLink>{" "}
             too, so patients expect the call.
           </p>
         </>

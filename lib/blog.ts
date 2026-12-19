@@ -40,7 +40,8 @@ export interface PostSection {
   title: string;
 }
 
-export interface Post {
+/** What an article's own file holds: everything but the day, which only an approval gives. */
+export interface Article {
   category: PostCategory;
   /** Describes the cover picture for people who cannot see it. */
   coverAlt: string;
@@ -51,8 +52,6 @@ export interface Post {
   keyPoints: string[];
   /** Where Avalon Nexus fits. Coming soon: never say a planned feature is available. */
   nexus: ReactNode;
-  /** The day the article goes live, as YYYY-MM-DD. A later day keeps it hidden until then. */
-  published: string;
   /** "Common questions" at the end of the article: three to five, each answered in full. */
   questions?: PostQuestion[];
   sections: PostSection[];
@@ -68,6 +67,15 @@ export interface Post {
   updated?: string;
 }
 
+/** An approved article with its day. Only these can show on the blog. */
+export interface Post extends Article {
+  /**
+   * The day the article goes live, as YYYY-MM-DD. It comes from the approval record in
+   * content/blog/schedule.json, never from the article's own file.
+   */
+  published: string;
+}
+
 export function postPath(post: Pick<Post, "slug">) {
   return `${BLOG_PATH}/${post.slug}`;
 }
@@ -77,12 +85,12 @@ export function postUrl(post: Pick<Post, "slug">) {
 }
 
 /** The wide picture at the top of an article and on its card: 2000 x 1125. */
-export function coverPath(post: Pick<Post, "slug">) {
+export function coverPath(post: Pick<Article, "slug">) {
   return `/blog-media/${post.slug}-cover.jpg`;
 }
 
 /** The picture shown when the article is shared: 1200 x 630, with the title on it. */
-export function sharePath(post: Pick<Post, "slug">) {
+export function sharePath(post: Pick<Article, "slug">) {
   return `/blog-media/${post.slug}-share.jpg`;
 }
 
@@ -101,9 +109,26 @@ const DAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
 });
 
 /**
- * The blog's day right now, as YYYY-MM-DD: the date in New York, where a day starts at
- * RELEASE_HOUR. A preview deployment shows every waiting article, and a copy of the site
- * running outside Vercel can set BLOG_PREVIEW_DAY to see the blog as it will be on that day.
+ * The real day on the blog's clock, as YYYY-MM-DD: the date in New York, where a day starts
+ * at RELEASE_HOUR. Approvals are dated by this, whatever the site is set to show.
+ */
+export function releaseDay(now = new Date()) {
+  return DAY_FORMAT.format(
+    new Date(now.getTime() - RELEASE_HOUR * 60 * 60 * 1000)
+  );
+}
+
+/** The day after a YYYY-MM-DD day. */
+export function dayAfter(day: string) {
+  const next = new Date(`${day}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
+}
+
+/**
+ * The day the blog shows right now. A preview deployment shows every approved article, and a
+ * copy of the site running outside Vercel can set BLOG_PREVIEW_DAY to see the blog as it will
+ * be on that day. An article nobody approved shows on none of them.
  */
 export function blogDay(now = new Date()) {
   if (process.env.VERCEL_ENV === "preview") {
@@ -112,21 +137,12 @@ export function blogDay(now = new Date()) {
   if (!process.env.VERCEL && process.env.BLOG_PREVIEW_DAY) {
     return process.env.BLOG_PREVIEW_DAY;
   }
-  return DAY_FORMAT.format(
-    new Date(now.getTime() - RELEASE_HOUR * 60 * 60 * 1000)
-  );
+  return releaseDay(now);
 }
 
 /** True once an article's day has come. Until then it is on no page, feed or sitemap. */
 export function isLive(post: Pick<Post, "published">, now = new Date()) {
   return post.published <= blogDay(now);
-}
-
-export function newestFirst(posts: Post[]) {
-  return [...posts].sort(
-    (a, b) =>
-      b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug)
-  );
 }
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
@@ -171,7 +187,7 @@ export function wordCount(node: ReactNode): number {
   return 0;
 }
 
-export function postWords(post: Post) {
+export function postWords(post: Article) {
   return (
     wordCount(post.intro) +
     wordCount(post.keyPoints) +
@@ -189,7 +205,7 @@ export function postWords(post: Post) {
 }
 
 /** Reading time at an unhurried 220 words a minute. */
-export function readingMinutes(post: Post) {
+export function readingMinutes(post: Article) {
   return Math.max(1, Math.round(postWords(post) / 220));
 }
 

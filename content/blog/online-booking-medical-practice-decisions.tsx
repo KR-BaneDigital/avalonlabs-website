@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Online booking",
   coverAlt:
     "A grid of small dim squares like a calendar. One square is lit, and a strand of light arrives at it.",
@@ -42,7 +43,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-08",
   sections: [
     {
       content: (
@@ -75,9 +75,9 @@ export const post: Post = {
             you who they are and why they are coming. An existing patient should
             not be asked to. If you can only do one well at first, do new
             patients. They are the ones you{" "}
-            <a href="/blog/stop-losing-new-patients-to-phone-tag">
+            <PostLink to="stop-losing-new-patients-to-phone-tag">
               lose to a slow callback
-            </a>
+            </PostLink>
             .
           </p>
         </>

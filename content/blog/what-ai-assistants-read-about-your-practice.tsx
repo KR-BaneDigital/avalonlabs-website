@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Getting found",
   coverAlt:
     "Strands of light run from several small pages into one panel of text lines, where a single line is lit.",
@@ -44,7 +45,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-23",
   questions: [
     {
       answer:
@@ -122,9 +122,9 @@ export const post: Post = {
           </ul>
           <p>
             For how that profile is used in ordinary local results, see{" "}
-            <a href="/blog/how-google-ranks-local-medical-practices">
+            <PostLink to="how-google-ranks-local-medical-practices">
               how Google decides which practice shows on the map
-            </a>
+            </PostLink>
             .
           </p>
         </>

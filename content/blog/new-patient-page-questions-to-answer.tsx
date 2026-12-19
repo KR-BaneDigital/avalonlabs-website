@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "First visit",
   coverAlt:
     "A page drawn in faint lines. A strand of light runs down it and each row it passes lights up.",
@@ -43,7 +44,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-24",
   questions: [
     {
       answer:
@@ -82,9 +82,9 @@ export const post: Post = {
             Each missing answer is a reason to call. A call at the wrong moment
             reaches voicemail, and a new patient who reaches voicemail may not
             wait. That part of the story is in{" "}
-            <a href="/blog/stop-losing-new-patients-to-phone-tag">
+            <PostLink to="stop-losing-new-patients-to-phone-tag">
               how to stop losing new patients to phone tag
-            </a>
+            </PostLink>
             .
           </p>
         </>

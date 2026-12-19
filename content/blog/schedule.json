@@ -1,0 +1,25 @@
+{
+  "articles": {
+    "online-booking-medical-practice-decisions": {
+      "approvedAt": "2026-12-19T17:02:00.000Z",
+      "by": "owner",
+      "publish": "2026-12-08"
+    },
+    "patient-acquisition-first-search-to-first-visit": {
+      "approvedAt": "2026-12-19T17:02:00.000Z",
+      "by": "owner",
+      "publish": "2026-12-16"
+    },
+    "stop-losing-new-patients-to-phone-tag": {
+      "approvedAt": "2026-12-19T17:02:00.000Z",
+      "by": "owner",
+      "publish": "2026-12-11"
+    },
+    "which-marketing-brings-patients-in": {
+      "approvedAt": "2026-12-19T17:02:00.000Z",
+      "by": "owner",
+      "publish": "2026-12-02"
+    }
+  },
+  "version": 1
+}
