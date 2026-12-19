@@ -15,9 +15,23 @@ export const BLOG_AUTHOR = "The Avalon Nexus team";
 
 export type PostCategory =
   | "Patient acquisition"
+  | "Getting found"
   | "Front desk"
   | "Online booking"
+  | "First visit"
   | "Marketing";
+
+/** A short question a reader would ask, with an answer that stands by itself. Plain text. */
+export interface PostQuestion {
+  answer: string;
+  question: string;
+}
+
+/** A page the article relies on for a fact. Only pages read on the day of writing. */
+export interface PostSource {
+  href: string;
+  label: string;
+}
 
 export interface PostSection {
   content: ReactNode;
@@ -26,7 +40,8 @@ export interface PostSection {
   title: string;
 }
 
-export interface Post {
+/** What an article's own file holds: everything but the day, which only an approval gives. */
+export interface Article {
   category: PostCategory;
   /** Describes the cover picture for people who cannot see it. */
   coverAlt: string;
@@ -37,17 +52,28 @@ export interface Post {
   keyPoints: string[];
   /** Where Avalon Nexus fits. Coming soon: never say a planned feature is available. */
   nexus: ReactNode;
-  /** The day the article went live, as YYYY-MM-DD. */
-  published: string;
+  /** "Common questions" at the end of the article: three to five, each answered in full. */
+  questions?: PostQuestion[];
   sections: PostSection[];
   /** The browser and search title, without the site name. 50 characters at most. */
   seoTitle: string;
   /** The address: /blog/<slug>. Never change it after the article is live. */
   slug: string;
+  /** Where the article's outside facts come from. The only outside links an article may hold. */
+  sources?: PostSource[];
   /** The headline on the page. */
   title: string;
   /** The day the article last changed in substance, as YYYY-MM-DD. */
   updated?: string;
+}
+
+/** An approved article with its day. Only these can show on the blog. */
+export interface Post extends Article {
+  /**
+   * The day the article goes live, as YYYY-MM-DD. It comes from the approval record in
+   * content/blog/schedule.json, never from the article's own file.
+   */
+  published: string;
 }
 
 export function postPath(post: Pick<Post, "slug">) {
@@ -59,12 +85,12 @@ export function postUrl(post: Pick<Post, "slug">) {
 }
 
 /** The wide picture at the top of an article and on its card: 2000 x 1125. */
-export function coverPath(post: Pick<Post, "slug">) {
+export function coverPath(post: Pick<Article, "slug">) {
   return `/blog-media/${post.slug}-cover.jpg`;
 }
 
 /** The picture shown when the article is shared: 1200 x 630, with the title on it. */
-export function sharePath(post: Pick<Post, "slug">) {
+export function sharePath(post: Pick<Article, "slug">) {
   return `/blog-media/${post.slug}-share.jpg`;
 }
 
@@ -72,11 +98,51 @@ export function lastChanged(post: Pick<Post, "published" | "updated">) {
   return post.updated ?? post.published;
 }
 
-export function newestFirst(posts: Post[]) {
-  return [...posts].sort(
-    (a, b) =>
-      b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug)
+/** Articles appear at this hour, New York time, on their day. */
+export const RELEASE_HOUR = 6;
+
+const DAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  day: "2-digit",
+  month: "2-digit",
+  timeZone: "America/New_York",
+  year: "numeric",
+});
+
+/**
+ * The real day on the blog's clock, as YYYY-MM-DD: the date in New York, where a day starts
+ * at RELEASE_HOUR. Approvals are dated by this, whatever the site is set to show.
+ */
+export function releaseDay(now = new Date()) {
+  return DAY_FORMAT.format(
+    new Date(now.getTime() - RELEASE_HOUR * 60 * 60 * 1000)
   );
+}
+
+/** The day after a YYYY-MM-DD day. */
+export function dayAfter(day: string) {
+  const next = new Date(`${day}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
+}
+
+/**
+ * The day the blog shows right now. A preview deployment shows every approved article, and a
+ * copy of the site running outside Vercel can set BLOG_PREVIEW_DAY to see the blog as it will
+ * be on that day. An article nobody approved shows on none of them.
+ */
+export function blogDay(now = new Date()) {
+  if (process.env.VERCEL_ENV === "preview") {
+    return "9999-12-31";
+  }
+  if (!process.env.VERCEL && process.env.BLOG_PREVIEW_DAY) {
+    return process.env.BLOG_PREVIEW_DAY;
+  }
+  return releaseDay(now);
+}
+
+/** True once an article's day has come. Until then it is on no page, feed or sitemap. */
+export function isLive(post: Pick<Post, "published">, now = new Date()) {
+  return post.published <= blogDay(now);
 }
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
@@ -89,6 +155,17 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
 /** "2026-12-19" becomes "December 19, 2026". */
 export function formatDate(day: string) {
   return DATE_FORMAT.format(new Date(`${day}T00:00:00Z`));
+}
+
+const MONTH_FORMAT = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
+/** "2026-12-19" becomes "December 2026". */
+export function formatMonth(day: string) {
+  return MONTH_FORMAT.format(new Date(`${day}T00:00:00Z`));
 }
 
 const WHITESPACE = /\s+/;
@@ -110,7 +187,7 @@ export function wordCount(node: ReactNode): number {
   return 0;
 }
 
-export function postWords(post: Post) {
+export function postWords(post: Article) {
   return (
     wordCount(post.intro) +
     wordCount(post.keyPoints) +
@@ -119,12 +196,16 @@ export function postWords(post: Post) {
         sum + wordCount(section.title) + wordCount(section.content),
       0
     ) +
+    (post.questions ?? []).reduce(
+      (sum, item) => sum + wordCount(item.question) + wordCount(item.answer),
+      0
+    ) +
     wordCount(post.nexus)
   );
 }
 
 /** Reading time at an unhurried 220 words a minute. */
-export function readingMinutes(post: Post) {
+export function readingMinutes(post: Article) {
   return Math.max(1, Math.round(postWords(post) / 220));
 }
 
@@ -179,9 +260,22 @@ const PUBLISHER = {
   url: `${SITE_URL}/`,
 };
 
-/** Article and breadcrumb data for search engines. */
+/** Article and breadcrumb data for search engines, and the common questions when there are any. */
 export function postStructuredData(post: Post) {
   const url = postUrl(post);
+  const questions = post.questions?.length
+    ? [
+        {
+          "@id": `${url}#questions`,
+          "@type": "FAQPage",
+          mainEntity: post.questions.map((item) => ({
+            "@type": "Question",
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+            name: item.question,
+          })),
+        },
+      ]
+    : [];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -223,6 +317,7 @@ export function postStructuredData(post: Post) {
           { "@type": "ListItem", item: url, name: post.title, position: 3 },
         ],
       },
+      ...questions,
     ],
   };
 }

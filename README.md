@@ -52,15 +52,18 @@ Keep product availability consistent between visible copy, metadata, structured 
 
 ## Blog
 
-The blog lives at `/blog`. It is plain files in this repository: no content system, no database, nothing loaded from outside the site.
+The blog lives at `/blog`. It is plain files in this repository: no content system, no database, nothing loaded from outside the site. It publishes one article a day.
 
-- `content/blog/*.tsx`: one file per article (words, headings, search title and description). `content/blog/index.ts` lists them; the order there decides which article leads the page.
-- `lib/blog.ts`: the article type, reading time, page metadata, article and breadcrumb JSON-LD, and the RSS feed.
-- `app/blog/page.tsx` (the list), `app/blog/[slug]/page.tsx` (an article), `app/blog/blog.css` (their styles), `components/blog/` (cards and the facts line).
+- `content/blog/*.tsx`: one file per article (words, headings, common questions, sources, search title and description). `content/blog/index.ts` lists them: drafts, approved and live. `content/blog/schedule.json` is the approval record.
+- `content/blog/STANDARD.md`: how the daily blog runs and the standard every article meets. `content/blog/PLAN.md`: the topic list. Read both before writing an article.
+- `lib/blog.ts`: the article type, timed release, reading time, page metadata, the article, breadcrumb and common-question JSON-LD, and the RSS feed.
+- `app/blog/page.tsx` (the list), `app/blog/[slug]/page.tsx` (an article), `app/blog/draft/[slug]/page.tsx` (the private preview of a draft), `app/blog/desk.json/route.ts` (the list the Blog desk reads), `app/blog/blog.css` (their styles), `components/blog/` (cards and the facts line).
 - `app/blog/feed.xml/route.ts` (RSS) and `app/blog/sitemap.ts` (`/blog/sitemap.xml`, listed in `robots.txt` beside the site's own sitemap).
-- `public/blog-media/<slug>-cover.jpg` (2000 x 1125, no words) and `public/blog-media/<slug>-share.jpg` (1200 x 630, with the title): finished pictures, served as they are.
+- `public/blog-media/<slug>-cover.jpg` (2000 x 1125, no words) and `public/blog-media/<slug>-share.jpg` (1200 x 630, with the title): finished pictures, drawn with `tools/blog-art` and served as they are.
 
-To add an article: copy an existing file in `content/blog/`, give it a new `slug` (never change a slug once it is live), write it, add its two pictures, and add it to `content/blog/index.ts`. `pnpm test` then checks its address, title and description lengths, links, pictures, feed and sitemap entries. To change an article in substance, set its `updated` day.
+**Approval, then timed release.** An article's file holds no day. It is a draft, on no page, feed or sitemap, until the approval record `content/blog/schedule.json` gives it one. The owner approves or asks for changes in the Blog desk of the Avalon Nexus master admin, which reads `/blog/desk.json` and writes that record; `pnpm blog` (`tools/blog/desk.ts`) does the same from here. An approved article takes the next morning with no article, or goes up the same day with "post now", and shows from 6:00 AM New York time on its day. Each draft can be read at `/blog/draft/<slug>`, which nothing links to and search engines are told to leave out. A preview deployment shows approved articles ahead of their day. To see them on your own machine, set `BLOG_PREVIEW_DAY`, for example `BLOG_PREVIEW_DAY=2027-01-31 pnpm dev`. The live site ignores that setting. The rules are in `lib/blog-schedule.ts`.
+
+To add an article: follow `content/blog/STANDARD.md`. In short: copy a recent file in `content/blog/`, give it a new `slug` (never change a slug once it is live) and no day, write it, add it to `content/blog/index.ts`, `content/blog/PLAN.md` and `tools/blog-art/posts.json`, and draw its two pictures. `pnpm test` then checks its address, lengths, common questions, links, sources, pictures, feed and sitemap entries, and the words the site does not use. To change an article in substance, set its `updated` day.
 
 Articles follow the same rules as the rest of the site: plain words about what a practice or a patient gains, no invented numbers, customers or results, no compliance claims, and Avalon Nexus described as coming soon. Each article talks about the product only in its closing "Where Avalon Nexus fits" card.
 

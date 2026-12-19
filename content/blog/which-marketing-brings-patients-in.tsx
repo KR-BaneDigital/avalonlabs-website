@@ -1,6 +1,6 @@
-import type { Post } from "@/lib/blog";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Marketing",
   coverAlt:
     "Several strands of light in different colors run toward one point. Only some of them reach it.",
@@ -43,7 +43,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-02",
   sections: [
     {
       content: (

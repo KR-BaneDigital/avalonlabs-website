@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Front desk",
   coverAlt:
     "Two strands of light pass each other three times without touching, then meet at one point.",
@@ -49,7 +50,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-11",
   sections: [
     {
       content: (
@@ -115,9 +115,9 @@ export const post: Post = {
             next morning, without the two of you ever being free at the same
             moment. If handing over the calendar worries your doctors, start
             with requests that your staff confirm. The{" "}
-            <a href="/blog/online-booking-medical-practice-decisions">
+            <PostLink to="online-booking-medical-practice-decisions">
               nine decisions behind online booking
-            </a>{" "}
+            </PostLink>{" "}
             explain how.
           </p>
           <h3>2. Ask for everything in the first request</h3>

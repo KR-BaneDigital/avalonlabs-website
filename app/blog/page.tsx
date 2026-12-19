@@ -4,7 +4,7 @@ import { PostCard, PostFeature } from "@/components/blog/post-card";
 import { WaitlistCallout } from "@/components/site/saas-sections";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { POSTS } from "@/content/blog";
+import { livePosts } from "@/content/blog";
 import {
   BLOG_DESCRIPTION,
   BLOG_FEED_PATH,
@@ -12,6 +12,10 @@ import {
   BLOG_PATH,
   BLOG_TITLE,
   blogStructuredData,
+  formatDate,
+  formatMonth,
+  type Post,
+  postPath,
 } from "@/lib/blog";
 import { pageMetadata, SITE_URL } from "@/lib/site-metadata";
 import "./blog.css";
@@ -30,8 +34,30 @@ export const metadata: Metadata = {
   },
 };
 
+const CARDS = 12;
+
+/** Articles grouped by the month they went live, in the order given. */
+function byMonth(posts: Post[]) {
+  const months: { name: string; posts: Post[] }[] = [];
+  for (const post of posts) {
+    const name = formatMonth(post.published);
+    const last = months.at(-1);
+    if (last?.name === name) {
+      last.posts.push(post);
+    } else {
+      months.push({ name, posts: [post] });
+    }
+  }
+  return months;
+}
+
 export default function BlogPage() {
-  const [newest, ...rest] = POSTS;
+  const posts = livePosts();
+  const [newest, ...others] = posts;
+  // Cards for the newest articles. Past that, every article is also listed by month as a plain
+  // link, so each one stays one step from this page however long the blog grows.
+  const rest = others.slice(0, CARDS);
+  const months = others.length > CARDS ? byMonth(posts) : [];
   return (
     <>
       <SiteHeader />
@@ -83,10 +109,38 @@ export default function BlogPage() {
           </section>
         ) : null}
 
+        {months.length > 0 ? (
+          <section
+            aria-labelledby="all-articles"
+            className="site-wrap pb-[clamp(64px,8vw,140px)]"
+          >
+            <h2 className="label border-border border-t pt-6" id="all-articles">
+              All articles
+            </h2>
+            <div className="blog-archive mt-[clamp(24px,2.6vw,40px)]">
+              {months.map((month) => (
+                <section aria-label={month.name} key={month.name}>
+                  <h3>{month.name}</h3>
+                  <ul>
+                    {month.posts.map((post) => (
+                      <li key={post.slug}>
+                        <time dateTime={post.published}>
+                          {formatDate(post.published)}
+                        </time>
+                        <a href={postPath(post)}>{post.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <WaitlistCallout />
       </main>
       <SiteFooter />
-      <JsonLd data={blogStructuredData(POSTS)} />
+      <JsonLd data={blogStructuredData(posts)} />
     </>
   );
 }

@@ -12,6 +12,13 @@
       "linter": { "enabled": false },
       "formatter": { "enabled": false },
       "assist": { "enabled": false }
+    },
+    {
+      /* The blog's picture drawing code: canvas work run by hand, not part of the site's build. */
+      "includes": ["tools/blog-art/**"],
+      "linter": { "enabled": false },
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false }
     }
   ],
   "linter": {

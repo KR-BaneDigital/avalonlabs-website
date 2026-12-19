@@ -361,6 +361,29 @@
   color: #dfe6f5;
 }
 
+/* The note at the top of a private preview: says the article is not live. */
+.blog-draft {
+  padding: 18px 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  background: var(--card);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.blog-draft .label {
+  color: var(--primary);
+}
+.blog-draft p + p {
+  margin-top: 6px;
+}
+.blog-draft blockquote {
+  max-width: 72ch;
+  padding-left: 14px;
+  margin-top: 10px;
+  color: var(--foreground);
+  border-left: 2px solid var(--primary);
+}
+
 /* A table scrolls sideways inside its own frame on a narrow screen. */
 .blog-table {
   overflow-x: auto;
@@ -437,6 +460,92 @@
   }
 }
 
+/* Common questions: each a short question with an answer that stands by itself. */
+.blog-qa > div {
+  padding: clamp(18px, 1.9vw, 26px) 0;
+  border-top: 1px solid var(--border);
+}
+.blog-qa > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.blog-qa dt {
+  font:
+    600 clamp(18.5px, 1.45vw, 21.5px) / 1.3 "Outfit",
+    sans-serif;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.blog-qa dd {
+  margin-top: 0.5em;
+  text-wrap: pretty;
+}
+
+/* Words to say out loud or to send: a script for the front desk. */
+.blog-prose blockquote {
+  padding: 2px 0 2px clamp(16px, 1.6vw, 22px);
+  color: #dfe6f5;
+  border-left: 2px solid var(--primary);
+}
+
+/* Where an article's outside facts come from. */
+.blog-sources {
+  padding-top: clamp(20px, 2vw, 28px);
+  margin-top: clamp(40px, 4.4vw, 64px);
+  font-size: 15px;
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+}
+
+/* Every article by month, as plain links, once the blog outgrows its cards. */
+.blog-archive {
+  display: grid;
+  gap: clamp(32px, 3.4vw, 52px);
+}
+.blog-archive h3 {
+  font:
+    600 clamp(20px, 1.7vw, 25px) / 1.2 "Outfit",
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.blog-archive ul {
+  margin-top: 14px;
+}
+.blog-archive ul > li {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.blog-archive time {
+  font:
+    500 11.5px / 1.6 "Geist Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--subtle-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.blog-archive a {
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+  transition: color 0.2s;
+}
+.blog-archive a:hover {
+  color: var(--primary);
+}
+@media (max-width: 639px) {
+  .blog-archive ul > li {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Where Avalon Nexus fits: the one place an article talks about the product. */
 .blog-nexus {
   position: relative;
@@ -479,18 +588,40 @@
 .blog-prose ol + p {
   margin-top: 1.15em;
 }
+.blog-prose p + blockquote,
+.blog-prose ul + blockquote,
+.blog-prose ol + blockquote,
+.blog-prose blockquote + p,
+.blog-prose blockquote + ul,
+.blog-prose blockquote + ol,
+.blog-prose blockquote + blockquote {
+  margin-top: 1.15em;
+}
 .blog-prose h2 + h3 {
   margin-top: clamp(16px, 1.5vw, 22px);
 }
 .blog-prose h3 + p {
   margin-top: 0.55em;
 }
+.blog-prose h3 + ul,
+.blog-prose h3 + ol,
+.blog-prose h3 + blockquote {
+  margin-top: 0.7em;
+}
 .blog-nexus .eyebrow + * {
   margin-top: 18px;
 }
 .blog-prose p + .blog-table,
-.blog-prose .blog-table + p {
+.blog-prose .blog-table + p,
+.blog-prose ul + .blog-table,
+.blog-prose ol + .blog-table,
+.blog-prose .blog-table + ul,
+.blog-prose .blog-table + ol {
   margin-top: 1.15em;
+}
+.blog-sources .label + ul {
+  gap: 0.5em;
+  margin-top: 14px;
 }
 .blog-lead p:first-child {
   font-size: clamp(19px, 1.5vw, 22.5px);

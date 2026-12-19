@@ -1,6 +1,7 @@
-import type { Post } from "@/lib/blog";
+import { PostLink } from "@/components/blog/post-link";
+import type { Article } from "@/lib/blog";
 
-export const post: Post = {
+export const post: Article = {
   category: "Patient acquisition",
   coverAlt:
     "Five points of light along one line, with strands of light leaving the line between them.",
@@ -43,7 +44,6 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-16",
   sections: [
     {
       content: (
@@ -247,18 +247,18 @@ export const post: Post = {
               <strong>Inquiries go unanswered.</strong> Look at when they
               arrive. Requests that come in after closing need somewhere to go
               other than voicemail. Our guide to{" "}
-              <a href="/blog/stop-losing-new-patients-to-phone-tag">
+              <PostLink to="stop-losing-new-patients-to-phone-tag">
                 ending phone tag
-              </a>{" "}
+              </PostLink>{" "}
               covers this step.
             </li>
             <li>
               <strong>Answered inquiries do not become visits.</strong> Collect
               what the front desk needs in the first request, and set a standard
               for how fast a new-patient request gets a reply. The{" "}
-              <a href="/blog/online-booking-medical-practice-decisions">
+              <PostLink to="online-booking-medical-practice-decisions">
                 nine decisions behind online booking
-              </a>{" "}
+              </PostLink>{" "}
               are a good place to start.
             </li>
             <li>
@@ -271,9 +271,9 @@ export const post: Post = {
                 The path holds and you need more people at the top.
               </strong>{" "}
               Now marketing money is well spent, and you can{" "}
-              <a href="/blog/which-marketing-brings-patients-in">
+              <PostLink to="which-marketing-brings-patients-in">
                 tell which marketing is working
-              </a>
+              </PostLink>
               .
             </li>
           </ul>

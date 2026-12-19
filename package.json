@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "blog": "tsx tools/blog/desk.ts",
     "build": "next build",
     "dev": "next dev",
     "format": "biome check --write .",

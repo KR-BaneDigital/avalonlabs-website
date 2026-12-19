@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "patient-acquisition-first-search-to-first-visit",
+    "motif": "path",
+    "topic": "Patient acquisition",
+    "title": "Patient acquisition, from the first search to the first visit"
+  },
+  {
+    "slug": "stop-losing-new-patients-to-phone-tag",
+    "motif": "tag",
+    "topic": "Front desk",
+    "title": "How to stop losing new patients to phone tag"
+  },
+  {
+    "slug": "online-booking-medical-practice-decisions",
+    "motif": "grid",
+    "topic": "Online booking",
+    "title": "Online booking for your practice: nine decisions to make first"
+  },
+  {
+    "slug": "which-marketing-brings-patients-in",
+    "motif": "source",
+    "topic": "Marketing",
+    "title": "How to tell which marketing actually brings patients in"
+  },
+  {
+    "slug": "how-google-ranks-local-medical-practices",
+    "motif": "pin",
+    "topic": "Getting found",
+    "title": "How Google decides which practice shows on the map"
+  },
+  {
+    "slug": "missed-new-patient-calls-callback-routine",
+    "motif": "hops",
+    "topic": "Front desk",
+    "title": "A callback routine for missed new-patient calls"
+  },
+  {
+    "slug": "what-ai-assistants-read-about-your-practice",
+    "motif": "answer",
+    "topic": "Getting found",
+    "title": "What AI assistants read when a patient asks for a doctor"
+  },
+  {
+    "slug": "new-patient-page-questions-to-answer",
+    "motif": "page",
+    "topic": "First visit",
+    "title": "The new-patient page: nine questions it has to answer"
+  },
+  {
+    "slug": "insurance-check-before-first-visit",
+    "motif": "gate",
+    "topic": "First visit",
+    "title": "Checking insurance before the first visit: a front desk checklist"
+  },
+  {
+    "slug": "questions-to-ask-a-medical-marketing-agency",
+    "motif": "source",
+    "variant": "few",
+    "seed": 207,
+    "topic": "Marketing",
+    "title": "Eleven questions to ask a marketing agency before you sign"
+  },
+  {
+    "slug": "google-business-profile-for-medical-practices",
+    "motif": "page",
+    "variant": "card",
+    "topic": "Getting found",
+    "title": "Your Google Business Profile, field by field"
+  }
+]
