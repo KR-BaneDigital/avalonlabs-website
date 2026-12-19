@@ -56,6 +56,9 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".svg": "image/s
       if (post.variant) {
         q.set("variant", post.variant);
       }
+      if (post.smallTitle) {
+        q.set("small", "1");
+      }
       await page.goto("http://art.local/art.html?" + q.toString());
       await page.waitForFunction("window.artDone === true", null, { timeout: 60000 });
       await page.locator("#stage").screenshot({ path: file, quality: 90, type: "jpeg" });

@@ -24,7 +24,7 @@ The tool needs Playwright with Chromium. It is not a dependency of the site. Whe
 | `page` | A strand runs down a page and lights each row it passes | checklists, website pages, forms. `"variant": "card"` draws a profile card |
 | `gate` | A loose band passes three openings and leaves as one line | checks, verification, insurance |
 
-A `"seed"` number in `posts.json` redraws the same idea with different strands. Do not repeat a drawing used in the six days before: change the motif, or the variant and seed.
+A `"seed"` number in `posts.json` redraws the same idea with different strands. `"smallTitle": true` sets the share picture's title one size smaller, for a title that would otherwise crowd the drawing. A word with a hyphen is never split across two lines. Do not repeat a drawing used in the six days before: change the motif, or the variant and seed.
 
 ## Adding a drawing
 

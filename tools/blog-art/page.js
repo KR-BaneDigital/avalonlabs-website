@@ -1,7 +1,8 @@
 // Builds one picture from the address:
 //   ?motif=tag&mode=cover            the wide cover, no words
 //   ?motif=tag&mode=share&title=...&topic=...   the share picture, with the title
-// Optional: &seed=123 (redraws the same idea differently) and &variant=card
+// Optional: &seed=123 (redraws the same idea differently), &variant=card, and &small=1 (the
+// smaller title size, for a title that would otherwise crowd the drawing)
 (async function () {
   const q = new URLSearchParams(location.search);
   const motif = q.get("motif") || "path";
@@ -30,7 +31,8 @@
       grid: { dx: 309, dy: 70, scale: 0.52, weight: 1.5 },
       hops: { dx: 183, dy: 49, scale: 0.52, weight: 1.5 },
       page: { dx: 275, dy: -2, scale: 0.5, weight: 1.5 },
-      "page:card": { dx: 204, dy: 21, scale: 0.52, weight: 1.5 },
+      // words: how wide the title may run, where the drawing starts further left than usual
+      "page:card": { dx: 204, dy: 21, scale: 0.52, weight: 1.5, words: 600 },
       path: { dx: -258, dy: 5, scale: 0.74, weight: 1.2 },
       pin: { dx: 262, dy: 95, scale: 0.56, weight: 1.45 },
       source: { dx: 8, dy: 32, scale: 0.62, weight: 1.35 },
@@ -48,9 +50,25 @@
     topic.className = "topic";
     topic.textContent = q.get("topic") || "";
     const h1 = document.createElement("h1");
-    h1.textContent = q.get("title") || "";
-    if ((q.get("title") || "").length > 52) {
+    // a word with a hyphen stays on one line, so a title never breaks as "closed-" / "hours"
+    (q.get("title") || "").split(" ").forEach(function (word, i) {
+      if (i) {
+        h1.appendChild(document.createTextNode(" "));
+      }
+      if (word.indexOf("-") > 0) {
+        const whole = document.createElement("span");
+        whole.style.whiteSpace = "nowrap";
+        whole.textContent = word;
+        h1.appendChild(whole);
+      } else {
+        h1.appendChild(document.createTextNode(word));
+      }
+    });
+    if ((q.get("title") || "").length > 52 || q.get("small")) {
       h1.className = "long";
+    }
+    if (spot && spot.words) {
+      txt.style.width = spot.words + "px";
     }
     txt.appendChild(topic);
     txt.appendChild(h1);
