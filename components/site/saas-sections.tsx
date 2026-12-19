@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-const questions = [
+export const questions = [
   [
     "When can my practice start using Nexus?",
     "Nexus is coming soon. Join the waitlist and we email you the day early access opens.",

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site-metadata";
+import { SITE_LAST_UPDATED, SITE_URL } from "@/lib/site-metadata";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/",
@@ -10,5 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/waitlist",
     "/privacy",
     "/terms",
-  ].map((path) => ({ url: `${SITE_URL}${path}` }));
+  ].map((path) => ({
+    lastModified: SITE_LAST_UPDATED,
+    url: `${SITE_URL}${path}`,
+  }));
 }

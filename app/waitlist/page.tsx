@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const metadata = pageMetadata(
   "Join the Avalon Nexus Waitlist | Avalon Labs",
-  "Get an email when Avalon Nexus opens to new practices.",
+  "Join the Avalon Nexus waitlist and get an email when the all-in-one patient acquisition platform opens to new practices. Free to join.",
   "/waitlist"
 );
 
