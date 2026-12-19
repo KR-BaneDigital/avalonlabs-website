@@ -12,13 +12,13 @@ Lanes: **Found** (being found on Google and by AI assistants), **Desk** (phone a
 | 2026-12-08 | Booking | What do we decide before offering online booking? | `online-booking-medical-practice-decisions` |
 | 2026-12-11 | Desk | How do we stop losing new patients to phone tag? | `stop-losing-new-patients-to-phone-tag` |
 | 2026-12-16 | Path | What is patient acquisition, from first search to first visit? | `patient-acquisition-first-search-to-first-visit` |
-| Draft | Found | How does Google decide which practice shows on the map? | `how-google-ranks-local-medical-practices` |
-| Draft | Desk | What is a good callback routine for missed new-patient calls? | `missed-new-patient-calls-callback-routine` |
-| Draft | Found | What do AI assistants read when a patient asks for a doctor? | `what-ai-assistants-read-about-your-practice` |
-| Draft | Visit | What must a new-patient page answer? | `new-patient-page-questions-to-answer` |
-| Draft | Visit | How do we check insurance before the first visit? | `insurance-check-before-first-visit` |
-| Draft | Marketing | What should we ask a marketing agency before signing? | `questions-to-ask-a-medical-marketing-agency` |
-| Draft | Found | How should a practice fill in its Google Business Profile? | `google-business-profile-for-medical-practices` |
+| 2026-12-19 | Found | How does Google decide which practice shows on the map? | `how-google-ranks-local-medical-practices` |
+| 2026-12-20 | Desk | What is a good callback routine for missed new-patient calls? | `missed-new-patient-calls-callback-routine` |
+| 2026-12-21 | Found | What do AI assistants read when a patient asks for a doctor? | `what-ai-assistants-read-about-your-practice` |
+| 2026-12-22 | Visit | What must a new-patient page answer? | `new-patient-page-questions-to-answer` |
+| 2026-12-23 | Visit | How do we check insurance before the first visit? | `insurance-check-before-first-visit` |
+| 2026-12-24 | Marketing | What should we ask a marketing agency before signing? | `questions-to-ask-a-medical-marketing-agency` |
+| 2026-12-25 | Found | How should a practice fill in its Google Business Profile? | `google-business-profile-for-medical-practices` |
 
 ## Next
 
