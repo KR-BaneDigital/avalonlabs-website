@@ -42,7 +42,7 @@ export const post: Post = {
       </p>
     </>
   ),
-  published: "2026-12-19",
+  published: "2026-12-08",
   sections: [
     {
       content: (
